@@ -1,0 +1,3952 @@
+openapi: 3.0.3
+info:
+  title: P16 Capstone & Sponsored Project Management API
+  version: 1.0.0
+  description: REST API for capstone lifecycle, allocation, milestones, and evaluations.
+paths:
+  /api/v1/allocations/:
+    get:
+      operationId: allocations_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - allocations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProjectAllocationList'
+          description: ''
+  /api/v1/allocations/{id}/:
+    get:
+      operationId: allocations_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this project allocation.
+        required: true
+      tags:
+      - allocations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectAllocation'
+          description: ''
+  /api/v1/allocations/{id}/adjust/:
+    post:
+      operationId: allocations_adjust_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this project allocation.
+        required: true
+      tags:
+      - allocations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectAllocation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProjectAllocation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProjectAllocation'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectAllocation'
+          description: ''
+  /api/v1/allocations/preferences/:
+    post:
+      operationId: allocations_preferences_create
+      tags:
+      - allocations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectAllocation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProjectAllocation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProjectAllocation'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectAllocation'
+          description: ''
+  /api/v1/allocations/run/:
+    post:
+      operationId: allocations_run_create
+      tags:
+      - allocations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectAllocation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProjectAllocation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProjectAllocation'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectAllocation'
+          description: ''
+  /api/v1/archive/:
+    get:
+      operationId: archive_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - archive
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedArchiveEntryList'
+          description: ''
+    post:
+      operationId: archive_create
+      tags:
+      - archive
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArchiveCreateInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ArchiveCreateInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ArchiveCreateInput'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArchiveEntry'
+          description: ''
+  /api/v1/archive/{id}/:
+    get:
+      operationId: archive_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - archive
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArchiveEntry'
+          description: ''
+  /api/v1/archive/{id}/set-permission/:
+    post:
+      operationId: archive_set_permission_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - archive
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShowcasePermissionInput'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShowcasePermissionInput'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShowcasePermissionInput'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArchiveEntry'
+          description: ''
+  /api/v1/dashboards/examiner-variance/:
+    get:
+      operationId: dashboards_examiner_variance_retrieve
+      tags:
+      - dashboards
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExaminerVarianceMetrics'
+          description: ''
+  /api/v1/dashboards/overview/:
+    get:
+      operationId: dashboards_overview_retrieve
+      tags:
+      - dashboards
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardOverviewResponse'
+          description: ''
+  /api/v1/dashboards/sponsor-digest/:
+    get:
+      operationId: dashboards_sponsor_digest_retrieve
+      tags:
+      - dashboards
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/deliverables/:
+    get:
+      operationId: deliverables_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - deliverables
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDeliverableList'
+          description: ''
+  /api/v1/deliverables/{id}/:
+    get:
+      operationId: deliverables_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - deliverables
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Deliverable'
+          description: ''
+  /api/v1/deliverables/{id}/submit/:
+    post:
+      operationId: deliverables_submit_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - deliverables
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Deliverable'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Deliverable'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Deliverable'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Deliverable'
+          description: ''
+  /api/v1/deliverables/versions/{version_id}/download/:
+    get:
+      operationId: deliverables_versions_download_retrieve
+      parameters:
+      - in: path
+        name: version_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - deliverables
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Deliverable'
+          description: ''
+  /api/v1/evaluations/moderations/:
+    get:
+      operationId: evaluations_moderations_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - evaluations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedModerationList'
+          description: ''
+  /api/v1/evaluations/moderations/{id}/:
+    get:
+      operationId: evaluations_moderations_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this moderation.
+        required: true
+      tags:
+      - evaluations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Moderation'
+          description: ''
+  /api/v1/evaluations/moderations/{id}/resolve/:
+    post:
+      operationId: evaluations_moderations_resolve_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this moderation.
+        required: true
+      tags:
+      - evaluations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Moderation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Moderation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Moderation'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Moderation'
+          description: ''
+  /api/v1/evaluations/rubrics/:
+    get:
+      operationId: evaluations_rubrics_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - evaluations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRubricList'
+          description: ''
+    post:
+      operationId: evaluations_rubrics_create
+      tags:
+      - evaluations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Rubric'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Rubric'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Rubric'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rubric'
+          description: ''
+  /api/v1/evaluations/rubrics/{id}/:
+    get:
+      operationId: evaluations_rubrics_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this rubric.
+        required: true
+      tags:
+      - evaluations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rubric'
+          description: ''
+  /api/v1/evaluations/scores/:
+    get:
+      operationId: evaluations_scores_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - evaluations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEvaluationList'
+          description: ''
+    post:
+      operationId: evaluations_scores_create
+      tags:
+      - evaluations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Evaluation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Evaluation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Evaluation'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evaluation'
+          description: ''
+  /api/v1/evaluations/scores/{id}/:
+    get:
+      operationId: evaluations_scores_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this evaluation.
+        required: true
+      tags:
+      - evaluations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evaluation'
+          description: ''
+  /api/v1/evaluations/summary/{allocation_id}/:
+    get:
+      operationId: evaluations_summary_retrieve
+      description: Aggregated evaluation summary strictly shielded from External Sponsors.
+      parameters:
+      - in: path
+        name: allocation_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - evaluations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/evaluations/vivas/:
+    get:
+      operationId: evaluations_vivas_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - evaluations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedVivaScheduleList'
+          description: ''
+    post:
+      operationId: evaluations_vivas_create
+      tags:
+      - evaluations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VivaSchedule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VivaSchedule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VivaSchedule'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VivaSchedule'
+          description: ''
+  /api/v1/evaluations/vivas/{id}/:
+    get:
+      operationId: evaluations_vivas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this viva schedule.
+        required: true
+      tags:
+      - evaluations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VivaSchedule'
+          description: ''
+  /api/v1/evaluations/vivas/{id}/ics/:
+    get:
+      operationId: evaluations_vivas_ics_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this viva schedule.
+        required: true
+      tags:
+      - evaluations
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VivaSchedule'
+          description: ''
+  /api/v1/milestones/:
+    get:
+      operationId: milestones_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - milestones
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMilestoneList'
+          description: ''
+    post:
+      operationId: milestones_create
+      tags:
+      - milestones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Milestone'
+          description: ''
+  /api/v1/milestones/{id}/:
+    get:
+      operationId: milestones_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this milestone.
+        required: true
+      tags:
+      - milestones
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Milestone'
+          description: ''
+  /api/v1/milestones/{id}/approve/:
+    post:
+      operationId: milestones_approve_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this milestone.
+        required: true
+      tags:
+      - milestones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Milestone'
+          description: ''
+  /api/v1/milestones/apply-template/:
+    post:
+      operationId: milestones_apply_template_create
+      tags:
+      - milestones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Milestone'
+          description: ''
+  /api/v1/problems/:
+    get:
+      operationId: problems_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - problems
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProblemStatementList'
+          description: ''
+    post:
+      operationId: problems_create
+      tags:
+      - problems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemStatement'
+          description: ''
+  /api/v1/problems/{id}/:
+    get:
+      operationId: problems_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this problem statement.
+        required: true
+      tags:
+      - problems
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemStatement'
+          description: ''
+    put:
+      operationId: problems_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this problem statement.
+        required: true
+      tags:
+      - problems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemStatement'
+          description: ''
+    patch:
+      operationId: problems_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this problem statement.
+        required: true
+      tags:
+      - problems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProblemStatement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProblemStatement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProblemStatement'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemStatement'
+          description: ''
+    delete:
+      operationId: problems_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this problem statement.
+        required: true
+      tags:
+      - problems
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/problems/{id}/approve/:
+    post:
+      operationId: problems_approve_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this problem statement.
+        required: true
+      tags:
+      - problems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemStatement'
+          description: ''
+  /api/v1/problems/{id}/publish/:
+    post:
+      operationId: problems_publish_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this problem statement.
+        required: true
+      tags:
+      - problems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemStatement'
+          description: ''
+  /api/v1/problems/{id}/reject/:
+    post:
+      operationId: problems_reject_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this problem statement.
+        required: true
+      tags:
+      - problems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemStatement'
+          description: ''
+  /api/v1/problems/{id}/submit/:
+    post:
+      operationId: problems_submit_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this problem statement.
+        required: true
+      tags:
+      - problems
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProblemStatement'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemStatement'
+          description: ''
+  /api/v1/showcase/:
+    get:
+      operationId: showcase_list
+      description: Unauthenticated cached public showcase respecting ShowcasePermission
+        & restricted_fields.
+      parameters:
+      - in: query
+        name: department
+        schema:
+          type: string
+      - in: query
+        name: q
+        schema:
+          type: string
+      tags:
+      - showcase
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PublicShowcaseItem'
+          description: ''
+  /api/v1/showcase/{id}/:
+    get:
+      operationId: showcase_retrieve
+      description: Unauthenticated cached public showcase respecting ShowcasePermission
+        & restricted_fields.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - showcase
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicShowcaseItem'
+          description: ''
+  /api/v1/similarity/:
+    get:
+      operationId: similarity_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - similarity
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSimilarityReportList'
+          description: ''
+  /api/v1/similarity/{id}/:
+    get:
+      operationId: similarity_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this similarity report.
+        required: true
+      tags:
+      - similarity
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimilarityReport'
+          description: ''
+  /api/v1/similarity/{id}/download/:
+    get:
+      operationId: similarity_download_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this similarity report.
+        required: true
+      tags:
+      - similarity
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimilarityReport'
+          description: ''
+  /api/v1/similarity/{id}/review/:
+    post:
+      operationId: similarity_review_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this similarity report.
+        required: true
+      tags:
+      - similarity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimilarityReport'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SimilarityReport'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SimilarityReport'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimilarityReport'
+          description: ''
+  /api/v1/similarity/check/:
+    post:
+      operationId: similarity_check_create
+      tags:
+      - similarity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimilarityReport'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SimilarityReport'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SimilarityReport'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimilarityReport'
+          description: ''
+  /api/v1/sponsors/:
+    get:
+      operationId: sponsors_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - sponsors
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSponsorList'
+          description: ''
+    post:
+      operationId: sponsors_create
+      tags:
+      - sponsors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Sponsor'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Sponsor'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Sponsor'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sponsor'
+          description: ''
+  /api/v1/sponsors/{id}/:
+    get:
+      operationId: sponsors_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sponsor.
+        required: true
+      tags:
+      - sponsors
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sponsor'
+          description: ''
+    put:
+      operationId: sponsors_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sponsor.
+        required: true
+      tags:
+      - sponsors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Sponsor'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Sponsor'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Sponsor'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sponsor'
+          description: ''
+    patch:
+      operationId: sponsors_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sponsor.
+        required: true
+      tags:
+      - sponsors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSponsor'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSponsor'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSponsor'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sponsor'
+          description: ''
+    delete:
+      operationId: sponsors_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sponsor.
+        required: true
+      tags:
+      - sponsors
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/sponsors/{id}/verify/:
+    post:
+      operationId: sponsors_verify_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sponsor.
+        required: true
+      tags:
+      - sponsors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Sponsor'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Sponsor'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Sponsor'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sponsor'
+          description: ''
+  /api/v1/sponsors/agreements/:
+    get:
+      operationId: sponsors_agreements_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - sponsors
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSponsorshipAgreementList'
+          description: ''
+    post:
+      operationId: sponsors_agreements_create
+      tags:
+      - sponsors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SponsorshipAgreement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SponsorshipAgreement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SponsorshipAgreement'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SponsorshipAgreement'
+          description: ''
+  /api/v1/sponsors/agreements/{id}/:
+    get:
+      operationId: sponsors_agreements_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sponsorship agreement.
+        required: true
+      tags:
+      - sponsors
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SponsorshipAgreement'
+          description: ''
+    put:
+      operationId: sponsors_agreements_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sponsorship agreement.
+        required: true
+      tags:
+      - sponsors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SponsorshipAgreement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SponsorshipAgreement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SponsorshipAgreement'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SponsorshipAgreement'
+          description: ''
+    patch:
+      operationId: sponsors_agreements_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sponsorship agreement.
+        required: true
+      tags:
+      - sponsors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSponsorshipAgreement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSponsorshipAgreement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSponsorshipAgreement'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SponsorshipAgreement'
+          description: ''
+    delete:
+      operationId: sponsors_agreements_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this sponsorship agreement.
+        required: true
+      tags:
+      - sponsors
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/sponsors/milestones/:
+    get:
+      operationId: sponsors_milestones_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - sponsors
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPaymentMilestoneList'
+          description: ''
+    post:
+      operationId: sponsors_milestones_create
+      tags:
+      - sponsors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentMilestone'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PaymentMilestone'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PaymentMilestone'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMilestone'
+          description: ''
+  /api/v1/sponsors/milestones/{id}/:
+    get:
+      operationId: sponsors_milestones_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this payment milestone.
+        required: true
+      tags:
+      - sponsors
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMilestone'
+          description: ''
+    put:
+      operationId: sponsors_milestones_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this payment milestone.
+        required: true
+      tags:
+      - sponsors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentMilestone'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PaymentMilestone'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PaymentMilestone'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMilestone'
+          description: ''
+    patch:
+      operationId: sponsors_milestones_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this payment milestone.
+        required: true
+      tags:
+      - sponsors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPaymentMilestone'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPaymentMilestone'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPaymentMilestone'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMilestone'
+          description: ''
+    delete:
+      operationId: sponsors_milestones_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this payment milestone.
+        required: true
+      tags:
+      - sponsors
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/sponsors/milestones/{id}/mark_paid/:
+    post:
+      operationId: sponsors_milestones_mark_paid_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this payment milestone.
+        required: true
+      tags:
+      - sponsors
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentMilestone'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PaymentMilestone'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PaymentMilestone'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentMilestone'
+          description: ''
+  /api/v1/supervision/meetings/:
+    get:
+      operationId: supervision_meetings_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - supervision
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMeetingLogList'
+          description: ''
+    post:
+      operationId: supervision_meetings_create
+      tags:
+      - supervision
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MeetingLog'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MeetingLog'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MeetingLog'
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeetingLog'
+          description: ''
+  /api/v1/supervision/meetings/{id}/:
+    get:
+      operationId: supervision_meetings_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this meeting log.
+        required: true
+      tags:
+      - supervision
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeetingLog'
+          description: ''
+  /api/v1/supervision/meetings/{id}/feedback/:
+    post:
+      operationId: supervision_meetings_feedback_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this meeting log.
+        required: true
+      tags:
+      - supervision
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MeetingLog'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MeetingLog'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MeetingLog'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeetingLog'
+          description: ''
+  /api/v1/supervision/meetings/{id}/notes/:
+    post:
+      operationId: supervision_meetings_notes_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this meeting log.
+        required: true
+      tags:
+      - supervision
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MeetingLog'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MeetingLog'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MeetingLog'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeetingLog'
+          description: ''
+  /api/v1/supervision/repositories/:
+    get:
+      operationId: supervision_repositories_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - supervision
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProjectRepositoryLinkList'
+          description: ''
+    post:
+      operationId: supervision_repositories_create
+      tags:
+      - supervision
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectRepositoryLink'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProjectRepositoryLink'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProjectRepositoryLink'
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectRepositoryLink'
+          description: ''
+  /api/v1/supervision/repositories/{id}/:
+    get:
+      operationId: supervision_repositories_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this project repository link.
+        required: true
+      tags:
+      - supervision
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectRepositoryLink'
+          description: ''
+  /api/v1/teams/:
+    get:
+      operationId: teams_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - teams
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTeamList'
+          description: ''
+    post:
+      operationId: teams_create
+      tags:
+      - teams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Team'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Team'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Team'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Team'
+          description: ''
+  /api/v1/teams/{id}/:
+    get:
+      operationId: teams_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this team.
+        required: true
+      tags:
+      - teams
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Team'
+          description: ''
+  /api/v1/teams/{id}/invite/:
+    post:
+      operationId: teams_invite_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this team.
+        required: true
+      tags:
+      - teams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Team'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Team'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Team'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Team'
+          description: ''
+  /api/v1/teams/{id}/lock/:
+    post:
+      operationId: teams_lock_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this team.
+        required: true
+      tags:
+      - teams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Team'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Team'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Team'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Team'
+          description: ''
+  /api/v1/teams/{id}/remove_member/:
+    post:
+      operationId: teams_remove_member_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this team.
+        required: true
+      tags:
+      - teams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Team'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Team'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Team'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Team'
+          description: ''
+  /api/v1/teams/invitations/{invitation_id}/respond/:
+    post:
+      operationId: teams_invitations_respond_create
+      parameters:
+      - in: path
+        name: invitation_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - teams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Team'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Team'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Team'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Team'
+          description: ''
+components:
+  schemas:
+    AllocationMethodEnum:
+      enum:
+      - auto
+      - manual
+      type: string
+      description: |-
+        * `auto` - Algorithmic Allocation
+        * `manual` - Manual Override
+    ArchiveCreateInput:
+      type: object
+      properties:
+        allocation_id:
+          type: string
+          format: uuid
+        abstract:
+          type: string
+        keywords:
+          type: array
+          items:
+            type: string
+        repository_url:
+          oneOf:
+          - type: string
+            format: uri
+            default: ''
+          - type: string
+            maxLength: 0
+        outcomes:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+      required:
+      - abstract
+      - allocation_id
+    ArchiveEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        allocation:
+          type: string
+          format: uuid
+        problem_title:
+          type: string
+          readOnly: true
+        team_name:
+          type: string
+          readOnly: true
+        department:
+          type: string
+          readOnly: true
+        academic_year:
+          type: string
+          readOnly: true
+        abstract:
+          type: string
+        keywords: {}
+        repository_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        outcomes: {}
+        is_public:
+          type: boolean
+          readOnly: true
+          default: false
+        restricted_fields:
+          readOnly: true
+        archived_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - abstract
+      - academic_year
+      - allocation
+      - archived_at
+      - department
+      - id
+      - is_public
+      - problem_title
+      - restricted_fields
+      - team_name
+    DashboardOverviewResponse:
+      type: object
+      properties:
+        department_progress:
+          $ref: '#/components/schemas/DepartmentProgressMetrics'
+        similarity:
+          type: object
+          additionalProperties: {}
+        outcomes:
+          type: object
+          additionalProperties: {}
+        supervisors:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+      required:
+      - department_progress
+      - outcomes
+      - similarity
+      - supervisors
+    Deliverable:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        milestone:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        deliverable_type:
+          allOf:
+          - $ref: '#/components/schemas/DeliverableTypeEnum'
+          readOnly: true
+        versions:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeliverableVersion'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - deliverable_type
+      - description
+      - id
+      - milestone
+      - title
+      - versions
+    DeliverableTypeEnum:
+      enum:
+      - document
+      - code
+      - presentation
+      - dataset
+      - other
+      type: string
+      description: |-
+        * `document` - Document
+        * `code` - Code Archive
+        * `presentation` - Presentation
+        * `dataset` - Dataset
+        * `other` - Other
+    DeliverableVersion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        deliverable:
+          type: string
+          format: uuid
+          readOnly: true
+        submitted_by:
+          type: string
+          format: uuid
+          readOnly: true
+        submitted_by_username:
+          type: string
+          readOnly: true
+        original_filename:
+          type: string
+          readOnly: true
+        file_size:
+          type: integer
+          readOnly: true
+        mime_type:
+          type: string
+          readOnly: true
+        version_number:
+          type: integer
+          readOnly: true
+        submitted_at:
+          type: string
+          format: date-time
+          readOnly: true
+        checksum:
+          type: string
+          readOnly: true
+      required:
+      - checksum
+      - deliverable
+      - file_size
+      - id
+      - mime_type
+      - original_filename
+      - submitted_at
+      - submitted_by
+      - submitted_by_username
+      - version_number
+    DepartmentProgressItem:
+      type: object
+      properties:
+        department:
+          type: string
+        project_count:
+          type: integer
+        total_milestones:
+          type: integer
+        completed_milestones:
+          type: integer
+        overdue_milestones:
+          type: integer
+        completion_rate_pct:
+          type: number
+          format: double
+      required:
+      - completed_milestones
+      - completion_rate_pct
+      - department
+      - overdue_milestones
+      - project_count
+      - total_milestones
+    DepartmentProgressMetrics:
+      type: object
+      properties:
+        total_projects:
+          type: integer
+        total_milestones:
+          type: integer
+        completed_milestones:
+          type: integer
+        overdue_milestones:
+          type: integer
+        completion_rate_pct:
+          type: number
+          format: double
+        departments:
+          type: array
+          items:
+            $ref: '#/components/schemas/DepartmentProgressItem'
+      required:
+      - completed_milestones
+      - completion_rate_pct
+      - departments
+      - overdue_milestones
+      - total_milestones
+      - total_projects
+    Evaluation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        allocation:
+          type: string
+          format: uuid
+        examiner:
+          type: string
+          format: uuid
+          readOnly: true
+        rubric:
+          type: string
+          format: uuid
+        scores: {}
+        total_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          readOnly: true
+        comments:
+          type: string
+        is_final:
+          type: boolean
+        evaluated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - allocation
+      - evaluated_at
+      - examiner
+      - id
+      - rubric
+      - total_score
+    ExaminerVarianceItem:
+      type: object
+      properties:
+        examiner_id:
+          type: string
+        examiner_name:
+          type: string
+        evaluation_count:
+          type: integer
+        mean_score:
+          type: string
+        min_score:
+          type: string
+        max_score:
+          type: string
+        stddev:
+          type: string
+        deviation_from_overall_mean:
+          type: string
+      required:
+      - deviation_from_overall_mean
+      - evaluation_count
+      - examiner_id
+      - examiner_name
+      - max_score
+      - mean_score
+      - min_score
+      - stddev
+    ExaminerVarianceMetrics:
+      type: object
+      properties:
+        total_final_evaluations:
+          type: integer
+        overall_mean_score:
+          type: string
+        overall_stddev:
+          type: string
+        examiners:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExaminerVarianceItem'
+      required:
+      - examiners
+      - overall_mean_score
+      - overall_stddev
+      - total_final_evaluations
+    MeetingLog:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        allocation:
+          type: string
+          format: uuid
+          readOnly: true
+        created_by:
+          type: string
+          format: uuid
+          readOnly: true
+        scheduled_at:
+          type: string
+          format: date-time
+          readOnly: true
+        actual_date:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        agenda:
+          type: string
+          readOnly: true
+        notes:
+          type: string
+          readOnly: true
+        supervisor_feedback:
+          type: string
+          readOnly: true
+        action_items:
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/MeetingLogStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action_items
+      - actual_date
+      - agenda
+      - allocation
+      - created_at
+      - created_by
+      - id
+      - notes
+      - scheduled_at
+      - status
+      - supervisor_feedback
+    MeetingLogStatusEnum:
+      enum:
+      - scheduled
+      - completed
+      - cancelled
+      - no_show
+      type: string
+      description: |-
+        * `scheduled` - Scheduled
+        * `completed` - Completed
+        * `cancelled` - Cancelled
+        * `no_show` - No Show
+    Milestone:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        allocation:
+          type: string
+          format: uuid
+        team_name:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        due_date:
+          type: string
+          format: date
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/MilestoneStatusEnum'
+          readOnly: true
+        deliverables:
+          type: array
+          items:
+            $ref: '#/components/schemas/Deliverable'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - allocation
+      - completed_at
+      - created_at
+      - deliverables
+      - due_date
+      - id
+      - status
+      - team_name
+      - title
+    MilestoneStatusEnum:
+      enum:
+      - pending
+      - submitted
+      - approved
+      - overdue
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `submitted` - Submitted
+        * `approved` - Approved
+        * `overdue` - Overdue
+    Moderation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        allocation:
+          type: string
+          format: uuid
+        team_name:
+          type: string
+          readOnly: true
+        rubric:
+          type: string
+          format: uuid
+        rubric_name:
+          type: string
+          readOnly: true
+        triggered_by_rule:
+          type: string
+          maxLength: 120
+        divergence_percentage:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        moderator:
+          type: string
+          format: uuid
+          nullable: true
+        moderated_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        resolution:
+          type: string
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+        status:
+          $ref: '#/components/schemas/ModerationStatusEnum'
+      required:
+      - allocation
+      - divergence_percentage
+      - id
+      - rubric
+      - rubric_name
+      - team_name
+    ModerationStatusEnum:
+      enum:
+      - pending
+      - in_review
+      - resolved
+      type: string
+      description: |-
+        * `pending` - Pending Moderation
+        * `in_review` - In Review
+        * `resolved` - Resolved
+    PaginatedArchiveEntryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ArchiveEntry'
+    PaginatedDeliverableList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Deliverable'
+    PaginatedEvaluationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evaluation'
+    PaginatedMeetingLogList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/MeetingLog'
+    PaginatedMilestoneList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Milestone'
+    PaginatedModerationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Moderation'
+    PaginatedPaymentMilestoneList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentMilestone'
+    PaginatedProblemStatementList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProblemStatement'
+    PaginatedProjectAllocationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectAllocation'
+    PaginatedProjectRepositoryLinkList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectRepositoryLink'
+    PaginatedRubricList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Rubric'
+    PaginatedSimilarityReportList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SimilarityReport'
+    PaginatedSponsorList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sponsor'
+    PaginatedSponsorshipAgreementList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SponsorshipAgreement'
+    PaginatedTeamList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Team'
+    PaginatedVivaScheduleList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/VivaSchedule'
+    PatchedPaymentMilestone:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        agreement:
+          type: string
+          format: uuid
+        title:
+          type: string
+          maxLength: 200
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        due_date:
+          type: string
+          format: date
+        paid_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        reference_note:
+          type: string
+    PatchedProblemStatement:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 300
+        description:
+          type: string
+        department:
+          type: string
+          maxLength: 100
+        tags: {}
+        required_skills: {}
+        min_team_size:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        max_team_size:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        academic_year:
+          type: string
+          maxLength: 9
+        is_sponsored:
+          type: boolean
+        sponsor:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ProblemStatementStatusEnum'
+          readOnly: true
+        curator_notes:
+          type: string
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedSponsor:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        company_name:
+          type: string
+          maxLength: 200
+        website:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        industry:
+          type: string
+          maxLength: 100
+        tax_or_registration_id:
+          type: string
+          maxLength: 500
+        is_verified:
+          type: boolean
+          readOnly: true
+        verified_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedSponsorshipAgreement:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sponsor:
+          type: string
+          format: uuid
+          readOnly: true
+        problem_statement:
+          type: string
+          format: uuid
+        ip_terms:
+          type: string
+        total_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        agreement_document:
+          type: string
+          format: uri
+          nullable: true
+        signed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        status:
+          $ref: '#/components/schemas/SponsorshipAgreementStatusEnum'
+        payment_milestones:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentMilestone'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PaymentMilestone:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        agreement:
+          type: string
+          format: uuid
+        title:
+          type: string
+          maxLength: 200
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        due_date:
+          type: string
+          format: date
+        paid_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        reference_note:
+          type: string
+      required:
+      - agreement
+      - amount
+      - due_date
+      - id
+      - paid_at
+      - title
+    ProblemStatement:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 300
+        description:
+          type: string
+        department:
+          type: string
+          maxLength: 100
+        tags: {}
+        required_skills: {}
+        min_team_size:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        max_team_size:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        academic_year:
+          type: string
+          maxLength: 9
+        is_sponsored:
+          type: boolean
+        sponsor:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ProblemStatementStatusEnum'
+          readOnly: true
+        curator_notes:
+          type: string
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - academic_year
+      - created_at
+      - curator_notes
+      - department
+      - description
+      - id
+      - published_at
+      - sponsor
+      - status
+      - title
+    ProblemStatementStatusEnum:
+      enum:
+      - draft
+      - submitted
+      - approved
+      - published
+      - allocated
+      - archived
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `submitted` - Submitted for Review
+        * `approved` - Approved
+        * `published` - Published
+        * `allocated` - Allocated
+        * `archived` - Archived
+    ProjectAllocation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        team:
+          type: string
+          format: uuid
+          readOnly: true
+        team_name:
+          type: string
+          readOnly: true
+        problem_statement:
+          type: string
+          format: uuid
+          readOnly: true
+        problem_title:
+          type: string
+          readOnly: true
+        supervisor:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        supervisor_name:
+          type: string
+          nullable: true
+          readOnly: true
+        academic_year:
+          type: string
+          readOnly: true
+        allocation_method:
+          allOf:
+          - $ref: '#/components/schemas/AllocationMethodEnum'
+          readOnly: true
+        match_score:
+          type: number
+          format: double
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ProjectAllocationStatusEnum'
+          readOnly: true
+          default: active
+        notes:
+          type: string
+          readOnly: true
+        allocated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - academic_year
+      - allocated_at
+      - allocation_method
+      - id
+      - match_score
+      - notes
+      - problem_statement
+      - problem_title
+      - status
+      - supervisor
+      - supervisor_name
+      - team
+      - team_name
+    ProjectAllocationStatusEnum:
+      enum:
+      - active
+      - archived
+      type: string
+      description: |-
+        * `active` - Active
+        * `archived` - Archived
+    ProjectRepositoryLink:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        allocation:
+          type: string
+          format: uuid
+          readOnly: true
+        provider:
+          allOf:
+          - $ref: '#/components/schemas/ProviderEnum'
+          readOnly: true
+        repo_url:
+          type: string
+          format: uri
+          readOnly: true
+        sync_status:
+          allOf:
+          - $ref: '#/components/schemas/SyncStatusEnum'
+          readOnly: true
+        sync_error:
+          type: string
+          readOnly: true
+        last_synced_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        commit_summary:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - allocation
+      - commit_summary
+      - created_at
+      - id
+      - last_synced_at
+      - provider
+      - repo_url
+      - sync_error
+      - sync_status
+    ProviderEnum:
+      enum:
+      - github
+      - gitlab
+      type: string
+      description: |-
+        * `github` - GitHub
+        * `gitlab` - GitLab
+    PublicShowcaseItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        problem_title:
+          type: string
+        team_name:
+          type: string
+        department:
+          type: string
+        academic_year:
+          type: string
+        abstract:
+          type: string
+        keywords:
+          type: array
+          items:
+            type: string
+        sponsor_name:
+          type: string
+          nullable: true
+        repository_url:
+          type: string
+        final_report_url:
+          type: string
+          nullable: true
+        final_report_available:
+          type: boolean
+        outcomes:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        archived_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - abstract
+      - academic_year
+      - archived_at
+      - department
+      - final_report_available
+      - final_report_url
+      - id
+      - keywords
+      - outcomes
+      - problem_title
+      - repository_url
+      - sponsor_name
+      - team_name
+    ReviewStatusEnum:
+      enum:
+      - pending
+      - cleared
+      - confirmed_plagiarism
+      type: string
+      description: |-
+        * `pending` - Pending Review
+        * `cleared` - Cleared
+        * `confirmed_plagiarism` - Confirmed Plagiarism
+    Rubric:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 150
+        programme:
+          type: string
+          maxLength: 120
+        criteria: {}
+        total_max_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          readOnly: true
+        divergence_threshold_pct:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - name
+      - programme
+      - total_max_score
+    ShowcasePermissionInput:
+      type: object
+      properties:
+        is_public:
+          type: boolean
+        restricted_fields:
+          type: array
+          items:
+            type: string
+      required:
+      - is_public
+    SimilarityReport:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        deliverable_version:
+          type: string
+          format: uuid
+          readOnly: true
+        filename:
+          type: string
+          readOnly: true
+        version_number:
+          type: integer
+          readOnly: true
+        team_name:
+          type: string
+          readOnly: true
+        tool_used:
+          allOf:
+          - $ref: '#/components/schemas/ToolUsedEnum'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/SimilarityReportStatusEnum'
+          readOnly: true
+        similarity_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        threshold_used:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          readOnly: true
+        matched_sources:
+          readOnly: true
+        is_flagged:
+          type: boolean
+          readOnly: true
+        error_message:
+          type: string
+          readOnly: true
+        checked_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        reviewed_by:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        review_status:
+          allOf:
+          - $ref: '#/components/schemas/ReviewStatusEnum'
+          readOnly: true
+        review_notes:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - checked_at
+      - created_at
+      - deliverable_version
+      - error_message
+      - filename
+      - id
+      - is_flagged
+      - matched_sources
+      - review_notes
+      - review_status
+      - reviewed_by
+      - similarity_score
+      - status
+      - team_name
+      - threshold_used
+      - tool_used
+      - version_number
+    SimilarityReportStatusEnum:
+      enum:
+      - queued
+      - running
+      - completed
+      - failed
+      type: string
+      description: |-
+        * `queued` - Queued
+        * `running` - Running
+        * `completed` - Completed
+        * `failed` - Failed
+    Sponsor:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        company_name:
+          type: string
+          maxLength: 200
+        website:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        industry:
+          type: string
+          maxLength: 100
+        tax_or_registration_id:
+          type: string
+          maxLength: 500
+        is_verified:
+          type: boolean
+          readOnly: true
+        verified_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - company_name
+      - created_at
+      - id
+      - industry
+      - is_verified
+      - verified_at
+    SponsorshipAgreement:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sponsor:
+          type: string
+          format: uuid
+          readOnly: true
+        problem_statement:
+          type: string
+          format: uuid
+        ip_terms:
+          type: string
+        total_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        agreement_document:
+          type: string
+          format: uri
+          nullable: true
+        signed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        status:
+          $ref: '#/components/schemas/SponsorshipAgreementStatusEnum'
+        payment_milestones:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentMilestone'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - ip_terms
+      - payment_milestones
+      - problem_statement
+      - signed_at
+      - sponsor
+      - total_amount
+    SponsorshipAgreementStatusEnum:
+      enum:
+      - draft
+      - active
+      - completed
+      - terminated
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `active` - Active
+        * `completed` - Completed
+        * `terminated` - Terminated
+    SyncStatusEnum:
+      enum:
+      - pending
+      - synced
+      - error
+      type: string
+      description: |-
+        * `pending` - Pending Sync
+        * `synced` - Synced
+        * `error` - Sync Error
+    Team:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 150
+        academic_year:
+          type: string
+          maxLength: 9
+        leader:
+          type: string
+          format: uuid
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/TeamStatusEnum'
+          readOnly: true
+        is_cross_department:
+          type: boolean
+          readOnly: true
+        locked_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        members:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - academic_year
+      - created_at
+      - id
+      - is_cross_department
+      - leader
+      - locked_at
+      - members
+      - name
+      - status
+    TeamStatusEnum:
+      enum:
+      - forming
+      - locked
+      - disbanded
+      type: string
+      description: |-
+        * `forming` - Forming
+        * `locked` - Locked
+        * `disbanded` - Disbanded
+    ToolUsedEnum:
+      enum:
+      - jplag
+      - moss
+      - builtin_text
+      - builtin_code
+      - manual
+      type: string
+      description: |-
+        * `jplag` - JPlag
+        * `moss` - MOSS
+        * `builtin_text` - Built-in Text Analyzer
+        * `builtin_code` - Built-in Code Analyzer
+        * `manual` - Manual
+    VivaSchedule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        allocation:
+          type: string
+          format: uuid
+        team_name:
+          type: string
+          readOnly: true
+        problem_title:
+          type: string
+          readOnly: true
+        scheduled_at:
+          type: string
+          format: date-time
+        venue:
+          type: string
+          maxLength: 255
+        status:
+          allOf:
+          - $ref: '#/components/schemas/VivaScheduleStatusEnum'
+          readOnly: true
+        notes:
+          type: string
+        examiner_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          writeOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - allocation
+      - created_at
+      - examiner_ids
+      - id
+      - problem_title
+      - scheduled_at
+      - status
+      - team_name
+      - venue
+    VivaScheduleStatusEnum:
+      enum:
+      - scheduled
+      - completed
+      - rescheduled
+      type: string
+      description: |-
+        * `scheduled` - Scheduled
+        * `completed` - Completed
+        * `rescheduled` - Rescheduled
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

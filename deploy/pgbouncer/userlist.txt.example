@@ -1,0 +1,3 @@
+; Copy to deploy/pgbouncer/userlist.txt with real MD5 or SCRAM hashes before launching docker-compose.prod.yml.
+"capstone" "REPLACE_WITH_STRONG_HASH"
+
