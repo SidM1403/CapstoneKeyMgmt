@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: CapStoneMgmt 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-12 00:00+0000\n"
+"PO-Revision-Date: 2026-11-12 00:00+0000\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Workspace"
+msgstr "कार्यक्षेत्र"
+
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+msgid "Problem Marketplace"
+msgstr "परियोजना समस्या बाज़ार"
+
+msgid "Sponsor Portal"
+msgstr "प्रायोजक पोर्टल"
+
+msgid "Teams"
+msgstr "टीमें"
+
+msgid "Allocations"
+msgstr "आवंटन"
+
+msgid "Milestones"
+msgstr "मील के पत्थर"
+
+msgid "Supervision"
+msgstr "पर्यवेक्षण"
+
+msgid "Similarity"
+msgstr "समानता जांच"
+
+msgid "Evaluations"
+msgstr "मूल्यांकन"
+
+msgid "Archive"
+msgstr "संग्रह"
+
+msgid "Showcase"
+msgstr "प्रदर्शनी"
+
+msgid "Dashboards"
+msgstr "विभाग डैशबोर्ड"
+
+msgid "My Profile"
+msgstr "मेरी प्रोफ़ाइल"
+
+msgid "Privacy & Consent"
+msgstr "गोपनीयता और सहमति"
+
+msgid "Capstone & Sponsored Project Management Platform"
+msgstr "कैपस्टोन और प्रायोजित परियोजना प्रबंधन मंच"
+
+msgid "End-to-end management for academic problem statements, team formation, fair allocation, milestone tracking, evaluation, and institutional archiving."
+msgstr "शैक्षणिक समस्या विवरण, टीम निर्माण, निष्पक्ष आवंटन, मील के पत्थर ट्रैकिंग, मूल्यांकन और संस्थागत संग्रह के लिए संपूर्ण प्रबंधन।"
+
+msgid "Marketplace & Sponsors"
+msgstr "समस्या बाज़ार और प्रायोजक"
+
+msgid "Milestones & Supervision"
+msgstr "मील के पत्थर और पर्यवेक्षण"
+
+msgid "Evaluation & Showcase"
+msgstr "मूल्यांकन और प्रदर्शनी"
+

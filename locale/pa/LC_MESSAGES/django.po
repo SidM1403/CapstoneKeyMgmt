@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: CapStoneMgmt 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-12 00:00+0000\n"
+"PO-Revision-Date: 2026-11-12 00:00+0000\n"
+"Language: pa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Workspace"
+msgstr "ਕਾਰਜ-ਖੇਤਰ"
+
+msgid "Dashboard"
+msgstr "ਡੈਸ਼ਬੋਰਡ"
+
+msgid "Problem Marketplace"
+msgstr "ਪ੍ਰੋਜੈਕਟ ਸਮੱਸਿਆ ਬਜ਼ਾਰ"
+
+msgid "Sponsor Portal"
+msgstr "ਸਪਾਂਸਰ ਪੋਰਟਲ"
+
+msgid "Teams"
+msgstr "ਟੀਮਾਂ"
+
+msgid "Allocations"
+msgstr "ਵੰਡ"
+
+msgid "Milestones"
+msgstr "ਮੀਲ ਪੱਥਰ"
+
+msgid "Supervision"
+msgstr "ਨਿਗਰਾਨੀ"
+
+msgid "Similarity"
+msgstr "ਸਮਾਨਤਾ ਜਾਂਚ"
+
+msgid "Evaluations"
+msgstr "ਮੁਲਾਂਕਣ"
+
+msgid "Archive"
+msgstr "ਆਰਕਾਈਵ"
+
+msgid "Showcase"
+msgstr "ਪ੍ਰਦਰਸ਼ਨੀ"
+
+msgid "Dashboards"
+msgstr "ਵਿਭਾਗ ਡੈਸ਼ਬੋਰਡ"
+
+msgid "My Profile"
+msgstr "ਮੇਰੀ ਪ੍ਰੋਫਾਈਲ"
+
+msgid "Privacy & Consent"
+msgstr "ਗੋਪਨੀਯਤਾ ਅਤੇ ਸਹਿਮਤੀ"
+
+msgid "Capstone & Sponsored Project Management Platform"
+msgstr "ਕੈਪਸਟੋਨ ਅਤੇ ਸਪਾਂਸਰਡ ਪ੍ਰੋਜੈਕਟ ਪ੍ਰਬੰਧਨ ਪਲੇਟਫਾਰਮ"
+
+msgid "End-to-end management for academic problem statements, team formation, fair allocation, milestone tracking, evaluation, and institutional archiving."
+msgstr "ਅਕਾਦਮਿਕ ਸਮੱਸਿਆ ਬਿਆਨ, ਟੀਮ ਗਠਨ, ਨਿਰਪੱਖ ਵੰਡ, ਮੀਲ ਪੱਥਰ ਟਰੈਕਿੰਗ, ਮੁਲਾਂਕਣ ਅਤੇ ਸੰਸਥਾਗਤ ਆਰਕਾਈਵਿੰਗ ਲਈ ਸੰਪੂਰਨ ਪ੍ਰਬੰਧਨ।"
+
+msgid "Marketplace & Sponsors"
+msgstr "ਬਜ਼ਾਰ ਅਤੇ ਸਪਾਂਸਰ"
+
+msgid "Milestones & Supervision"
+msgstr "ਮੀਲ ਪੱਥਰ ਅਤੇ ਨਿਗਰਾਨੀ"
+
+msgid "Evaluation & Showcase"
+msgstr "ਮੁਲਾਂਕਣ ਅਤੇ ਪ੍ਰਦਰਸ਼ਨੀ"
+

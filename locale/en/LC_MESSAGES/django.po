@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: CapStoneMgmt 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-12 00:00+0000\n"
+"PO-Revision-Date: 2026-11-12 00:00+0000\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Workspace"
+msgstr "Workspace"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Problem Marketplace"
+msgstr "Problem Marketplace"
+
+msgid "Sponsor Portal"
+msgstr "Sponsor Portal"
+
+msgid "Teams"
+msgstr "Teams"
+
+msgid "Allocations"
+msgstr "Allocations"
+
+msgid "Milestones"
+msgstr "Milestones"
+
+msgid "Supervision"
+msgstr "Supervision"
+
+msgid "Similarity"
+msgstr "Similarity"
+
+msgid "Evaluations"
+msgstr "Evaluations"
+
+msgid "Archive"
+msgstr "Archive"
+
+msgid "Showcase"
+msgstr "Showcase"
+
+msgid "Dashboards"
+msgstr "Dashboards"
+
+msgid "My Profile"
+msgstr "My Profile"
+
+msgid "Privacy & Consent"
+msgstr "Privacy & Consent"
+
+msgid "Capstone & Sponsored Project Management Platform"
+msgstr "Capstone & Sponsored Project Management Platform"
+
+msgid "End-to-end management for academic problem statements, team formation, fair allocation, milestone tracking, evaluation, and institutional archiving."
+msgstr "End-to-end management for academic problem statements, team formation, fair allocation, milestone tracking, evaluation, and institutional archiving."
+
+msgid "Marketplace & Sponsors"
+msgstr "Marketplace & Sponsors"
+
+msgid "Milestones & Supervision"
+msgstr "Milestones & Supervision"
+
+msgid "Evaluation & Showcase"
+msgstr "Evaluation & Showcase"
+
