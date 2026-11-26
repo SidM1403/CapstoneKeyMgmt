@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Sponsor & Payment Management · CapStoneMgmt" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <h1 class="text-2xl font-bold text-slate-900">{% trans "Sponsor Verification & Payment Tracking" %}</h1>
+
+  <section class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+    <h2 class="text-base font-semibold text-slate-900 mb-3">{% trans "Registered Sponsors" %}</h2>
+    <div class="divide-y divide-slate-100">
+      {% for sp in sponsors %}
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-medium text-sm text-slate-900">{{ sp.company_name }}</p>
+            <p class="text-xs text-slate-500">{{ sp.industry }} · {{ sp.contact_person.username }}</p>
+          </div>
+          <form method="post" action="{% url 'sponsors:verify' pk=sp.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="approve" value="{% if sp.is_verified %}false{% else %}true{% endif %}">
+            <button type="submit" class="px-3 py-1.5 text-xs rounded-md {% if sp.is_verified %}border border-amber-300 text-amber-800{% else %}bg-emerald-700 text-white{% endif %}">
+              {% if sp.is_verified %}{% trans "Revoke Verification" %}{% else %}{% trans "Verify Sponsor" %}{% endif %}
+            </button>
+          </form>
+        </div>
+      {% empty %}
+        <p class="text-sm text-slate-500">{% trans "No sponsors registered yet." %}</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+    <h2 class="text-base font-semibold text-slate-900 mb-3">{% trans "Payment Milestones" %}</h2>
+    <div class="divide-y divide-slate-100">
+      {% for m in milestones %}
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-medium text-sm text-slate-900">{{ m.title }} — {{ m.amount }}</p>
+            <p class="text-xs text-slate-500">{{ m.agreement.sponsor.company_name }} · {% trans "Due" %} {{ m.due_date }}</p>
+          </div>
+          {% if m.is_paid %}
+            {% include "components/_status_badge.html" with status="completed" label="Paid" %}
+          {% else %}
+            <form method="post" action="{% url 'sponsors:milestone_paid' pk=m.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="px-3.5 py-1.5 bg-slate-950 hover:bg-black text-white text-xs font-semibold rounded-lg shadow-xs transition-colors">{% trans "Mark Paid" %}</button>
+            </form>
+          {% endif %}
+        </div>
+      {% empty %}
+        <p class="text-sm text-slate-500">{% trans "No payment milestones found." %}</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+

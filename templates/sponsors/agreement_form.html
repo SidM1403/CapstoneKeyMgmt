@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Create Sponsorship Agreement · CapStoneMgmt" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-xl bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+  <h1 class="text-xl font-bold text-slate-900 mb-4">{% trans "Create Sponsorship Agreement" %}</h1>
+  <form method="post" enctype="multipart/form-data" class="space-y-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="px-5 py-2.5 bg-slate-950 hover:bg-black text-white text-sm font-semibold rounded-xl shadow-xs transition-colors">
+      {% trans "Save Agreement" %}
+    </button>
+  </form>
+</div>
+{% endblock %}
+

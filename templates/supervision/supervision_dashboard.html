@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Supervision & Git · CapStoneMgmt" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-900">{% trans "Supervision & Repository Activity" %}</h1>
+    <p class="text-sm text-slate-600">{% trans "Manage supervisor meetings, minutes, action items, and asynchronous Git repository synchronization." %}</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-3">
+      <h2 class="text-base font-semibold text-slate-900">{% trans "Schedule Supervision Meeting" %}</h2>
+      <form method="post" action="{% url 'supervision:schedule_meeting' %}" class="space-y-3">
+        {% csrf_token %}
+        {% for field in schedule_form %}
+          <div>
+            <label for="{{ field.id_for_label }}" class="block text-xs font-medium text-slate-600 mb-1">{{ field.label }}</label>
+            {{ field }}
+          </div>
+        {% endfor %}
+        <button type="submit" class="px-5 py-2.5 bg-slate-950 hover:bg-black text-white text-sm font-semibold rounded-xl shadow-xs transition-colors">
+          {% trans "Schedule Meeting" %}
+        </button>
+      </form>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-3">
+      <h2 class="text-base font-semibold text-slate-900">{% trans "Link Git Repository" %}</h2>
+      <form method="post" action="{% url 'supervision:link_repository' %}" class="space-y-3">
+        {% csrf_token %}
+        {% for field in repo_form %}
+          <div>
+            <label for="{{ field.id_for_label }}" class="block text-xs font-medium text-slate-600 mb-1">{{ field.label }}</label>
+            {{ field }}
+          </div>
+        {% endfor %}
+        <button type="submit" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-md">
+          {% trans "Link & Queue Sync" %}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  {% if repo_links %}
+    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-3">
+      <h2 class="text-lg font-semibold text-slate-900">{% trans "Linked Repositories" %}</h2>
+      <div class="divide-y divide-slate-200 text-sm">
+        {% for link in repo_links %}
+          <div class="py-3 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="font-medium text-slate-900">{{ link.allocation.team.name }}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 ml-2">{{ link.get_provider_display }}</span>
+              <div class="text-xs text-orange-600 font-mono mt-0.5">{{ link.repo_url }}</div>
+              {% if link.commit_summary %}
+                <div class="text-xs text-slate-600 mt-1">
+                  {% trans "Commits:" %} {{ link.commit_summary.recent_commit_count|default:0 }}
+                  {% if link.commit_summary.latest_commit_sha %} · Latest: {{ link.commit_summary.latest_commit_sha }}{% endif %}
+                </div>
+              {% endif %}
+              {% if link.sync_error %}
+                <div class="text-xs text-red-600 mt-1">{{ link.sync_error }}</div>
+              {% endif %}
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-medium
+              {% if link.sync_status == 'synced' %}bg-emerald-100 text-emerald-800
+              {% elif link.sync_status == 'error' %}bg-red-100 text-red-800
+              {% else %}bg-amber-100 text-amber-800{% endif %}">
+              {{ link.get_sync_status_display }}
+            </span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-4">
+    <h2 class="text-lg font-semibold text-slate-900">{% trans "Meeting Logs" %}</h2>
+    {% for meeting in meetings %}
+      <div class="border border-slate-200 rounded-md p-4 space-y-3 text-sm">
+        <div class="flex flex-wrap justify-between gap-2">
+          <div>
+            <span class="font-semibold text-slate-900">{{ meeting.allocation.team.name }}</span>
+            <span class="text-xs text-slate-500 ml-2">{{ meeting.scheduled_at }}</span>
+          </div>
+          <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700">{{ meeting.get_status_display }}</span>
+        </div>
+        <p class="text-slate-700"><strong>{% trans "Agenda:" %}</strong> {{ meeting.agenda }}</p>
+        {% if meeting.notes %}
+          <p class="text-slate-700"><strong>{% trans "Notes:" %}</strong> {{ meeting.notes }}</p>
+        {% endif %}
+        {% if meeting.action_items %}
+          <ul class="list-disc pl-5 text-xs text-slate-600">
+            {% for item in meeting.action_items %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        {% if meeting.supervisor_feedback %}
+          <p class="text-emerald-800 bg-emerald-50 border border-emerald-200 rounded p-2 text-xs">
+            <strong>{% trans "Supervisor Feedback:" %}</strong> {{ meeting.supervisor_feedback }}
+          </p>
+        {% endif %}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+          <form method="post" action="{% url 'supervision:record_notes' meeting.id %}" class="space-y-2">
+            {% csrf_token %}
+            <textarea name="notes" rows="2" placeholder="{% trans 'Meeting minutes...' %}" class="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs">{{ meeting.notes }}</textarea>
+            <input type="hidden" name="status" value="completed">
+            <button type="submit" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-white text-xs rounded">{% trans "Save Notes" %}</button>
+          </form>
+          {% if can_give_feedback %}
+            <form method="post" action="{% url 'supervision:add_feedback' meeting.id %}" class="space-y-2">
+              {% csrf_token %}
+              <textarea name="supervisor_feedback" rows="2" placeholder="{% trans 'Supervisor feedback...' %}" class="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs">{{ meeting.supervisor_feedback }}</textarea>
+              <button type="submit" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs rounded">{% trans "Save Feedback" %}</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-sm text-slate-600">{% trans "No supervision meetings logged yet." %}</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+

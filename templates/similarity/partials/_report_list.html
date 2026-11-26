@@ -1,0 +1,86 @@
+{% load i18n %}
+<div class="space-y-4">
+  {% for report in reports %}
+    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-3 text-sm">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="font-semibold text-slate-900">
+            {{ report.deliverable_version.deliverable.milestone.allocation.team.name }} ·
+            {{ report.deliverable_version.original_filename }} (v{{ report.deliverable_version.version_number }})
+          </h2>
+          <p class="text-xs text-slate-500">
+            {{ report.get_tool_used_display }} · {% trans "Threshold:" %} {{ report.threshold_used }}%
+            {% if report.checked_at %} · {% trans "Checked:" %} {{ report.checked_at }}{% endif %}
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          {% if report.similarity_score is not None %}
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold
+              {% if report.is_flagged %}bg-red-100 text-red-800{% else %}bg-emerald-100 text-emerald-800{% endif %}">
+              {{ report.similarity_score }}%
+            </span>
+          {% endif %}
+          <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
+            {{ report.get_status_display }}
+          </span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-medium
+            {% if report.review_status == 'confirmed_plagiarism' %}bg-red-100 text-red-800
+            {% elif report.review_status == 'cleared' %}bg-emerald-100 text-emerald-800
+            {% else %}bg-amber-100 text-amber-800{% endif %}">
+            {{ report.get_review_status_display }}
+          </span>
+        </div>
+      </div>
+
+      {% if report.error_message %}
+        <div class="bg-red-50 border border-red-200 rounded p-2.5 text-xs text-red-700">
+          {{ report.error_message }}
+        </div>
+      {% endif %}
+
+      {% if report.matched_sources %}
+        <div class="bg-slate-50 border border-slate-200 rounded p-3 text-xs space-y-1">
+          <div class="font-semibold text-slate-700">{% trans "Top Matched Corpus Sources:" %}</div>
+          {% for src in report.matched_sources %}
+            <div>{{ src.label }} — <strong>{{ src.similarity_pct }}%</strong></div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div class="flex gap-3 text-xs">
+          {% if report.report_file %}
+            <a href="{% url 'similarity:download' report.id %}" class="text-blue-700 hover:underline font-medium">
+              {% trans "Download Report" %}
+            </a>
+          {% endif %}
+          {% if can_review %}
+            <form method="post" action="{% url 'similarity:trigger' report.deliverable_version_id %}">
+              {% csrf_token %}
+              <button type="submit" class="text-slate-700 hover:underline">{% trans "Re-check" %}</button>
+            </form>
+          {% endif %}
+        </div>
+
+        {% if can_review %}
+          <form method="post" action="{% url 'similarity:review' report.id %}" class="flex flex-wrap items-center gap-2">
+            {% csrf_token %}
+            <select name="decision" class="px-2.5 py-1.5 border border-slate-300 rounded text-xs bg-white">
+              <option value="cleared">{% trans "Clear Submission" %}</option>
+              <option value="confirmed_plagiarism">{% trans "Confirm Plagiarism" %}</option>
+            </select>
+            <input type="text" name="notes" value="{{ report.review_notes }}" placeholder="{% trans 'Review notes...' %}" class="px-2.5 py-1.5 border border-slate-300 rounded text-xs w-48">
+            <button type="submit" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded">
+              {% trans "Save Decision" %}
+            </button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <div class="bg-white border border-slate-200 rounded-lg p-6 text-sm text-slate-600">
+      {% trans "No similarity reports match the current filter." %}
+    </div>
+  {% endfor %}
+</div>
+

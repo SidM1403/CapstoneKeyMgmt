@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Problem Statement Form · CapStoneMgmt" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+  <h1 class="text-xl font-bold text-slate-900 mb-4">
+    {% if problem %}{% trans "Edit Problem Statement" %}{% else %}{% trans "New Problem Statement" %}{% endif %}
+  </h1>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    {% if form.errors %}
+      <div class="p-3 bg-red-50 border border-red-200 rounded-md text-sm text-red-800">{{ form.errors }}</div>
+    {% endif %}
+    {{ form.as_p }}
+    <button type="submit" class="px-5 py-2.5 bg-slate-950 hover:bg-black text-white text-sm font-semibold rounded-xl shadow-xs transition-colors">
+      {% trans "Save Draft" %}
+    </button>
+  </form>
+</div>
+{% endblock %}
+

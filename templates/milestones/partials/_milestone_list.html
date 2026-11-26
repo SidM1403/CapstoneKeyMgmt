@@ -1,0 +1,116 @@
+{% load i18n %}
+<div class="space-y-4">
+  {% for milestone in milestones %}
+    <div class="stripe-glass-card rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-orange-600 uppercase tracking-wider">CHECKPOINT</span>
+            <span class="text-slate-300">/</span>
+            <span class="text-xs font-mono text-slate-500">{% trans "Due:" %} <span class="font-bold text-slate-800">{{ milestone.due_date }}</span></span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-950">{{ milestone.title }}</h2>
+          <p class="text-xs text-slate-500 font-mono">
+            {{ milestone.allocation.team.name }} &middot; {{ milestone.allocation.problem_statement.title }}
+          </p>
+          {% if milestone.description %}
+            <p class="text-xs sm:text-sm text-slate-600 pt-1 leading-relaxed">{{ milestone.description }}</p>
+          {% endif %}
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <span class="px-3 py-1 rounded-full text-xs font-mono font-bold
+            {% if milestone.status == 'approved' %}bg-emerald-50 text-emerald-800 border border-emerald-200
+            {% elif milestone.status == 'overdue' %}bg-rose-50 text-rose-800 border border-rose-200
+            {% elif milestone.status == 'submitted' %}bg-amber-50 text-amber-900 border border-amber-300 shadow-xs
+            {% else %}bg-slate-100 text-slate-700 border border-slate-200{% endif %}">
+            {% if milestone.status == 'approved' %}&#10003; {% elif milestone.status == 'submitted' %}&#9679; {% endif %}
+            {{ milestone.get_status_display }}
+          </span>
+
+          {% if can_manage and milestone.status != 'approved' %}
+            <form method="post" action="{% url 'milestones:approve' milestone.id %}">
+              {% csrf_token %}
+              <button type="submit" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-1 cursor-pointer">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span>{% trans "Approve Milestone" %}</span>
+              </button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Deliverables List -->
+      <div class="space-y-3">
+        {% for deliv in milestone.deliverables.all %}
+          <div class="border border-slate-200/90 rounded-xl p-4 bg-slate-50/60 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-slate-900">{{ deliv.title }}</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 font-medium">
+                  {{ deliv.get_deliverable_type_display }}
+                </span>
+              </div>
+
+              {% if is_student and milestone.status != 'approved' %}
+                <form method="post" action="{% url 'milestones:submit' deliv.id %}" enctype="multipart/form-data" class="flex flex-wrap items-center gap-2">
+                  {% csrf_token %}
+                  <input type="file" name="file" required class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-200 file:text-slate-800 hover:file:bg-slate-300 cursor-pointer">
+                  <button type="submit" class="px-3.5 py-1.5 bg-slate-950 hover:bg-black text-white text-xs font-bold rounded-xl shadow-xs transition-all cursor-pointer">
+                    {% trans "Upload Version" %}
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+
+            {% if deliv.versions.all %}
+              <ul class="text-xs space-y-2 pt-1">
+                {% for ver in deliv.versions.all %}
+                  <li class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200">
+                        v{{ ver.version_number }}
+                      </span>
+                      <span class="font-semibold text-slate-900">{{ ver.original_filename }}</span>
+                      <span class="text-[10px] font-mono text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
+                        SHA-256: {{ ver.checksum|slice:":12" }}…
+                      </span>
+                    </div>
+                    <a href="{% url 'milestones:download' ver.id %}"
+                       class="inline-flex items-center gap-1 text-xs font-bold text-orange-600 hover:text-orange-700 transition-colors">
+                      <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                      <span>{% trans "Download" %}</span>
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p class="text-xs text-slate-400 font-mono">{% trans "No versions uploaded yet." %}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% empty %}
+    <div class="bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-14 text-center shadow-xs space-y-4">
+      <div class="h-12 w-12 mx-auto rounded-2xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center shadow-xs">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+      </div>
+      <div class="max-w-md mx-auto space-y-1.5">
+        <h3 class="text-base font-bold text-slate-900">{% trans "No milestones found for your active projects." %}</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">
+          {% trans "Track scheduled checkpoints, upload versioned artifacts, and review approvals once your team receives project allocation." %}
+        </p>
+      </div>
+      {% if can_manage %}
+        <div class="pt-2 flex flex-wrap justify-center gap-2.5">
+          <a href="{% url 'milestones:apply_template' %}"
+             class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-950 hover:bg-black text-white text-xs font-bold rounded-xl shadow-md shadow-orange-500/10 hover:shadow-orange-500/20 transition-all">
+            <span>{% trans "Apply Programme Template" %}</span>
+            &rarr;
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>

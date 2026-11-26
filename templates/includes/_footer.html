@@ -1,0 +1,62 @@
+{% load i18n %}
+<!-- Normal-Sized, Clean & Balanced LPU Keystone Footer with Dark Mode -->
+<div class="border-t border-stone-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 text-slate-600 dark:text-slate-400 font-sans transition-colors duration-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    
+    <!-- Top Row: Brand & Primary Navigation -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-4 border-b border-stone-200/70 dark:border-slate-800">
+      
+      <!-- Brand, LPU Affiliation & Live System Status -->
+      <div class="flex items-center gap-3 flex-wrap justify-center md:justify-start">
+        <div class="h-7 w-7 rounded-lg bg-gradient-to-tr from-orange-500 via-amber-500 to-rose-500 flex items-center justify-center text-white shadow-xs shrink-0">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"/>
+            <path d="M12 22V12"/>
+            <path d="M20 7l-8 5-8-5"/>
+          </svg>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-bold text-slate-950 dark:text-white tracking-tight">Keystone</span>
+          <span class="text-slate-300 dark:text-slate-600">&middot;</span>
+          <span class="text-xs text-slate-600 dark:text-slate-400 font-medium">Lovely Professional University</span>
+        </div>
+        <a href="{% url 'health' %}"
+           class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-medium hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors">
+          <span class="relative flex h-1.5 w-1.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+          </span>
+          <span>{% trans "All Systems Operational" %}</span>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex items-center flex-wrap justify-center gap-x-5 gap-y-1.5 text-xs font-medium text-slate-600 dark:text-slate-400" aria-label="{% trans 'Footer Navigation' %}">
+        <a href="{% url 'problems:list' %}" class="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">{% trans "Problem Marketplace" %}</a>
+        <a href="{% url 'allocations:list' %}" class="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">{% trans "Allocations" %}</a>
+        <a href="{% url 'showcase:list' %}" class="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">{% trans "Public Showcase" %}</a>
+        <a href="{% url 'accounts:privacy' %}" class="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">{% trans "DPDP Privacy" %}</a>
+        <a href="{% url 'health' %}" class="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">{% trans "System Health" %}</a>
+        {% if not user.is_authenticated %}
+          <a href="{% url 'accounts:login' %}" class="font-bold text-slate-900 dark:text-white hover:text-orange-600 dark:hover:text-orange-400 transition-colors">{% trans "Sign In" %} &rarr;</a>
+        {% endif %}
+      </nav>
+
+    </div>
+
+    <!-- Bottom Row: Attribution & Academic Details -->
+    <div class="pt-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2 text-center sm:text-left flex-wrap">
+        <span>&copy; 2026&ndash;2027 Lovely Professional University</span>
+        <span class="text-slate-300 dark:text-slate-600">&middot;</span>
+        <span>School of Computer Science &amp; Engineering</span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+        <span>Academic Year 2026&ndash;2027</span>
+        <span class="text-slate-300 dark:text-slate-600">&middot;</span>
+        <span>{% trans "All Rights Reserved" %}</span>
+      </div>
+    </div>
+
+  </div>
+</div>

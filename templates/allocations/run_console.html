@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Allocation Console · Keystone" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="space-y-1">
+    <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-orange-200 bg-white text-[11px] font-mono text-slate-800 shadow-2xs">
+      <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
+      <span class="font-bold text-slate-900">Keystone</span>
+      <span class="text-slate-300">/</span>
+      <span class="font-semibold text-orange-700">{% trans "Allocations" %}</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+      {% trans "Fair Allocation Engine Console" %}
+    </h1>
+    <p class="text-xs sm:text-sm text-slate-500 max-w-2xl">
+      {% trans "Preview dry-run matchings or atomically commit team-to-project and supervisor assignments using Google OR-Tools CP-SAT." %}
+    </p>
+  </div>
+
+  <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs">
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      <div class="flex flex-wrap items-center gap-6">
+        <div>
+          <label for="{{ form.academic_year.id_for_label }}" class="block text-xs font-bold text-slate-800 mb-1">
+            {% trans "Academic Year" %}
+          </label>
+          {{ form.academic_year }}
+        </div>
+        <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-700 mt-4 cursor-pointer font-medium">
+          {{ form.dry_run }}
+          <span>{{ form.dry_run.label }}</span>
+        </label>
+        <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-700 mt-4 cursor-pointer font-medium">
+          {{ form.allow_unranked_fallback }}
+          <span>{{ form.allow_unranked_fallback.label }}</span>
+        </label>
+      </div>
+      <button type="submit" class="px-5 py-2.5 bg-slate-950 hover:bg-black text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-orange-500/10 hover:shadow-orange-500/20 transition-all cursor-pointer">
+        {% trans "Execute Allocation Run" %} &rarr;
+      </button>
+    </form>
+  </div>
+
+  {% if report %}
+    <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 class="text-base font-bold text-slate-900">
+          {% if report.dry_run %}{% trans "Dry-Run Preview Results" %}{% else %}{% trans "Committed Allocation Results" %}{% endif %}
+        </h2>
+        <span class="text-xs font-mono font-bold px-3 py-1 rounded-full {% if report.dry_run %}bg-amber-50 text-amber-900 border border-amber-200{% else %}bg-emerald-50 text-emerald-800 border border-emerald-200{% endif %}">
+          {{ report.assigned_count }} {% trans "Assigned" %} &middot; {{ report.unassigned_count }} {% trans "Unassigned" %}
+        </span>
+      </div>
+
+      {% if report.assignments %}
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead>
+              <tr class="bg-slate-50/80 text-left text-xs font-mono font-semibold text-slate-500 uppercase tracking-wider">
+                <th class="py-2.5 px-4">{% trans "Team" %}</th>
+                <th class="py-2.5 px-4">{% trans "Problem" %}</th>
+                <th class="py-2.5 px-4">{% trans "Pref Rank" %}</th>
+                <th class="py-2.5 px-4">{% trans "Supervisor" %}</th>
+                <th class="py-2.5 px-4">{% trans "Score" %}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 bg-white">
+              {% for row in report.assignments %}
+                <tr class="hover:bg-orange-50/20 transition-colors">
+                  <td class="py-2.5 px-4 font-bold text-slate-900">{{ row.team_name }}</td>
+                  <td class="py-2.5 px-4 text-slate-800 font-medium">{{ row.problem_title }}</td>
+                  <td class="py-2.5 px-4 text-slate-600 font-mono text-xs">{% if row.preference_rank %}#{{ row.preference_rank }}{% else %}Fallback{% endif %}</td>
+                  <td class="py-2.5 px-4 text-slate-600">{{ row.supervisor_name|default:"—" }}</td>
+                  <td class="py-2.5 px-4 font-mono font-bold text-slate-900">{{ row.score|floatformat:1 }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+
+      {% if report.unassigned %}
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm space-y-1">
+          <h3 class="font-bold text-amber-900">{% trans "Unassigned Teams" %}</h3>
+          {% for item in report.unassigned %}
+            <div class="text-amber-800"><strong>{{ item.team_name }}:</strong> {{ item.reason }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if allocations %}
+    <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">{% trans "Active Allocations" %}</h2>
+        <span class="text-xs font-mono text-slate-500">{{ allocations|length }} Active</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead>
+            <tr class="bg-slate-50/80 text-left text-xs font-mono font-semibold text-slate-500 uppercase tracking-wider">
+              <th class="py-3 px-5">{% trans "Team" %}</th>
+              <th class="py-3 px-5">{% trans "Problem" %}</th>
+              <th class="py-3 px-5">{% trans "Supervisor" %}</th>
+              <th class="py-3 px-5">{% trans "Method" %}</th>
+              <th class="py-3 px-5 text-right">{% trans "Override" %}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 bg-white">
+            {% for alloc in allocations %}
+              <tr class="hover:bg-orange-50/20 transition-colors">
+                <td class="py-3 px-5 font-bold text-slate-900">{{ alloc.team.name }}</td>
+                <td class="py-3 px-5 text-slate-800 font-medium">{{ alloc.problem_statement.title }}</td>
+                <td class="py-3 px-5 text-slate-600">{% if alloc.supervisor %}{{ alloc.supervisor.get_full_name|default:alloc.supervisor.username }}{% else %}—{% endif %}</td>
+                <td class="py-3 px-5 text-slate-500 font-mono text-xs">{{ alloc.get_allocation_method_display }}</td>
+                <td class="py-3 px-5 text-right">
+                  <a href="{% url 'allocations:adjust' alloc.id %}" class="text-xs font-bold text-orange-600 hover:text-orange-700 hover:underline">{% trans "Adjust" %}</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

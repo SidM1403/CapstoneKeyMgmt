@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Privacy & DPDP Controls" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <section class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+    <h1 class="text-xl font-bold text-slate-900 mb-2">{% trans "Privacy & Consent Management (DPDP Act 2023)" %}</h1>
+    <p class="text-sm text-slate-600 mb-4">{% trans "Manage purpose-specific consent, download your personal data, or request account anonymization." %}</p>
+
+    <div class="space-y-3">
+      {% for item in purposes %}
+        <form method="post" class="flex items-center justify-between p-3 rounded-md border border-slate-200">
+          {% csrf_token %}
+          <input type="hidden" name="purpose" value="{{ item.code }}">
+          <div>
+            <p class="text-sm font-medium text-slate-900">{{ item.label }}</p>
+            <p class="text-xs text-slate-500">
+              {% if item.record and item.record.granted %}{% trans "Granted" %}{% else %}{% trans "Not granted / Withdrawn" %}{% endif %}
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            {% if item.record and item.record.granted %}
+              <button type="submit" name="granted" value="false" class="px-3 py-1.5 text-xs font-medium border border-red-300 text-red-700 rounded-md hover:bg-red-50">
+                {% trans "Withdraw" %}
+              </button>
+            {% else %}
+              <button type="submit" name="granted" value="true" class="px-3.5 py-1.5 text-xs font-semibold bg-slate-950 text-white rounded-lg hover:bg-black shadow-xs transition-colors">
+                {% trans "Grant Consent" %}
+              </button>
+            {% endif %}
+          </div>
+        </form>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div>
+      <h2 class="text-base font-semibold text-slate-900">{% trans "Your Data Rights" %}</h2>
+      <p class="text-xs text-slate-600">{% trans "Export your stored profile/consent JSON or anonymize your account." %}</p>
+    </div>
+    <div class="flex gap-3">
+      <a href="{% url 'accounts:privacy_export' %}" class="px-4 py-2 text-sm font-medium border border-slate-300 rounded-md hover:bg-slate-50">
+        {% trans "Export My Data (JSON)" %}
+      </a>
+      <form method="post" action="{% url 'accounts:privacy_delete' %}">
+        {% csrf_token %}
+        <button type="submit" class="px-4 py-2 text-sm font-medium bg-red-700 text-white rounded-md hover:bg-red-800">
+          {% trans "Request Anonymization" %}
+        </button>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}
+

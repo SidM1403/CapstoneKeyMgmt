@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Archive Project · CapStoneMgmt" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+  <h1 class="text-xl font-bold text-slate-900">{% trans "Archive Capstone Project" %}</h1>
+  <form method="post" enctype="multipart/form-data" class="space-y-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700">{% trans "Save to Institutional Archive" %}</button>
+  </form>
+</div>
+{% endblock %}
+

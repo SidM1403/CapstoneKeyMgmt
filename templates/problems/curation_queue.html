@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Curation Queue · CapStoneMgmt" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-4">
+  <h1 class="text-2xl font-bold text-slate-900">{% trans "Problem Curation Queue" %}</h1>
+  <div class="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+    {% for problem in problems %}
+      <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <a href="{% url 'problems:detail' pk=problem.pk %}" class="font-semibold text-slate-900 hover:text-orange-600 transition-colors">{{ problem.title }}</a>
+          <p class="text-xs text-slate-500">{{ problem.department }} · {{ problem.submitted_by.username }}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          {% include "components/_status_badge.html" with status=problem.status %}
+          {% if problem.status == "submitted" %}
+            <form method="post" action="{% url 'problems:workflow' pk=problem.pk action='approve' %}">
+              {% csrf_token %}
+              <button type="submit" class="px-3 py-1.5 bg-emerald-700 text-white text-xs rounded-md">{% trans "Approve" %}</button>
+            </form>
+          {% elif problem.status == "approved" %}
+            <form method="post" action="{% url 'problems:workflow' pk=problem.pk action='publish' %}">
+              {% csrf_token %}
+              <button type="submit" class="px-3.5 py-1.5 bg-slate-950 hover:bg-black text-white text-xs font-semibold rounded-lg shadow-xs transition-colors">{% trans "Publish" %}</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <p class="p-6 text-sm text-slate-500">{% trans "No problems pending curation." %}</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Examiner Variance · CapStoneMgmt" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="flex justify-between items-center">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">{% trans "Examiner Scoring Variance Report" %}</h1>
+      <p class="text-sm text-slate-600">{% trans "Restricted to Coordinators, Heads of Department, and Administrators." %}</p>
+    </div>
+    <span class="text-sm font-medium text-slate-700">{% trans "Institutional Mean:" %} {{ variance.overall_mean_score }} (SD {{ variance.overall_stddev }})</span>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-50 text-left text-xs uppercase text-slate-500">
+        <tr>
+          <th class="px-4 py-3">{% trans "Examiner" %}</th>
+          <th class="px-4 py-3">{% trans "Evaluations" %}</th>
+          <th class="px-4 py-3">{% trans "Mean Score" %}</th>
+          <th class="px-4 py-3">{% trans "Min / Max" %}</th>
+          <th class="px-4 py-3">{% trans "StdDev" %}</th>
+          <th class="px-4 py-3">{% trans "Deviation vs Mean" %}</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        {% for ex in variance.examiners %}
+          <tr>
+            <td class="px-4 py-3 font-medium">{{ ex.examiner_name }}</td>
+            <td class="px-4 py-3">{{ ex.evaluation_count }}</td>
+            <td class="px-4 py-3 font-semibold">{{ ex.mean_score }}</td>
+            <td class="px-4 py-3">{{ ex.min_score }} / {{ ex.max_score }}</td>
+            <td class="px-4 py-3">{{ ex.stddev }}</td>
+            <td class="px-4 py-3 font-semibold">{{ ex.deviation_from_overall_mean }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">{% trans "No finalized evaluations recorded yet." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

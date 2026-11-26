@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Sign in · Keystone" %}{% endblock %}
+
+{% block has_sidebar %}{% endblock %}
+
+{% block body_content %}
+<a href="#main-content" class="sr-only sr-only-focusable">{% trans "Skip to main content" %}</a>
+
+<div class="min-h-screen flex flex-col relative overflow-hidden bg-white text-slate-900 selection:bg-orange-500 selection:text-white"
+     x-data="{
+       role: 'student1',
+       username: '{{ form.username.value|default:'' }}',
+       password: '',
+       showPassword: false,
+       quickFill(u) {
+         this.role = u;
+         this.username = u;
+         this.password = 'CapstoneDev#2026';
+         let uInput = document.getElementById('{{ form.username.id_for_label }}');
+         let pInput = document.getElementById('{{ form.password.id_for_label }}');
+         if (uInput) { uInput.value = u; }
+         if (pInput) { pInput.value = 'CapstoneDev#2026'; }
+       }
+     }">
+
+  <!-- =========================================================================
+       STRIPE-INSPIRED DYNAMIC WAVY COLORFUL RIBBON BACKGROUND
+       (Matching Reference Image: Sky Blue Wash + Flowing Radiant Ribbon)
+       ========================================================================= -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
+    <svg class="absolute inset-0 w-full h-full object-cover"
+         preserveAspectRatio="xMidYMid slice"
+         viewBox="0 0 1600 1000"
+         fill="none"
+         xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Soft Sky-Blue Radial Wash in Top-Left -->
+        <radialGradient id="skyWashGlow" cx="15%" cy="10%" r="50%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+          <stop offset="45%" stop-color="#818cf8" stop-opacity="0.12"/>
+          <stop offset="80%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Main Radiant Stripe Ribbon Gradient (Flowing Liquid Animation) -->
+        <linearGradient id="wavyRibbonGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8">
+            <animate attributeName="stop-color" values="#38bdf8;#818cf8;#38bdf8" dur="14s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="12%" stop-color="#fde047">
+            <animate attributeName="stop-color" values="#fde047;#f59e0b;#fb7185;#fde047" dur="14s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="30%" stop-color="#f59e0b">
+            <animate attributeName="stop-color" values="#f59e0b;#ea580c;#f43f5e;#f59e0b" dur="14s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="50%" stop-color="#ea580c">
+            <animate attributeName="stop-color" values="#ea580c;#e11d48;#f59e0b;#ea580c" dur="14s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="70%" stop-color="#e11d48">
+            <animate attributeName="stop-color" values="#e11d48;#ec4899;#ea580c;#e11d48" dur="14s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="88%" stop-color="#ec4899">
+            <animate attributeName="stop-color" values="#ec4899;#a855f7;#e11d48;#ec4899" dur="14s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="100%" stop-color="#f43f5e">
+            <animate attributeName="stop-color" values="#f43f5e;#ec4899;#f43f5e" dur="14s" repeatCount="indefinite"/>
+          </stop>
+        </linearGradient>
+
+        <!-- Secondary Shimmer Ribbon Gradient (Depth & Silk Sheen) -->
+        <linearGradient id="wavyRibbonGradient2" x1="20%" y1="0%" x2="80%" y2="100%">
+          <stop offset="0%" stop-color="#fef08a">
+            <animate attributeName="stop-color" values="#fef08a;#fde047;#fef08a" dur="12s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="28%" stop-color="#fb923c">
+            <animate attributeName="stop-color" values="#fb923c;#f97316;#fb923c" dur="12s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="60%" stop-color="#f43f5e">
+            <animate attributeName="stop-color" values="#f43f5e;#e11d48;#f43f5e" dur="12s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="85%" stop-color="#ec4899">
+            <animate attributeName="stop-color" values="#ec4899;#d946ef;#ec4899" dur="12s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="100%" stop-color="#c084fc">
+            <animate attributeName="stop-color" values="#c084fc;#a855f7;#c084fc" dur="12s" repeatCount="indefinite"/>
+          </stop>
+        </linearGradient>
+
+        <!-- Ambient Atmospheric Glow Filter -->
+        <filter id="ribbonAtmosphereGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="45" result="blur"/>
+        </filter>
+      </defs>
+
+      <!-- Top-Left Sky Blue Atmosphere -->
+      <rect width="100%" height="100%" fill="url(#skyWashGlow)"/>
+
+      <!-- Layer 1: Soft Blurred Atmosphere Base of the Ribbon -->
+      <path d="M 620 -120 C 700 140, 880 340, 1160 540 C 1360 690, 1520 840, 1680 1100 L 1800 950 C 1620 700, 1440 510, 1220 320 C 1000 130, 820 -40, 780 -160 Z"
+            class="animate-ribbon-wave-1"
+            fill="url(#wavyRibbonGradient1)"
+            filter="url(#ribbonAtmosphereGlow)"
+            opacity="0.6"/>
+
+      <!-- Layer 2: Main Smooth Silk Ribbon (Diagonal S-Curve Sweeping Across Right) -->
+      <path d="M 680 -80 C 750 180, 940 380, 1200 580 C 1400 740, 1540 890, 1700 1150 L 1570 1200 C 1410 930, 1270 780, 1070 620 C 830 420, 660 210, 590 -80 Z"
+            class="animate-ribbon-wave-2"
+            fill="url(#wavyRibbonGradient1)"
+            opacity="0.94"/>
+
+      <!-- Layer 3: Dynamic Highlight Wave (Creates Dimensional Ribbon Ridge) -->
+      <path d="M 730 -80 C 800 160, 990 350, 1250 530 C 1430 660, 1570 810, 1740 1040 L 1650 1110 C 1500 870, 1350 720, 1150 570 C 910 390, 750 190, 670 -80 Z"
+            class="animate-ribbon-wave-1"
+            fill="url(#wavyRibbonGradient2)"
+            opacity="0.84"/>
+
+      <!-- Layer 4: Floating Accent Glow Orbs -->
+      <circle cx="1300" cy="400" r="280" fill="#f97316" opacity="0.18" filter="url(#ribbonAtmosphereGlow)"/>
+      <circle cx="1450" cy="700" r="240" fill="#ec4899" opacity="0.18" filter="url(#ribbonAtmosphereGlow)"/>
+    </svg>
+  </div>
+
+  <!-- Standard Floating Island Header & Nav -->
+  <header class="relative z-20">
+    {% include "includes/_navbar.html" %}
+  </header>
+
+  <!-- Main Content: Minimalist, Professional SaaS Login Card -->
+  <main id="main-content" class="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8 relative z-10">
+    <div class="w-full max-w-[400px] mx-auto">
+      
+      <!-- Crisp Minimalist Card with Subtle Drop Shadow -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-[0_20px_50px_rgba(0,0,0,0.07)] dark:shadow-slate-950/60 p-8 sm:p-9 relative">
+        
+        <!-- Heading -->
+        <div class="mb-6">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            {% trans "Sign in to your account" %}
+          </h1>
+        </div>
+
+        <!-- Authentication Form -->
+        <form method="post" action="{% url 'accounts:login' %}" class="space-y-4">
+          {% csrf_token %}
+
+          {% if form.errors %}
+            <div class="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-xs text-rose-800 dark:text-rose-300" role="alert">
+              <span class="font-semibold">{% trans "Invalid username or password." %}</span>
+              {% if form.non_field_errors %}
+                <p class="mt-0.5 text-[11px]">{{ form.non_field_errors.0 }}</p>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          <!-- Email or Username Field -->
+          <div class="space-y-1.5">
+            <label for="{{ form.username.id_for_label }}" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+              {% trans "Email or Username" %}
+            </label>
+            <input type="text"
+                   name="{{ form.username.html_name }}"
+                   id="{{ form.username.id_for_label }}"
+                   x-model="username"
+                   required
+                   autocomplete="username"
+                   placeholder="e.g. student1"
+                   class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-slate-900 dark:focus:border-orange-500 focus:ring-1 focus:ring-slate-900 dark:focus:ring-orange-500 transition-all font-medium">
+          </div>
+
+          <!-- Password Field with Subtle Inline Toggle -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="{{ form.password.id_for_label }}" class="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                {% trans "Password" %}
+              </label>
+              <button type="button"
+                      @click="showPassword = !showPassword"
+                      class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                      tabindex="-1">
+                <span x-show="!showPassword">Show</span>
+                <span x-show="showPassword" x-cloak>Hide</span>
+              </button>
+            </div>
+            <input :type="showPassword ? 'text' : 'password'"
+                   name="{{ form.password.html_name }}"
+                   id="{{ form.password.id_for_label }}"
+                   x-model="password"
+                   required
+                   autocomplete="current-password"
+                   placeholder="••••••••••••"
+                   class="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-slate-900 dark:focus:border-orange-500 focus:ring-1 focus:ring-slate-900 dark:focus:ring-orange-500 transition-all font-medium">
+          </div>
+
+          <!-- Submit Button: Clean & Confident -->
+          <div class="pt-2">
+            <button type="submit"
+                    class="w-full py-2.5 px-4 bg-slate-950 dark:bg-orange-600 hover:bg-black dark:hover:bg-orange-500 text-white text-sm font-semibold rounded-xl shadow-sm hover:shadow transition-all cursor-pointer">
+              {% trans "Sign in" %}
+            </button>
+          </div>
+        </form>
+
+        <!-- Discreet 1-Line Monospace Demo Quick-Fill -->
+        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span class="text-[11px] font-mono text-slate-400 dark:text-slate-500">Demo:</span>
+          <div class="flex items-center gap-1 font-mono text-xs">
+            <button type="button" @click="quickFill('student1')" class="px-2 py-0.5 rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" :class="{ 'font-bold text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/50': role === 'student1' }">student</button>
+            <span class="text-slate-300 dark:text-slate-600">·</span>
+            <button type="button" @click="quickFill('coordinator1')" class="px-2 py-0.5 rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" :class="{ 'font-bold text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/50': role === 'coordinator1' }">coordinator</button>
+            <span class="text-slate-300 dark:text-slate-600">·</span>
+            <button type="button" @click="quickFill('supervisor1')" class="px-2 py-0.5 rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" :class="{ 'font-bold text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/50': role === 'supervisor1' }">faculty</button>
+            <span class="text-slate-300 dark:text-slate-600">·</span>
+            <button type="button" @click="quickFill('examiner1')" class="px-2 py-0.5 rounded text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" :class="{ 'font-bold text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/50': role === 'examiner1' }">examiner</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Clean Stripe-Themed Footer -->
+  <footer class="relative z-20 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md border-t border-orange-200/60 dark:border-slate-800 mt-auto">
+    {% include "includes/_footer.html" %}
+  </footer>
+
+</div>
+{% endblock body_content %}

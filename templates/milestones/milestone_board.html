@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Milestones & Deliverables · Keystone" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <!-- Page Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="space-y-1">
+      <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-orange-200 bg-white text-[11px] font-mono text-slate-800 shadow-2xs">
+        <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
+        <span class="font-bold text-slate-900">Keystone</span>
+        <span class="text-slate-300">/</span>
+        <span class="font-semibold text-orange-700">{% trans "Work & Pipeline" %}</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+        {% trans "Milestones & Deliverables" %}
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-500 max-w-2xl">
+        {% trans "Track scheduled checkpoints, upload versioned artifacts, and review approvals." %}
+      </p>
+    </div>
+
+    {% if can_manage %}
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <a href="{% url 'milestones:apply_template' %}"
+           class="px-4 py-2.5 border border-slate-300/90 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-all">
+          {% trans "Apply Template" %}
+        </a>
+        <a href="{% url 'milestones:create' %}"
+           class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-950 hover:bg-black text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-orange-500/10 hover:shadow-orange-500/20 transition-all group">
+          <svg class="h-4 w-4 text-orange-400 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+          <span>{% trans "New Milestone" %}</span>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Filter & Controls Bar -->
+  <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+    <form hx-get="{% url 'milestones:board' %}"
+          hx-trigger="change from:select"
+          hx-target="#milestone-list-container"
+          hx-push-url="true"
+          class="flex flex-wrap items-center gap-3">
+      <label for="status-filter" class="text-xs font-bold text-slate-700">
+        {% trans "Status Filter" %}:
+      </label>
+      <div class="relative">
+        <select id="status-filter" name="status"
+                class="px-3.5 py-1.5 pr-8 border border-slate-300 rounded-xl text-xs sm:text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 shadow-2xs font-medium cursor-pointer">
+          <option value="" {% if not status_filter %}selected{% endif %}>{% trans "All Statuses" %}</option>
+          <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>{% trans "Pending" %}</option>
+          <option value="submitted" {% if status_filter == 'submitted' %}selected{% endif %}>{% trans "Submitted" %}</option>
+          <option value="approved" {% if status_filter == 'approved' %}selected{% endif %}>{% trans "Approved" %}</option>
+          <option value="overdue" {% if status_filter == 'overdue' %}selected{% endif %}>{% trans "Overdue" %}</option>
+        </select>
+      </div>
+    </form>
+
+    <div class="flex items-center gap-2 text-xs font-mono text-slate-500">
+      <span class="flex h-2 w-2 relative">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+      </span>
+      <span>{% trans "Immutable Deliverable Ledger" %}</span>
+    </div>
+  </div>
+
+  <!-- Milestone Cards Container -->
+  <div id="milestone-list-container">
+    {% include "milestones/partials/_milestone_list.html" %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Examiner Scoring Queue · CapStoneMgmt" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">{% trans "Examiner Evaluation Queue" %}</h1>
+      <p class="text-sm text-slate-600">{% trans "Rapid rubric scoring for assigned Viva sessions with inline HTMX saving." %}</p>
+    </div>
+    <div class="flex gap-2">
+      <a href="{% url 'evaluations:vivas' %}" class="px-3 py-2 text-sm rounded-md border border-slate-300 bg-white hover:bg-slate-50">{% trans "Viva Schedule" %}</a>
+      <a href="{% url 'evaluations:rubrics' %}" class="px-3 py-2 text-sm rounded-md border border-slate-300 bg-white hover:bg-slate-50">{% trans "Rubrics" %}</a>
+      {% if is_coordinator %}
+      <a href="{% url 'evaluations:moderation_queue' %}" class="px-3 py-2 text-sm rounded-md bg-amber-600 text-white hover:bg-amber-700">{% trans "Moderation Queue" %}</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if cards %}
+    <div class="space-y-4">
+      {% for card in cards %}
+        {% include "evaluations/partials/_project_score_card.html" with viva=card.viva allocation=card.allocation rubrics=card.rubrics default_rubric=card.default_rubric existing_eval=card.existing_eval can_score=card.can_score card_index=forloop.counter %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="bg-white border border-slate-200 rounded-lg p-8 text-center text-slate-500">
+      {% trans "No projects are currently scheduled in your examination queue." %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+

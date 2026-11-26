@@ -1,0 +1,86 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% trans "Keystone · Capstone & Sponsored Project Platform" %}{% endblock %}</title>
+  <script>tailwind = { config: { darkMode: 'class' } };</script>
+  <script>
+    (function() {
+      try {
+        const stored = localStorage.getItem('keystone-theme');
+        if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+  <script src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col bg-[#FAF7F2] dark:bg-[#0a0e17] text-slate-900 dark:text-slate-100 antialiased font-sans relative overflow-x-hidden transition-colors duration-200"
+      hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+      x-data="{ 
+        commandOpen: false, 
+        search: '', 
+        isDark: document.documentElement.classList.contains('dark'),
+        toggleTheme() {
+          this.isDark = !this.isDark;
+          if (this.isDark) {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('keystone-theme', 'dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('keystone-theme', 'light');
+          }
+        }
+      }"
+      @theme-toggle.window="toggleTheme()"
+      @keydown.window.cmd.k.prevent="commandOpen = true; $nextTick(() => $refs.commandInput && $refs.commandInput.focus())"
+      @keydown.window.ctrl.k.prevent="commandOpen = true; $nextTick(() => $refs.commandInput && $refs.commandInput.focus())">
+  
+  <!-- Living Canvas Ambient Floating Aurora (Stripe-Style Fluid Motion) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 dark:opacity-25 transition-opacity" aria-hidden="true">
+    <div class="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full bg-gradient-to-br from-amber-300/35 via-orange-400/25 to-rose-400/20 blur-[100px] animate-ambient-1"></div>
+    <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-rose-300/25 via-orange-300/20 to-amber-200/25 blur-[90px] animate-ambient-2"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(#ea580c_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.035]"></div>
+  </div>
+
+  <a href="#main-content" class="sr-only sr-only-focusable relative z-50">{% trans "Skip to main content" %}</a>
+
+  {% block body_content %}
+  <header>
+    {% include "includes/_navbar.html" %}
+  </header>
+
+  <div class="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 gap-6">
+    {% block has_sidebar %}
+      {% if user.is_authenticated %}
+        <aside class="w-full md:w-64 shrink-0" aria-label="{% trans 'Sidebar navigation' %}">
+          {% include "includes/_sidebar.html" %}
+        </aside>
+      {% endif %}
+    {% endblock has_sidebar %}
+
+    <main id="main-content" class="flex-1 min-w-0">
+      {% include "includes/_messages.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <footer class="bg-white dark:bg-[#0a0e17] mt-auto transition-colors">
+    {% include "includes/_footer.html" %}
+  </footer>
+
+  {% include "includes/_command_palette.html" %}
+  {% endblock body_content %}
+
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

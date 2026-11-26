@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Project Allocations · Keystone" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <!-- Page Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="space-y-1">
+      <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-orange-200 bg-white text-[11px] font-mono text-slate-800 shadow-2xs">
+        <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
+        <span class="font-bold text-slate-900">Keystone</span>
+        <span class="text-slate-300">/</span>
+        <span class="font-semibold text-orange-700">{% trans "Work & Pipeline" %}</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+        {% trans "Project Allocations" %}
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-500 max-w-2xl">
+        {% trans "View assigned capstone problem statements and supervisors." %}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+      {% if is_student %}
+        <a href="{% url 'allocations:preferences' %}"
+           class="px-4 py-2.5 border border-slate-300/90 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-all">
+          {% trans "Submit Preferences" %}
+        </a>
+      {% endif %}
+      {% if is_coordinator %}
+        <a href="{% url 'allocations:console' %}"
+           class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-950 hover:bg-black text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-orange-500/10 hover:shadow-orange-500/20 transition-all group">
+          <svg class="h-4 w-4 text-orange-400 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          <span>{% trans "Allocation Console" %}</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Allocations Table Card -->
+  <div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+    {% if allocations %}
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead>
+            <tr class="bg-slate-50/80 text-left text-xs font-mono font-semibold text-slate-500 uppercase tracking-wider">
+              <th scope="col" class="py-3 px-5">{% trans "Team" %}</th>
+              <th scope="col" class="py-3 px-5">{% trans "Problem Statement" %}</th>
+              <th scope="col" class="py-3 px-5">{% trans "Supervisor" %}</th>
+              <th scope="col" class="py-3 px-5">{% trans "Year" %}</th>
+              <th scope="col" class="py-3 px-5">{% trans "Score" %}</th>
+              {% if is_coordinator %}
+                <th scope="col" class="py-3 px-5 text-right">{% trans "Actions" %}</th>
+              {% endif %}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 bg-white">
+            {% for alloc in allocations %}
+              <tr class="hover:bg-orange-50/20 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900 whitespace-nowrap">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2 w-2 rounded-full bg-orange-500"></span>
+                    <span>{{ alloc.team.name }}</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-5 text-slate-800 font-medium">
+                  {{ alloc.problem_statement.title }}
+                </td>
+                <td class="py-3.5 px-5 text-slate-600 whitespace-nowrap">
+                  {% if alloc.supervisor %}
+                    <span class="inline-flex items-center gap-1.5 font-medium text-slate-800">
+                      {{ alloc.supervisor.get_full_name|default:alloc.supervisor.username }}
+                    </span>
+                  {% else %}
+                    <span class="text-slate-400 font-mono">&mdash;</span>
+                  {% endif %}
+                </td>
+                <td class="py-3.5 px-5 text-slate-500 font-mono text-xs whitespace-nowrap">
+                  {{ alloc.academic_year }}
+                </td>
+                <td class="py-3.5 px-5 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">
+                    {{ alloc.match_score|floatformat:1 }}
+                  </span>
+                </td>
+                {% if is_coordinator %}
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                    <a href="{% url 'allocations:adjust' alloc.id %}"
+                       class="text-xs font-bold text-orange-600 hover:text-orange-700 hover:underline">
+                      {% trans "Adjust" %}
+                    </a>
+                  </td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="p-8 sm:p-14 text-center space-y-4">
+        <div class="h-12 w-12 mx-auto rounded-2xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center shadow-xs">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+        </div>
+        <div class="max-w-md mx-auto space-y-1.5">
+          <h3 class="text-base font-bold text-slate-900">{% trans "No project allocations found yet." %}</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            {% trans "Once student teams submit problem preference rankings, the coordinator executes the CP-SAT allocation engine to assign projects." %}
+          </p>
+        </div>
+        {% if is_coordinator %}
+          <div class="pt-2 flex justify-center">
+            <a href="{% url 'allocations:console' %}"
+               class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-950 hover:bg-black text-white text-xs font-bold rounded-xl shadow-md shadow-orange-500/10 hover:shadow-orange-500/20 transition-all">
+              <span>{% trans "Open Allocation Console" %}</span>
+              &rarr;
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

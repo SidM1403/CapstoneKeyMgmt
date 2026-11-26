@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: keystone-capstone-platform
+    runtime: python
+    plan: free
+    buildCommand: "./deploy/build.sh"
+    startCommand: "gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com,localhost,127.0.0.1"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: MFA_ENFORCE_ADMIN
+        value: "False"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: keystone-db
+          property: connectionString
+
+databases:
+  - name: keystone-db
+    plan: free

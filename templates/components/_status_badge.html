@@ -1,0 +1,6 @@
+{% with s=status|lower %}
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {% if s == 'approved' or s == 'published' or s == 'completed' or s == 'resolved' %}bg-emerald-100 text-emerald-800{% elif s == 'overdue' or s == 'rejected' or s == 'flagged' or s == 'failed' %}bg-red-100 text-red-800{% elif s == 'submitted' or s == 'pending' or s == 'in_review' %}bg-amber-100 text-amber-800{% else %}bg-slate-100 text-slate-800{% endif %}">
+  {{ label|default:status|title }}
+</span>
+{% endwith %}
+

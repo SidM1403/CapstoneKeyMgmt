@@ -1,0 +1,30 @@
+{% load i18n %}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  {% for problem in problems %}
+    <article class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <h2 class="text-base font-semibold text-slate-900">
+            <a href="{% url 'problems:detail' pk=problem.pk %}" class="hover:text-blue-700">{{ problem.title }}</a>
+          </h2>
+          {% include "components/_status_badge.html" with status=problem.status %}
+        </div>
+        <p class="text-xs text-slate-500 mb-2">
+          {{ problem.department }} · {{ problem.academic_year }} · {% trans "Team" %} {{ problem.min_team_size }}–{{ problem.max_team_size }}
+          {% if problem.is_sponsored %} · <span class="text-blue-700 font-medium">{% trans "Sponsored" %}</span>{% endif %}
+        </p>
+        <p class="text-sm text-slate-700 line-clamp-3">{{ problem.description|truncatewords:30 }}</p>
+      </div>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {% for skill in problem.required_skills %}
+          <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700">{{ skill }}</span>
+        {% endfor %}
+      </div>
+    </article>
+  {% empty %}
+    <div class="col-span-full bg-white border border-slate-200 rounded-lg p-8 text-center text-sm text-slate-500">
+      {% trans "No published problem statements match your current filters." %}
+    </div>
+  {% endfor %}
+</div>
+

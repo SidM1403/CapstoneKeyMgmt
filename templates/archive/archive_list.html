@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Institutional Archive · CapStoneMgmt" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="flex flex-wrap justify-between items-center gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">{% trans "Institutional Project Archive" %}</h1>
+      <p class="text-sm text-slate-600">{% trans "Search completed capstone projects, publications, patents, and startups." %}</p>
+    </div>
+    <a href="{% url 'showcase:list' %}" class="px-3 py-2 text-sm rounded border border-slate-300 bg-white hover:bg-slate-50">{% trans "Public Showcase" %}</a>
+  </div>
+
+  <form method="get" class="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap gap-3">
+    <input type="text" name="q" value="{{ query }}" placeholder="{% trans 'Search abstracts, keywords, outcomes...' %}" class="flex-1 min-w-[220px] px-3 py-2 border border-slate-300 rounded-md text-sm">
+    <input type="text" name="department" value="{{ department }}" placeholder="{% trans 'Department (e.g. CSE)' %}" class="px-3 py-2 border border-slate-300 rounded-md text-sm">
+    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700">{% trans "Search" %}</button>
+  </form>
+
+  <div class="grid gap-4">
+    {% for entry in entries %}
+      <div class="bg-white border border-slate-200 rounded-lg p-5">
+        <div class="flex flex-wrap justify-between items-start gap-2">
+          <div>
+            <a href="{% url 'archive:detail' entry.id %}" class="text-lg font-semibold text-indigo-700 hover:underline">{{ entry.allocation.problem_statement.title }}</a>
+            <p class="text-xs text-slate-500">{{ entry.allocation.team.name }} · {{ entry.allocation.problem_statement.department }} · {{ entry.allocation.academic_year }}</p>
+          </div>
+          {% if entry.showcase_permission.is_public %}
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">{% trans "Public Showcase" %}</span>
+          {% else %}
+            <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">{% trans "Internal Only" %}</span>
+          {% endif %}
+        </div>
+        <p class="mt-2 text-sm text-slate-700">{{ entry.abstract|truncatewords:35 }}</p>
+      </div>
+    {% empty %}
+      <div class="bg-white border border-slate-200 rounded-lg p-8 text-center text-slate-500">{% trans "No archived projects match your search." %}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+

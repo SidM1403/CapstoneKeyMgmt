@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Sponsor Portal · CapStoneMgmt" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">{% trans "External Sponsor Portal" %}</h1>
+      <p class="text-sm text-slate-600">{% trans "Manage your organization profile, IP agreements, and payment milestones." %}</p>
+    </div>
+    <div class="flex gap-2">
+      <a href="{% url 'sponsors:onboard' %}" class="px-4 py-2 border border-slate-300 bg-white rounded-md text-sm font-medium">
+        {% trans "Organization Profile" %}
+      </a>
+      <a href="{% url 'sponsors:agreement_create' %}" class="px-5 py-2.5 bg-slate-950 hover:bg-black text-white rounded-xl text-sm font-semibold shadow-xs transition-colors">
+        {% trans "New Agreement" %}
+      </a>
+    </div>
+  </div>
+
+  {% if sponsor %}
+    <section class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-semibold text-slate-900">{{ sponsor.company_name }}</h2>
+          <p class="text-xs text-slate-500">{{ sponsor.industry }}{% if sponsor.website %} · {{ sponsor.website }}{% endif %}</p>
+        </div>
+        {% if sponsor.is_verified %}
+          {% include "components/_status_badge.html" with status="approved" label="Verified" %}
+        {% else %}
+          {% include "components/_status_badge.html" with status="pending" label="Pending Verification" %}
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+    <h2 class="text-base font-semibold text-slate-900 mb-3">{% trans "Sponsorship Agreements" %}</h2>
+    <div class="divide-y divide-slate-100">
+      {% for ag in agreements %}
+        <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="font-medium text-slate-900 text-sm">{{ ag.problem_statement.title }}</p>
+            <p class="text-xs text-slate-500">{% trans "Total:" %} {{ ag.total_amount }} · {{ ag.status|title }}</p>
+          </div>
+          <div class="flex gap-2">
+            {% if ag.agreement_document %}
+              <a href="{% url 'sponsors:agreement_download' pk=ag.pk %}" class="px-3 py-1 border border-slate-300 rounded text-xs">{% trans "Download PDF" %}</a>
+            {% endif %}
+            <a href="{% url 'sponsors:milestone_create' agreement_id=ag.pk %}" class="px-3 py-1 bg-slate-100 rounded text-xs">{% trans "Add Payment Milestone" %}</a>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-sm text-slate-500">{% trans "No sponsorship agreements recorded yet." %}</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if project_milestones %}
+    <section class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-3">
+      <h2 class="text-base font-semibold text-slate-900">{% trans "Sponsored Project Milestones & Deliverables" %}</h2>
+      <div class="divide-y divide-slate-100 text-sm">
+        {% for pm in project_milestones %}
+          <div class="py-3 space-y-2">
+            <div class="flex flex-wrap justify-between gap-2">
+              <div>
+                <span class="font-medium text-slate-900">{{ pm.title }}</span>
+                <span class="text-xs text-slate-500 ml-2">{{ pm.allocation.problem_statement.title }} · {{ pm.allocation.team.name }}</span>
+              </div>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700">{{ pm.get_status_display }}</span>
+            </div>
+            {% for deliv in pm.deliverables.all %}
+              {% for ver in deliv.versions.all %}
+                <div class="flex items-center justify-between text-xs bg-slate-50 rounded px-2.5 py-1.5">
+                  <span>{{ deliv.title }} v{{ ver.version_number }} ({{ ver.original_filename }})</span>
+                  <a href="{% url 'milestones:download' ver.id %}" class="text-orange-600 hover:text-orange-700 font-semibold hover:underline">{% trans "Download" %}</a>
+                </div>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}
+

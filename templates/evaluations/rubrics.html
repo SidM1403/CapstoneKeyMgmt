@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Rubrics · CapStoneMgmt" %}{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-slate-900">{% trans "Evaluation Rubrics" %}</h1>
+    <a href="{% url 'evaluations:examiner_queue' %}" class="text-sm text-indigo-600 hover:underline">{% trans "Back to Examiner Queue" %}</a>
+  </div>
+
+  {% if can_manage %}
+  <form method="post" class="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
+    {% csrf_token %}
+    <h2 class="text-base font-semibold text-slate-900">{% trans "Create New Rubric" %}</h2>
+    {{ form.as_p }}
+    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700">{% trans "Save Rubric" %}</button>
+  </form>
+  {% endif %}
+
+  <div class="grid gap-4">
+    {% for rubric in rubrics %}
+      <div class="bg-white border border-slate-200 rounded-lg p-5">
+        <div class="flex justify-between items-center">
+          <div>
+            <h3 class="font-semibold text-slate-900">{{ rubric.name }}</h3>
+            <p class="text-xs text-slate-500">{{ rubric.programme }} · {% trans "Divergence threshold:" %} {{ rubric.divergence_threshold_pct }}%</p>
+          </div>
+          <span class="text-sm font-semibold text-indigo-700">{{ rubric.total_max_score }} {% trans "pts" %}</span>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-sm text-slate-500">{% trans "No rubrics configured yet." %}</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
