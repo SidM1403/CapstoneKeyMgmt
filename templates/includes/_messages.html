@@ -1,10 +1,9 @@
 {% if messages %}
-  <div class="space-y-2 mb-4" role="status" aria-live="polite">
+  <div class="space-y-2 mb-5" role="status" aria-live="polite">
     {% for message in messages %}
-      <div class="px-4 py-3 rounded-xl border text-sm font-medium {% if 'error' in message.tags %}bg-rose-50 border-rose-200 text-rose-800{% elif 'warning' in message.tags %}bg-amber-50 border-amber-300 text-amber-900{% elif 'success' in message.tags %}bg-emerald-50 border-emerald-300 text-emerald-800{% else %}bg-orange-50 border-orange-200 text-orange-950{% endif %}">
+      <div class="px-4 py-3 rounded-xl border text-sm font-medium backdrop-blur-md {% if 'error' in message.tags %}bg-[#EF5350]/12 border-[#EF5350]/35 text-[#FCA5A5]{% elif 'warning' in message.tags %}bg-[#FFB74D]/12 border-[#FFB74D]/35 text-[#FFE082]{% elif 'success' in message.tags %}bg-[#4CAF50]/12 border-[#4CAF50]/35 text-[#A5D6A7]{% else %}bg-[#E8732A]/12 border-[#E8732A]/35 text-[#F5F0E8]{% endif %}">
         {{ message }}
       </div>
     {% endfor %}
   </div>
 {% endif %}
-

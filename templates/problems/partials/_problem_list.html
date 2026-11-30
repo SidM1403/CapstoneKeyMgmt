@@ -1,30 +1,94 @@
 {% load i18n %}
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-  {% for problem in problems %}
-    <article class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm flex flex-col justify-between">
-      <div>
-        <div class="flex items-start justify-between gap-2 mb-2">
-          <h2 class="text-base font-semibold text-slate-900">
-            <a href="{% url 'problems:detail' pk=problem.pk %}" class="hover:text-blue-700">{{ problem.title }}</a>
-          </h2>
-          {% include "components/_status_badge.html" with status=problem.status %}
-        </div>
-        <p class="text-xs text-slate-500 mb-2">
-          {{ problem.department }} · {{ problem.academic_year }} · {% trans "Team" %} {{ problem.min_team_size }}–{{ problem.max_team_size }}
-          {% if problem.is_sponsored %} · <span class="text-blue-700 font-medium">{% trans "Sponsored" %}</span>{% endif %}
-        </p>
-        <p class="text-sm text-slate-700 line-clamp-3">{{ problem.description|truncatewords:30 }}</p>
+<div x-data="{ viewMode: 'cards' }" class="space-y-4">
+  {% if problems %}
+    <!-- Density View Mode Toggle -->
+    <div class="flex items-center justify-between">
+      <span class="text-xs font-mono text-[#6B6257] dark:text-[#A8A095]">
+        {{ problems|length }} {% trans "Problems Listed" %}
+      </span>
+      <div class="inline-flex items-center p-0.5 rounded-xl border border-[#E2D7C7] bg-[#FAF6EE] dark:border-[#2E2A26] dark:bg-[#1E1C1A] text-xs">
+        <button type="button" @click="viewMode = 'cards'"
+                :class="viewMode === 'cards' ? 'bg-[#E8732A] text-[#121212] font-bold shadow-sm' : 'text-[#6B6257] dark:text-[#A8A095] hover:text-[#181512] dark:hover:text-[#F5F0E8]'"
+                class="px-3 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1.5">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <span>{% trans "Cards" %}</span>
+        </button>
+        <button type="button" @click="viewMode = 'table'"
+                :class="viewMode === 'table' ? 'bg-[#E8732A] text-[#121212] font-bold shadow-sm' : 'text-[#6B6257] dark:text-[#A8A095] hover:text-[#181512] dark:hover:text-[#F5F0E8]'"
+                class="px-3 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1.5">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>{% trans "Table" %}</span>
+        </button>
       </div>
-      <div class="mt-4 flex flex-wrap gap-1.5">
-        {% for skill in problem.required_skills %}
-          <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700">{{ skill }}</span>
-        {% endfor %}
+    </div>
+
+    <!-- CARDS VIEW -->
+    <div x-show="viewMode === 'cards'" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {% for problem in problems %}
+        <article class="cinematic-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <h2 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8] leading-snug">
+                <a href="{% url 'problems:detail' pk=problem.pk %}" class="hover:text-[#E8732A] transition-colors">{{ problem.title }}</a>
+              </h2>
+              {% include "components/_status_badge.html" with status=problem.status %}
+            </div>
+            <p class="text-xs font-mono text-[#6B6257] dark:text-[#A8A095] mb-3">
+              {{ problem.department }} &middot; {{ problem.academic_year }} &middot; {% trans "Team" %} {{ problem.min_team_size }}–{{ problem.max_team_size }}
+              {% if problem.is_sponsored %} &middot; <span class="text-[#D95F18] dark:text-[#E8732A] font-semibold">{% trans "Sponsored" %}</span>{% endif %}
+            </p>
+            <p class="text-xs sm:text-sm text-[#5C554D] dark:text-[#D6CFC4] line-clamp-3 leading-relaxed">{{ problem.description|truncatewords:30 }}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#E2D7C7] dark:border-[#24211F] flex flex-wrap gap-1.5">
+            {% for skill in problem.required_skills %}
+              <span class="px-2.5 py-0.5 text-[11px] font-mono rounded-full bg-[#FAF6EE] dark:bg-[#24211F] border border-[#E2D7C7] dark:border-[#2E2A26] text-[#6B6257] dark:text-[#A8A095]">{{ skill }}</span>
+            {% endfor %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <!-- TABLE VIEW -->
+    <div x-show="viewMode === 'table'" x-cloak class="cinematic-card rounded-2xl overflow-hidden shadow-lg">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-[#FAF6EE] dark:bg-[#1E1C1A] text-[#6B6257] dark:text-[#A8A095] font-mono text-[11px] uppercase tracking-wider border-b border-[#E2D7C7] dark:border-[#24211F]">
+            <tr>
+              <th class="p-3.5 sm:px-4">{% trans "Title" %}</th>
+              <th class="p-3.5 sm:px-4">{% trans "Status" %}</th>
+              <th class="p-3.5 sm:px-4">{% trans "Department" %}</th>
+              <th class="p-3.5 sm:px-4">{% trans "Team Size" %}</th>
+              <th class="p-3.5 sm:px-4 text-right">{% trans "Action" %}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2D7C7] dark:divide-[#24211F]">
+            {% for problem in problems %}
+              <tr class="hover:bg-[#FAF6EE] dark:hover:bg-[#24211F]/50 transition-colors">
+                <td class="p-3.5 sm:px-4 font-semibold text-[#181512] dark:text-[#F5F0E8]">
+                  <a href="{% url 'problems:detail' pk=problem.pk %}" class="hover:text-[#E8732A] transition-colors">{{ problem.title }}</a>
+                  {% if problem.is_sponsored %}
+                    <span class="ml-2 text-[10px] font-mono font-semibold text-[#D95F18] dark:text-[#E8732A] bg-[#E8732A]/10 border border-[#E8732A]/25 px-2 py-0.5 rounded-full">Sponsored</span>
+                  {% endif %}
+                </td>
+                <td class="p-3.5 sm:px-4 whitespace-nowrap">
+                  {% include "components/_status_badge.html" with status=problem.status %}
+                </td>
+                <td class="p-3.5 sm:px-4 text-[#6B6257] dark:text-[#A8A095] font-mono text-xs whitespace-nowrap">{{ problem.department }}</td>
+                <td class="p-3.5 sm:px-4 text-[#6B6257] dark:text-[#A8A095] font-mono text-xs whitespace-nowrap">{{ problem.min_team_size }}–{{ problem.max_team_size }}</td>
+                <td class="p-3.5 sm:px-4 text-right whitespace-nowrap">
+                  <a href="{% url 'problems:detail' pk=problem.pk %}" class="inline-flex items-center gap-1 text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] hover:underline">
+                    <span>{% trans "View" %}</span> &rarr;
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
       </div>
-    </article>
-  {% empty %}
-    <div class="col-span-full bg-white border border-slate-200 rounded-lg p-8 text-center text-sm text-slate-500">
+    </div>
+  {% else %}
+    <div class="cinematic-card rounded-2xl p-10 text-center text-sm text-[#8C8275] dark:text-[#736C62]">
       {% trans "No published problem statements match your current filters." %}
     </div>
-  {% endfor %}
+  {% endif %}
 </div>
-

@@ -6,38 +6,39 @@
 {% block content %}
 <div class="space-y-6">
   <div>
-    <h1 class="text-2xl font-bold text-slate-900">{% trans "Supervision & Repository Activity" %}</h1>
-    <p class="text-sm text-slate-600">{% trans "Manage supervisor meetings, minutes, action items, and asynchronous Git repository synchronization." %}</p>
+    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Mentorship" %}</span>
+    <h1 class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1">{% trans "Supervision & Repository Activity" %}</h1>
+    <p class="text-xs sm:text-sm text-[#A8A095] mt-1">{% trans "Manage supervisor meetings, minutes, action items, and asynchronous Git repository synchronization." %}</p>
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-3">
-      <h2 class="text-base font-semibold text-slate-900">{% trans "Schedule Supervision Meeting" %}</h2>
+    <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40 space-y-4">
+      <h2 class="font-serif text-lg font-semibold text-[#F5F0E8]">{% trans "Schedule Supervision Meeting" %}</h2>
       <form method="post" action="{% url 'supervision:schedule_meeting' %}" class="space-y-3">
         {% csrf_token %}
         {% for field in schedule_form %}
           <div>
-            <label for="{{ field.id_for_label }}" class="block text-xs font-medium text-slate-600 mb-1">{{ field.label }}</label>
+            <label for="{{ field.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4] mb-1">{{ field.label }}</label>
             {{ field }}
           </div>
         {% endfor %}
-        <button type="submit" class="px-5 py-2.5 bg-slate-950 hover:bg-black text-white text-sm font-semibold rounded-xl shadow-xs transition-colors">
+        <button type="submit" class="px-5 py-2.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] text-xs sm:text-sm font-bold rounded-full transition-all cursor-pointer">
           {% trans "Schedule Meeting" %}
         </button>
       </form>
     </div>
 
-    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-3">
-      <h2 class="text-base font-semibold text-slate-900">{% trans "Link Git Repository" %}</h2>
+    <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40 space-y-4">
+      <h2 class="font-serif text-lg font-semibold text-[#F5F0E8]">{% trans "Link Git Repository" %}</h2>
       <form method="post" action="{% url 'supervision:link_repository' %}" class="space-y-3">
         {% csrf_token %}
         {% for field in repo_form %}
           <div>
-            <label for="{{ field.id_for_label }}" class="block text-xs font-medium text-slate-600 mb-1">{{ field.label }}</label>
+            <label for="{{ field.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4] mb-1">{{ field.label }}</label>
             {{ field }}
           </div>
         {% endfor %}
-        <button type="submit" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-md">
+        <button type="submit" class="px-5 py-2.5 border border-[#E8732A] text-[#E8732A] hover:bg-[#E8732A] hover:text-[#121212] text-xs sm:text-sm font-bold rounded-full transition-all cursor-pointer">
           {% trans "Link & Queue Sync" %}
         </button>
       </form>
@@ -45,29 +46,29 @@
   </div>
 
   {% if repo_links %}
-    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-3">
-      <h2 class="text-lg font-semibold text-slate-900">{% trans "Linked Repositories" %}</h2>
-      <div class="divide-y divide-slate-200 text-sm">
+    <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40 space-y-3">
+      <h2 class="font-serif text-lg font-semibold text-[#F5F0E8]">{% trans "Linked Repositories" %}</h2>
+      <div class="divide-y divide-[#24211F] text-sm">
         {% for link in repo_links %}
-          <div class="py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span class="font-medium text-slate-900">{{ link.allocation.team.name }}</span>
-              <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 ml-2">{{ link.get_provider_display }}</span>
-              <div class="text-xs text-orange-600 font-mono mt-0.5">{{ link.repo_url }}</div>
+              <span class="font-semibold text-[#F5F0E8]">{{ link.allocation.team.name }}</span>
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#24211F] border border-[#2E2A26] text-[#A8A095] ml-2">{{ link.get_provider_display }}</span>
+              <div class="text-xs text-[#E8732A] font-mono mt-1">{{ link.repo_url }}</div>
               {% if link.commit_summary %}
-                <div class="text-xs text-slate-600 mt-1">
+                <div class="text-xs text-[#A8A095] mt-1 font-mono">
                   {% trans "Commits:" %} {{ link.commit_summary.recent_commit_count|default:0 }}
-                  {% if link.commit_summary.latest_commit_sha %} · Latest: {{ link.commit_summary.latest_commit_sha }}{% endif %}
+                  {% if link.commit_summary.latest_commit_sha %} &middot; Latest: {{ link.commit_summary.latest_commit_sha }}{% endif %}
                 </div>
               {% endif %}
               {% if link.sync_error %}
-                <div class="text-xs text-red-600 mt-1">{{ link.sync_error }}</div>
+                <div class="text-xs text-[#FCA5A5] mt-1">{{ link.sync_error }}</div>
               {% endif %}
             </div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-medium
-              {% if link.sync_status == 'synced' %}bg-emerald-100 text-emerald-800
-              {% elif link.sync_status == 'error' %}bg-red-100 text-red-800
-              {% else %}bg-amber-100 text-amber-800{% endif %}">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium border
+              {% if link.sync_status == 'synced' %}bg-[#4CAF50]/12 text-[#66BB6A] border-[#4CAF50]/30
+              {% elif link.sync_status == 'error' %}bg-[#EF5350]/12 text-[#FCA5A5] border-[#EF5350]/30
+              {% else %}bg-[#FFB74D]/12 text-[#FFB74D] border-[#FFB74D]/30{% endif %}">
               {{ link.get_sync_status_display }}
             </span>
           </div>
@@ -76,52 +77,51 @@
     </div>
   {% endif %}
 
-  <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-4">
-    <h2 class="text-lg font-semibold text-slate-900">{% trans "Meeting Logs" %}</h2>
+  <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40 space-y-4">
+    <h2 class="font-serif text-lg font-semibold text-[#F5F0E8]">{% trans "Meeting Logs" %}</h2>
     {% for meeting in meetings %}
-      <div class="border border-slate-200 rounded-md p-4 space-y-3 text-sm">
+      <div class="border border-[#2A2724] bg-[#161514] rounded-xl p-5 space-y-3 text-sm">
         <div class="flex flex-wrap justify-between gap-2">
           <div>
-            <span class="font-semibold text-slate-900">{{ meeting.allocation.team.name }}</span>
-            <span class="text-xs text-slate-500 ml-2">{{ meeting.scheduled_at }}</span>
+            <span class="font-semibold text-[#F5F0E8]">{{ meeting.allocation.team.name }}</span>
+            <span class="text-xs font-mono text-[#736C62] ml-2">{{ meeting.scheduled_at }}</span>
           </div>
-          <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700">{{ meeting.get_status_display }}</span>
+          <span class="px-2.5 py-0.5 text-xs font-mono rounded-full bg-[#24211F] border border-[#2E2A26] text-[#A8A095]">{{ meeting.get_status_display }}</span>
         </div>
-        <p class="text-slate-700"><strong>{% trans "Agenda:" %}</strong> {{ meeting.agenda }}</p>
+        <p class="text-[#D6CFC4] text-xs sm:text-sm"><strong class="text-[#F5F0E8]">{% trans "Agenda:" %}</strong> {{ meeting.agenda }}</p>
         {% if meeting.notes %}
-          <p class="text-slate-700"><strong>{% trans "Notes:" %}</strong> {{ meeting.notes }}</p>
+          <p class="text-[#D6CFC4] text-xs sm:text-sm"><strong class="text-[#F5F0E8]">{% trans "Notes:" %}</strong> {{ meeting.notes }}</p>
         {% endif %}
         {% if meeting.action_items %}
-          <ul class="list-disc pl-5 text-xs text-slate-600">
+          <ul class="list-disc pl-5 text-xs text-[#A8A095]">
             {% for item in meeting.action_items %}<li>{{ item }}</li>{% endfor %}
           </ul>
         {% endif %}
         {% if meeting.supervisor_feedback %}
-          <p class="text-emerald-800 bg-emerald-50 border border-emerald-200 rounded p-2 text-xs">
-            <strong>{% trans "Supervisor Feedback:" %}</strong> {{ meeting.supervisor_feedback }}
+          <p class="text-[#A5D6A7] bg-[#4CAF50]/10 border border-[#4CAF50]/30 rounded-xl p-3 text-xs">
+            <strong class="text-[#66BB6A]">{% trans "Supervisor Feedback:" %}</strong> {{ meeting.supervisor_feedback }}
           </p>
         {% endif %}
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-[#24211F]">
           <form method="post" action="{% url 'supervision:record_notes' meeting.id %}" class="space-y-2">
             {% csrf_token %}
-            <textarea name="notes" rows="2" placeholder="{% trans 'Meeting minutes...' %}" class="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs">{{ meeting.notes }}</textarea>
+            <textarea name="notes" rows="2" placeholder="{% trans 'Meeting minutes...' %}" class="w-full px-3 py-2 bg-[#121212] border border-[#2E2A26] rounded-xl text-xs text-[#F5F0E8] placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]">{{ meeting.notes }}</textarea>
             <input type="hidden" name="status" value="completed">
-            <button type="submit" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-white text-xs rounded">{% trans "Save Notes" %}</button>
+            <button type="submit" class="px-4 py-1.5 bg-[#24211F] hover:bg-[#E8732A] hover:text-[#121212] text-[#F5F0E8] border border-[#2E2A26] text-xs font-semibold rounded-full transition-colors cursor-pointer">{% trans "Save Notes" %}</button>
           </form>
           {% if can_give_feedback %}
             <form method="post" action="{% url 'supervision:add_feedback' meeting.id %}" class="space-y-2">
               {% csrf_token %}
-              <textarea name="supervisor_feedback" rows="2" placeholder="{% trans 'Supervisor feedback...' %}" class="w-full px-2.5 py-1.5 border border-slate-300 rounded text-xs">{{ meeting.supervisor_feedback }}</textarea>
-              <button type="submit" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs rounded">{% trans "Save Feedback" %}</button>
+              <textarea name="supervisor_feedback" rows="2" placeholder="{% trans 'Supervisor feedback...' %}" class="w-full px-3 py-2 bg-[#121212] border border-[#2E2A26] rounded-xl text-xs text-[#F5F0E8] placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]">{{ meeting.supervisor_feedback }}</textarea>
+              <button type="submit" class="px-4 py-1.5 bg-[#4CAF50]/20 hover:bg-[#4CAF50]/30 text-[#66BB6A] border border-[#4CAF50]/40 text-xs font-semibold rounded-full transition-colors cursor-pointer">{% trans "Save Feedback" %}</button>
             </form>
           {% endif %}
         </div>
       </div>
     {% empty %}
-      <p class="text-sm text-slate-600">{% trans "No supervision meetings logged yet." %}</p>
+      <p class="text-sm text-[#736C62]">{% trans "No supervision meetings logged yet." %}</p>
     {% endfor %}
   </div>
 </div>
 {% endblock %}
-

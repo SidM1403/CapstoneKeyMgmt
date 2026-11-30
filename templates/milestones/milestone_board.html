@@ -5,19 +5,18 @@
 
 {% block content %}
 <div class="space-y-6">
-  <!-- Page Header -->
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-    <div class="space-y-1">
-      <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-orange-200 bg-white text-[11px] font-mono text-slate-800 shadow-2xs">
-        <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
-        <span class="font-bold text-slate-900">Keystone</span>
-        <span class="text-slate-300">/</span>
-        <span class="font-semibold text-orange-700">{% trans "Work & Pipeline" %}</span>
+    <div class="space-y-1.5">
+      <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-[#2E2A26] bg-[#1A1918] text-[11px] font-mono text-[#A8A095]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#E8732A]"></span>
+        <span class="font-semibold text-[#F5F0E8]">Keystone</span>
+        <span class="text-[#3D3833]">/</span>
+        <span class="text-[#E8732A]">{% trans "Work & Pipeline" %}</span>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F0E8]">
         {% trans "Milestones & Deliverables" %}
       </h1>
-      <p class="text-xs sm:text-sm text-slate-500 max-w-2xl">
+      <p class="text-xs sm:text-sm text-[#A8A095] max-w-2xl">
         {% trans "Track scheduled checkpoints, upload versioned artifacts, and review approvals." %}
       </p>
     </div>
@@ -25,31 +24,75 @@
     {% if can_manage %}
       <div class="flex flex-wrap items-center gap-2.5 shrink-0">
         <a href="{% url 'milestones:apply_template' %}"
-           class="px-4 py-2.5 border border-slate-300/90 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-all">
+           class="px-5 py-2.5 border border-[#2E2A26] bg-[#1A1918] hover:border-[#E8732A]/60 text-[#F5F0E8] text-xs sm:text-sm font-semibold rounded-full transition-all">
           {% trans "Apply Template" %}
         </a>
         <a href="{% url 'milestones:create' %}"
-           class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-950 hover:bg-black text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-orange-500/10 hover:shadow-orange-500/20 transition-all group">
-          <svg class="h-4 w-4 text-orange-400 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+           class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] text-xs sm:text-sm font-bold rounded-full shadow-lg shadow-[#E8732A]/20 transition-all group">
+          <svg class="h-4 w-4 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
           <span>{% trans "New Milestone" %}</span>
         </a>
       </div>
     {% endif %}
   </div>
 
-  <!-- Filter & Controls Bar -->
-  <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+  <!-- Chronological Milestone Lifecycle Stepper (Linear/GitHub-style) -->
+  <div class="cinematic-card rounded-2xl p-5 shadow-lg shadow-black/20">
+    <div class="flex items-center justify-between mb-3.5">
+      <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#D95F18] dark:text-[#E8732A] font-semibold">{% trans "Capstone Audit Lifecycle" %}</span>
+      <span class="text-xs font-mono text-[#6B6257] dark:text-[#A8A095]">{% trans "Semester Pipeline 2026–2027" %}</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 relative">
+      <!-- Step 1 -->
+      <div class="relative p-3 rounded-xl bg-[#FAF6EE] dark:bg-white/5 border border-[#E2D7C7] dark:border-[#2E2A26] flex items-start gap-2.5">
+        <span class="h-6 w-6 rounded-full bg-[#E8732A]/20 border border-[#E8732A] text-[#D95F18] dark:text-[#E8732A] flex items-center justify-center text-xs font-bold shrink-0">&#10003;</span>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-[#181512] dark:text-[#F5F0E8] truncate">1. Synopsis &amp; Arch</p>
+          <p class="text-[10px] text-[#6B6257] dark:text-[#A8A095]">{% trans "Peer Approved" %}</p>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="relative p-3 rounded-xl bg-[#FAF6EE] dark:bg-white/5 border border-[#E2D7C7] dark:border-[#2E2A26] flex items-start gap-2.5">
+        <span class="h-6 w-6 rounded-full bg-[#E8732A]/20 border border-[#E8732A] text-[#D95F18] dark:text-[#E8732A] flex items-center justify-center text-xs font-bold shrink-0">&#10003;</span>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-[#181512] dark:text-[#F5F0E8] truncate">2. Mid-Term Prototype</p>
+          <p class="text-[10px] text-[#6B6257] dark:text-[#A8A095]">{% trans "Sprint Verified" %}</p>
+        </div>
+      </div>
+      <!-- Step 3 (Active) -->
+      <div class="relative p-3 rounded-xl bg-[#E8732A]/10 border border-[#E8732A]/60 flex items-start gap-2.5 shadow-md shadow-[#E8732A]/10">
+        <span class="relative flex h-6 w-6 shrink-0 items-center justify-center">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E8732A] opacity-60"></span>
+          <span class="relative inline-flex rounded-full h-5 w-5 bg-[#E8732A] text-[#121212] items-center justify-center text-[11px] font-bold">3</span>
+        </span>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] truncate">3. Defense &amp; Viva</p>
+          <p class="text-[10px] text-[#D95F18] dark:text-[#F28C38]">{% trans "In Evaluation" %}</p>
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div class="relative p-3 rounded-xl bg-[#FAF6EE] dark:bg-white/5 border border-[#E2D7C7] dark:border-[#2E2A26] opacity-65 flex items-start gap-2.5">
+        <span class="h-6 w-6 rounded-full bg-[#E2D7C7] dark:bg-[#24211F] border border-[#D5C7B5] dark:border-[#3D3833] text-[#8C8275] dark:text-[#736C62] flex items-center justify-center text-xs font-bold shrink-0">4</span>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-[#6B6257] dark:text-[#A8A095] truncate">4. Public Archive</p>
+          <p class="text-[10px] text-[#8C8275] dark:text-[#736C62]">{% trans "Pending Defense" %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-4 sm:p-5 shadow-lg shadow-black/30 flex flex-wrap items-center justify-between gap-4">
     <form hx-get="{% url 'milestones:board' %}"
           hx-trigger="change from:select"
           hx-target="#milestone-list-container"
           hx-push-url="true"
           class="flex flex-wrap items-center gap-3">
-      <label for="status-filter" class="text-xs font-bold text-slate-700">
+      <label for="status-filter" class="text-xs font-semibold text-[#D6CFC4]">
         {% trans "Status Filter" %}:
       </label>
       <div class="relative">
         <select id="status-filter" name="status"
-                class="px-3.5 py-1.5 pr-8 border border-slate-300 rounded-xl text-xs sm:text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 shadow-2xs font-medium cursor-pointer">
+                class="px-3.5 py-2 pr-8 border border-[#2E2A26] rounded-xl text-xs sm:text-sm bg-[#121212] text-[#F5F0E8] focus:outline-none focus:border-[#E8732A] font-medium cursor-pointer">
           <option value="" {% if not status_filter %}selected{% endif %}>{% trans "All Statuses" %}</option>
           <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>{% trans "Pending" %}</option>
           <option value="submitted" {% if status_filter == 'submitted' %}selected{% endif %}>{% trans "Submitted" %}</option>
@@ -59,16 +102,15 @@
       </div>
     </form>
 
-    <div class="flex items-center gap-2 text-xs font-mono text-slate-500">
+    <div class="flex items-center gap-2 text-xs font-mono text-[#A8A095]">
       <span class="flex h-2 w-2 relative">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4CAF50] opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#4CAF50]"></span>
       </span>
       <span>{% trans "Immutable Deliverable Ledger" %}</span>
     </div>
   </div>
 
-  <!-- Milestone Cards Container -->
   <div id="milestone-list-container">
     {% include "milestones/partials/_milestone_list.html" %}
   </div>

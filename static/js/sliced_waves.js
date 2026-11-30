@@ -184,6 +184,106 @@ void main() {
     return result;
   };
 
+  function create2DFallback(canvas, container, userOptions) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    let opts = Object.assign({
+      color1: '#F5F0E8',
+      color2: '#E8732A',
+      color3: '#B45309',
+      speed: 1,
+      amplitude: 0.1,
+      frequency: 1
+    }, userOptions);
+
+    let raf = 0;
+    let time = 0;
+    let mouse = { x: 0.5, y: 0.5, active: false };
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(container.clientWidth || 600, 100);
+      const h = Math.max(container.clientHeight || 180, 80);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const onPointerMove = (e) => {
+      const rect = container.getBoundingClientRect();
+      mouse.x = (e.clientX - rect.left) / (rect.width || 1);
+      mouse.y = (e.clientY - rect.top) / (rect.height || 1);
+      mouse.active = true;
+    };
+
+    container.addEventListener('pointermove', onPointerMove, { passive: true });
+    container.addEventListener('pointerleave', () => { mouse.active = false; }, { passive: true });
+
+    function draw() {
+      const w = Math.max(container.clientWidth || 600, 100);
+      const h = Math.max(container.clientHeight || 180, 80);
+      ctx.clearRect(0, 0, w, h);
+
+      time += 0.018 * (opts.speed || 1);
+
+      const ribbons = [
+        { color: opts.color3 || '#B45309', offset: 0, amp: 26, freq: 0.007, alpha: 0.38, yBase: h * 0.58 },
+        { color: opts.color2 || '#E8732A', offset: 1.8, amp: 32, freq: 0.009, alpha: 0.65, yBase: h * 0.50 },
+        { color: opts.color1 || '#F5F0E8', offset: 3.5, amp: 22, freq: 0.012, alpha: 0.90, yBase: h * 0.44 }
+      ];
+
+      ribbons.forEach((ribbon) => {
+        ctx.beginPath();
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, 'rgba(232, 115, 42, 0.08)');
+        grad.addColorStop(0.3, ribbon.color);
+        grad.addColorStop(0.7, opts.color2 || '#E8732A');
+        grad.addColorStop(1, 'rgba(245, 240, 232, 0.08)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.5;
+        ctx.globalAlpha = ribbon.alpha;
+
+        for (let x = 0; x <= w; x += 4) {
+          const mDist = mouse.active ? Math.max(0, 1 - Math.abs(x / w - mouse.x) * 2.5) : 0;
+          const mOffset = mDist * (mouse.y - 0.5) * 36;
+          const y = ribbon.yBase + Math.sin(x * ribbon.freq + time + ribbon.offset) * ribbon.amp + mOffset;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.globalAlpha = ribbon.alpha * 0.10;
+        ctx.fill();
+      });
+
+      ctx.globalAlpha = 1.0;
+      raf = requestAnimationFrame(draw);
+    }
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(container);
+    resize();
+    wake();
+    raf = requestAnimationFrame(draw);
+
+    return {
+      update(newOpts) {
+        opts = Object.assign(opts, newOpts);
+      },
+      destroy() {
+        cancelAnimationFrame(raf);
+        ro.disconnect();
+        container.removeEventListener('pointermove', onPointerMove);
+      }
+    };
+  }
+
   window.createSlicedWaves = function (container, userOptions = {}) {
     if (!container) return null;
 
@@ -195,24 +295,31 @@ void main() {
       container.appendChild(canvas);
     }
 
-    const gl = canvas.getContext('webgl2', {
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: false,
-      depth: false,
-      stencil: false
-    });
+    let gl = null;
+    try {
+      gl = canvas.getContext('webgl2', {
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false,
+        depth: false,
+        stencil: false
+      });
+    } catch (e) {
+      gl = null;
+    }
 
     if (!gl) {
-      console.warn('WebGL2 not supported on this device/context.');
-      return null;
+      console.info('WebGL2 unavailable, engaging smooth 2D canvas kinetic wave renderer.');
+      return create2DFallback(canvas, container, userOptions);
     }
 
     const floatTarget = !!gl.getExtension('EXT_color_buffer_float');
     const lightScale = floatTarget ? 1 : 0.25;
     const barProgram = link(gl, BAR_VERTEX, BAR_FRAGMENT, ['aCorner', 'aShape', 'aTop', 'aBottom']);
     const compositeProgram = link(gl, QUAD_VERTEX, COMPOSITE, ['aCorner']);
-    if (!barProgram || !compositeProgram) return null;
+    if (!barProgram || !compositeProgram) {
+      return create2DFallback(canvas, container, userOptions);
+    }
 
     const bar = locate(gl, barProgram, ['uView', 'uAngle', 'uGlow', 'uSlices', 'uBase', 'uHalfBar', 'uScale']);
     const composite = locate(gl, compositeProgram, [
@@ -616,6 +723,7 @@ void main() {
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
     resize();
+    wake();
 
     return {
       update(newOptions) {

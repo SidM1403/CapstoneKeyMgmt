@@ -4,44 +4,43 @@
 {% block title %}{{ problem.title }} · CapStoneMgmt{% endblock %}
 
 {% block content %}
-<article class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm space-y-4">
+<article class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40 space-y-5">
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div>
-      <h1 class="text-2xl font-bold text-slate-900">{{ problem.title }}</h1>
-      <p class="text-sm text-slate-500 mt-1">
-        {{ problem.department }} · {{ problem.academic_year }} · {% trans "Team size:" %} {{ problem.min_team_size }}–{{ problem.max_team_size }}
+      <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-[#F5F0E8]">{{ problem.title }}</h1>
+      <p class="text-xs font-mono text-[#A8A095] mt-2">
+        {{ problem.department }} &middot; {{ problem.academic_year }} &middot; {% trans "Team size:" %} {{ problem.min_team_size }}–{{ problem.max_team_size }}
       </p>
     </div>
     {% include "components/_status_badge.html" with status=problem.status %}
   </div>
 
-  <p class="text-sm text-slate-800 whitespace-pre-line">{{ problem.description }}</p>
+  <p class="text-sm text-[#D6CFC4] whitespace-pre-line leading-relaxed">{{ problem.description }}</p>
 
   {% if problem.curator_notes %}
-    <div class="p-3 bg-amber-50 border border-amber-200 rounded-md text-sm text-amber-900">
-      <strong>{% trans "Curator Notes:" %}</strong> {{ problem.curator_notes }}
+    <div class="p-4 bg-[#FFB74D]/10 border border-[#FFB74D]/30 rounded-xl text-sm text-[#FFE082]">
+      <strong class="text-[#FFB74D]">{% trans "Curator Notes:" %}</strong> {{ problem.curator_notes }}
     </div>
   {% endif %}
 
-  <div class="flex flex-wrap gap-3 pt-4 border-t border-slate-100">
+  <div class="flex flex-wrap gap-3 pt-4 border-t border-[#24211F]">
     {% if problem.status == "draft" %}
-      <a href="{% url 'problems:edit' pk=problem.pk %}" class="px-3 py-2 border border-slate-300 rounded-md text-sm font-medium">{% trans "Edit Draft" %}</a>
+      <a href="{% url 'problems:edit' pk=problem.pk %}" class="px-4 py-2 border border-[#2E2A26] bg-[#1E1C1A] hover:border-[#E8732A] text-[#F5F0E8] rounded-full text-xs font-semibold transition-colors">{% trans "Edit Draft" %}</a>
       <form method="post" action="{% url 'problems:workflow' pk=problem.pk action='submit' %}">
         {% csrf_token %}
-        <button type="submit" class="px-5 py-2.5 bg-slate-950 hover:bg-black text-white rounded-xl text-sm font-semibold shadow-xs transition-colors">{% trans "Submit for Review" %}</button>
+        <button type="submit" class="px-5 py-2 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] rounded-full text-xs font-bold transition-all cursor-pointer">{% trans "Submit for Review" %}</button>
       </form>
     {% elif problem.status == "submitted" %}
       <form method="post" action="{% url 'problems:workflow' pk=problem.pk action='approve' %}">
         {% csrf_token %}
-        <button type="submit" class="px-4 py-2 bg-emerald-700 text-white rounded-md text-sm font-medium">{% trans "Approve" %}</button>
+        <button type="submit" class="px-5 py-2 bg-[#4CAF50]/20 hover:bg-[#4CAF50]/30 text-[#66BB6A] border border-[#4CAF50]/40 rounded-full text-xs font-semibold transition-colors cursor-pointer">{% trans "Approve" %}</button>
       </form>
     {% elif problem.status == "approved" %}
       <form method="post" action="{% url 'problems:workflow' pk=problem.pk action='publish' %}">
         {% csrf_token %}
-        <button type="submit" class="px-5 py-2.5 bg-slate-950 hover:bg-black text-white rounded-xl text-sm font-semibold shadow-xs transition-colors">{% trans "Publish to Marketplace" %}</button>
+        <button type="submit" class="px-5 py-2 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] rounded-full text-xs font-bold transition-all cursor-pointer">{% trans "Publish to Marketplace" %}</button>
       </form>
     {% endif %}
   </div>
 </article>
 {% endblock %}
-

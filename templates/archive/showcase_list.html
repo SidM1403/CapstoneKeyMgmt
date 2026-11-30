@@ -1,34 +1,53 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 
 {% block title %}{% trans "Public Capstone Showcase · CapStoneMgmt" %}{% endblock %}
 
 {% block content %}
 <div class="space-y-6">
-  <div>
-    <h1 class="text-2xl font-bold text-slate-900">{% trans "Public Capstone Project Showcase" %}</h1>
-    <p class="text-sm text-slate-600">{% trans "Approved final capstone projects, prototypes, and research outcomes." %}</p>
+  <div class="relative overflow-hidden rounded-2xl bg-white border border-[#E2D7C7] dark:bg-[#161514] dark:border-[#2A2724] p-6 sm:p-8">
+    <div class="hidden md:block absolute top-0 right-0 w-1/2 h-full pointer-events-none">
+      <img src="{% static 'images/lpu-capstone-robot-demo.jpg' %}" alt="{% trans 'LPU student team demonstrating robotics capstone prototype to university evaluation panel' %}" class="w-full h-full object-cover opacity-50 dark:opacity-40">
+      <div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent dark:from-[#161514] dark:via-[#161514]/75 dark:to-transparent"></div>
+    </div>
+    <div class="relative z-10 max-w-xl space-y-2">
+      <span class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#D95F18] dark:text-[#E8732A]">{% trans "Explore Showcase" %}</span>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#181512] dark:text-[#F5F0E8]">{% trans "Public Capstone Project Showcase" %}</h1>
+      <p class="text-xs sm:text-sm text-[#5C554D] dark:text-[#A8A095]">{% trans "Approved final capstone projects, prototypes, and research outcomes." %}</p>
+    </div>
   </div>
 
-  <form method="get" class="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap gap-3">
-    <input type="text" name="q" value="{{ query }}" placeholder="{% trans 'Search showcase...' %}" class="flex-1 min-w-[220px] px-3 py-2 border border-slate-300 rounded-md text-sm">
-    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium">{% trans "Filter" %}</button>
+  <form method="get" class="bg-[#FAF6EE] border border-[#E2D7C7] dark:bg-[#1A1918] dark:border-[#2A2724] rounded-2xl p-4 sm:p-5 flex flex-wrap gap-3 shadow-lg shadow-black/10 dark:shadow-black/30">
+    <input type="text" name="q" value="{{ query }}" placeholder="{% trans 'Search showcase...' %}" class="flex-1 min-w-[220px] px-3.5 py-2 bg-white border border-[#D5C7B5] dark:bg-[#121212] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] placeholder:text-[#8C8275] dark:placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]">
+    <button type="submit" class="px-5 py-2 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer">{% trans "Filter" %}</button>
   </form>
 
-  <div class="grid gap-4 md:grid-cols-2">
+  <div class="grid gap-5 md:grid-cols-2">
     {% for item in items %}
-      <div class="bg-white border border-slate-200 rounded-lg p-5 space-y-2">
-        <a href="{% url 'showcase:detail' item.id %}" class="text-lg font-semibold text-indigo-700 hover:underline">{{ item.problem_title }}</a>
-        <p class="text-xs text-slate-500">{{ item.team_name }} · {{ item.department }} · {{ item.academic_year }}</p>
-        {% if item.sponsor_name %}
-          <p class="text-xs text-emerald-700 font-medium">{% trans "Industry Sponsor:" %} {{ item.sponsor_name }}</p>
-        {% endif %}
-        <p class="text-sm text-slate-700">{{ item.abstract|truncatewords:30 }}</p>
+      <div class="cinematic-card rounded-2xl p-6 space-y-3 flex flex-col justify-between">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-[#A8A095]">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#E8732A]/12 text-[#E8732A] border border-[#E8732A]/30">{{ item.department }}</span>
+            <span>{{ item.academic_year }}</span>
+          </div>
+          <h2 class="font-serif text-xl font-semibold text-[#F5F0E8]">
+            <a href="{% url 'showcase:detail' item.id %}" class="hover:text-[#E8732A] transition-colors">{{ item.problem_title }}</a>
+          </h2>
+          <p class="text-xs font-mono text-[#736C62]">{{ item.team_name }}</p>
+          {% if item.sponsor_name %}
+            <p class="text-xs text-[#66BB6A] font-medium">{% trans "Industry Sponsor:" %} {{ item.sponsor_name }}</p>
+          {% endif %}
+          <p class="text-sm text-[#D6CFC4] leading-relaxed">{{ item.abstract|truncatewords:30 }}</p>
+        </div>
+        <div class="pt-3 border-t border-[#24211F] flex justify-end">
+          <a href="{% url 'showcase:detail' item.id %}" class="text-xs font-semibold text-[#E8732A] hover:text-[#F28C38]">
+            {% trans "View Project" %} &rarr;
+          </a>
+        </div>
       </div>
     {% empty %}
-      <div class="col-span-2 bg-white border border-slate-200 rounded-lg p-8 text-center text-slate-500">{% trans "No public projects published yet." %}</div>
+      <div class="col-span-2 bg-[#1A1918] border border-[#2A2724] rounded-2xl p-8 text-center text-sm text-[#736C62]">{% trans "No public projects published yet." %}</div>
     {% endfor %}
   </div>
 </div>
 {% endblock %}
-

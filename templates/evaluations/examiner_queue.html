@@ -7,14 +7,15 @@
 <div class="space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
-      <h1 class="text-2xl font-bold text-slate-900">{% trans "Examiner Evaluation Queue" %}</h1>
-      <p class="text-sm text-slate-600">{% trans "Rapid rubric scoring for assigned Viva sessions with inline HTMX saving." %}</p>
+      <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Quality & Grading" %}</span>
+      <h1 class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1">{% trans "Examiner Evaluation Queue" %}</h1>
+      <p class="text-xs sm:text-sm text-[#A8A095] mt-1">{% trans "Rapid rubric scoring for assigned Viva sessions with inline HTMX saving." %}</p>
     </div>
-    <div class="flex gap-2">
-      <a href="{% url 'evaluations:vivas' %}" class="px-3 py-2 text-sm rounded-md border border-slate-300 bg-white hover:bg-slate-50">{% trans "Viva Schedule" %}</a>
-      <a href="{% url 'evaluations:rubrics' %}" class="px-3 py-2 text-sm rounded-md border border-slate-300 bg-white hover:bg-slate-50">{% trans "Rubrics" %}</a>
+    <div class="flex flex-wrap gap-2">
+      <a href="{% url 'evaluations:vivas' %}" class="px-4 py-2 text-xs sm:text-sm font-medium rounded-full border border-[#2E2A26] bg-[#1A1918] text-[#F5F0E8] hover:border-[#E8732A] transition-colors">{% trans "Viva Schedule" %}</a>
+      <a href="{% url 'evaluations:rubrics' %}" class="px-4 py-2 text-xs sm:text-sm font-medium rounded-full border border-[#2E2A26] bg-[#1A1918] text-[#F5F0E8] hover:border-[#E8732A] transition-colors">{% trans "Rubrics" %}</a>
       {% if is_coordinator %}
-      <a href="{% url 'evaluations:moderation_queue' %}" class="px-3 py-2 text-sm rounded-md bg-amber-600 text-white hover:bg-amber-700">{% trans "Moderation Queue" %}</a>
+        <a href="{% url 'evaluations:moderation_queue' %}" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-full bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] transition-colors">{% trans "Moderation Queue" %}</a>
       {% endif %}
     </div>
   </div>
@@ -26,10 +27,9 @@
       {% endfor %}
     </div>
   {% else %}
-    <div class="bg-white border border-slate-200 rounded-lg p-8 text-center text-slate-500">
+    <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-8 text-center text-sm text-[#736C62]">
       {% trans "No projects are currently scheduled in your examination queue." %}
     </div>
   {% endif %}
 </div>
 {% endblock %}
-

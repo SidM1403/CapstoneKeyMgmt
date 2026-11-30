@@ -4,13 +4,15 @@
 {% block title %}{% trans "Archive Project · CapStoneMgmt" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-2xl bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-  <h1 class="text-xl font-bold text-slate-900">{% trans "Archive Capstone Project" %}</h1>
+<div class="max-w-2xl bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl shadow-black/40">
+  <div>
+    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Repository" %}</span>
+    <h1 class="font-serif text-2xl font-semibold text-[#F5F0E8] mt-1">{% trans "Archive Capstone Project" %}</h1>
+  </div>
   <form method="post" enctype="multipart/form-data" class="space-y-4">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700">{% trans "Save to Institutional Archive" %}</button>
+    <button type="submit" class="px-6 py-2.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] rounded-full text-sm font-bold transition-colors cursor-pointer">{% trans "Save to Institutional Archive" %}</button>
   </form>
 </div>
 {% endblock %}
-

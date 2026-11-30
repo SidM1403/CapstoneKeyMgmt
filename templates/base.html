@@ -1,55 +1,77 @@
 {% load i18n static %}
 <!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<html lang="{{ LANGUAGE_CODE|default:'en' }}" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}{% trans "Keystone · Capstone & Sponsored Project Platform" %}{% endblock %}</title>
-  <script>tailwind = { config: { darkMode: 'class' } };</script>
-  <script>
-    (function() {
-      try {
-        const stored = localStorage.getItem('keystone-theme');
-        if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      } catch (e) {}
-    })();
-  </script>
+
+  <!-- Editorial Serif + Clean Sans + Tabular Mono Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['"Inter"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            colors: {
+              charcoal: {
+                950: '#0D0C0B',
+                900: '#121212',
+                850: '#161514',
+                800: '#1A1918',
+                700: '#24211F',
+                600: '#2E2A26',
+              },
+              ivory: {
+                50: '#FAF7F2',
+                100: '#F5F0E8',
+                200: '#D6CFC4',
+                400: '#A8A095',
+                500: '#736C62',
+              },
+              burnt: {
+                400: '#F28C38',
+                500: '#E8732A',
+                600: '#D45E17',
+              },
+            },
+          },
+        },
+      };
+    }
+  </script>
   <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
   <script src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
-  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <script src="{% static 'js/sliced_waves.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=cinematic1">
+  <link rel="icon" type="image/png" href="{% static 'images/lpu-logo.png' %}">
   {% block extra_head %}{% endblock %}
 </head>
-<body class="min-h-screen flex flex-col bg-[#FAF7F2] dark:bg-[#0a0e17] text-slate-900 dark:text-slate-100 antialiased font-sans relative overflow-x-hidden transition-colors duration-200"
+<body class="min-h-screen flex flex-col bg-[#121212] text-[#F5F0E8] antialiased font-sans relative overflow-x-hidden selection:bg-[#E8732A]/30 selection:text-[#F5F0E8]"
       hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
-      x-data="{ 
-        commandOpen: false, 
-        search: '', 
-        isDark: document.documentElement.classList.contains('dark'),
-        toggleTheme() {
-          this.isDark = !this.isDark;
-          if (this.isDark) {
-            document.documentElement.classList.add('dark');
-            localStorage.setItem('keystone-theme', 'dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem('keystone-theme', 'light');
-          }
-        }
+      x-data="{
+        commandOpen: false,
+        search: ''
       }"
-      @theme-toggle.window="toggleTheme()"
       @keydown.window.cmd.k.prevent="commandOpen = true; $nextTick(() => $refs.commandInput && $refs.commandInput.focus())"
-      @keydown.window.ctrl.k.prevent="commandOpen = true; $nextTick(() => $refs.commandInput && $refs.commandInput.focus())">
-  
-  <!-- Living Canvas Ambient Floating Aurora (Stripe-Style Fluid Motion) -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 dark:opacity-25 transition-opacity" aria-hidden="true">
-    <div class="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full bg-gradient-to-br from-amber-300/35 via-orange-400/25 to-rose-400/20 blur-[100px] animate-ambient-1"></div>
-    <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-rose-300/25 via-orange-300/20 to-amber-200/25 blur-[90px] animate-ambient-2"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(#ea580c_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.035]"></div>
+      @keydown.window.ctrl.k.prevent="commandOpen = true; $nextTick(() => $refs.commandInput && $refs.commandInput.focus())"
+      @keydown.window.escape="commandOpen = false">
+
+  <!-- Subtle Dark Cinematic Atmospheric Backdrop & Fine Geometric Orbits -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-40 -right-32 w-[620px] h-[620px] rounded-full bg-[radial-gradient(circle,rgba(232,115,42,0.12)_0%,transparent_65%)] blur-3xl animate-ambient-1"></div>
+    <div class="absolute -bottom-48 -left-40 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(242,140,56,0.06)_0%,transparent_65%)] blur-3xl animate-ambient-2"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(rgba(245,240,232,0.04)_1px,transparent_1px)] [background-size:32px_32px] opacity-60"></div>
   </div>
 
   <a href="#main-content" class="sr-only sr-only-focusable relative z-50">{% trans "Skip to main content" %}</a>
@@ -68,13 +90,13 @@
       {% endif %}
     {% endblock has_sidebar %}
 
-    <main id="main-content" class="flex-1 min-w-0">
+    <main id="main-content" class="flex-1 min-w-0 relative z-10">
       {% include "includes/_messages.html" %}
       {% block content %}{% endblock %}
     </main>
   </div>
 
-  <footer class="bg-white dark:bg-[#0a0e17] mt-auto transition-colors">
+  <footer class="relative z-10 bg-[#121212] mt-auto">
     {% include "includes/_footer.html" %}
   </footer>
 

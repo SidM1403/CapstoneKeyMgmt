@@ -28,13 +28,22 @@ html.dark {
 /* Stripe-Style Diagonal Vibrant Mesh Gradient Wave (Orange, Gold, Crimson, White) */
 .stripe-mesh-hero {
   position: relative;
-  background-color: #fffaf5;
+  background-color: #FAF6EE;
   background-image: 
-    radial-gradient(ellipse 95% 65% at 95% 15%, rgba(234, 88, 12, 0.58) 0%, transparent 65%),
-    radial-gradient(ellipse 75% 55% at 85% 65%, rgba(245, 158, 11, 0.52) 0%, transparent 60%),
-    radial-gradient(ellipse 85% 60% at 70% 90%, rgba(220, 38, 38, 0.45) 0%, transparent 55%),
-    radial-gradient(ellipse 65% 45% at 15% 95%, rgba(254, 240, 138, 0.40) 0%, transparent 60%),
-    linear-gradient(180deg, #fffcf9 0%, #fff4ea 100%);
+    radial-gradient(ellipse 95% 65% at 95% 15%, rgba(232, 115, 42, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 55% at 85% 65%, rgba(245, 158, 11, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 45% at 15% 95%, rgba(254, 215, 170, 0.22) 0%, transparent 60%),
+    linear-gradient(180deg, #FCF9F2 0%, #F5ECE0 100%);
+  border: 1px solid #E2D7C7;
+}
+
+html.dark .stripe-mesh-hero {
+  background-color: #161514;
+  background-image: 
+    radial-gradient(ellipse 85% 55% at 85% 15%, rgba(232, 115, 42, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 50% at 20% 90%, rgba(242, 140, 56, 0.10) 0%, transparent 60%),
+    linear-gradient(180deg, #181716 0%, #121212 100%);
+  border: 1px solid #2A2724;
 }
 
 .stripe-mesh-hero::after {

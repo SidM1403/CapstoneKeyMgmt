@@ -4,34 +4,35 @@
 {% block title %}{{ item.problem_title }} · {% trans "Showcase" %}{% endblock %}
 
 {% block content %}
-<div class="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-  <div class="flex flex-wrap justify-between items-start gap-2">
+<div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl shadow-black/40">
+  <div class="flex flex-wrap justify-between items-start gap-3 pb-4 border-b border-[#24211F]">
     <div>
-      <h1 class="text-2xl font-bold text-slate-900">{{ item.problem_title }}</h1>
-      <p class="text-sm text-slate-500">{{ item.team_name }} · {{ item.department }} · {{ item.academic_year }}</p>
+      <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-[#F5F0E8]">{{ item.problem_title }}</h1>
+      <p class="text-xs font-mono text-[#A8A095] mt-2">{{ item.team_name }} &middot; {{ item.department }} &middot; {{ item.academic_year }}</p>
     </div>
-    <a href="{% url 'showcase:list' %}" class="text-sm text-indigo-600 hover:underline">{% trans "All Showcase Projects" %}</a>
+    <a href="{% url 'showcase:list' %}" class="text-xs sm:text-sm font-semibold text-[#E8732A] hover:text-[#F28C38] hover:underline">&larr; {% trans "All Showcase Projects" %}</a>
   </div>
   {% if item.sponsor_name %}
-    <p class="text-sm text-emerald-700 font-medium">{% trans "Sponsored by:" %} {{ item.sponsor_name }}</p>
+    <p class="text-sm text-[#66BB6A] font-medium">{% trans "Sponsored by:" %} {{ item.sponsor_name }}</p>
   {% endif %}
-  <p class="text-sm text-slate-700 whitespace-pre-line">{{ item.abstract }}</p>
-  {% if item.repository_url %}
-    <p class="text-sm"><span class="font-medium">{% trans "Repository:" %}</span> <a href="{{ item.repository_url }}" class="text-indigo-600 hover:underline">{{ item.repository_url }}</a></p>
-  {% endif %}
-  {% if item.final_report_url %}
-    <p class="text-sm"><a href="{{ item.final_report_url }}" class="text-indigo-600 hover:underline">{% trans "Download Final Report (PDF)" %}</a></p>
-  {% endif %}
+  <p class="text-sm text-[#D6CFC4] whitespace-pre-line leading-relaxed">{{ item.abstract }}</p>
+  <div class="flex flex-wrap gap-4 pt-2">
+    {% if item.repository_url %}
+      <p class="text-sm"><span class="font-medium text-[#A8A095]">{% trans "Repository:" %}</span> <a href="{{ item.repository_url }}" class="text-[#E8732A] hover:text-[#F28C38] hover:underline font-mono text-xs">{{ item.repository_url }}</a></p>
+    {% endif %}
+    {% if item.final_report_url %}
+      <p class="text-sm"><a href="{{ item.final_report_url }}" class="px-4 py-1.5 rounded-full bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] text-xs font-bold transition-colors">{% trans "Download Final Report (PDF)" %}</a></p>
+    {% endif %}
+  </div>
   {% if item.outcomes %}
-    <div class="pt-2 border-t border-slate-100">
-      <h2 class="text-sm font-semibold text-slate-900 mb-2">{% trans "Outcomes" %}</h2>
-      <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+    <div class="pt-4 border-t border-[#24211F]">
+      <h2 class="font-serif text-base font-semibold text-[#F5F0E8] mb-2">{% trans "Outcomes" %}</h2>
+      <ul class="list-disc pl-5 text-sm text-[#D6CFC4] space-y-1">
         {% for o in item.outcomes %}
-          <li><span class="uppercase text-xs font-semibold">{{ o.type }}</span>: {{ o.title }} {% if o.year %}({{ o.year }}){% endif %}</li>
+          <li><span class="uppercase text-xs font-mono font-semibold text-[#E8732A]">{{ o.type }}</span>: {{ o.title }} {% if o.year %}({{ o.year }}){% endif %}</li>
         {% endfor %}
       </ul>
     </div>
   {% endif %}
 </div>
 {% endblock %}
-

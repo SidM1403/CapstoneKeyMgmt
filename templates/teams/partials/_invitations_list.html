@@ -1,14 +1,14 @@
 {% load i18n %}
 <div id="pending-invitations-box" class="space-y-3">
   {% if pending_invitations %}
-    <div class="bg-orange-50/80 border border-orange-200 rounded-2xl p-5 space-y-3">
-      <h2 class="text-sm font-bold text-orange-950">{% trans "Pending Team Invitations" %}</h2>
+    <div class="bg-[#E8732A]/10 border border-[#E8732A]/30 rounded-2xl p-5 space-y-3">
+      <h2 class="font-serif text-base font-semibold text-[#F5F0E8]">{% trans "Pending Team Invitations" %}</h2>
       {% for inv in pending_invitations %}
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white border border-orange-100/80 rounded-xl p-3.5 text-sm shadow-2xs">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-[#1A1918] border border-[#2E2A26] rounded-xl p-4 text-sm">
           <div>
-            <span class="font-medium text-slate-900">{{ inv.team.name }}</span>
-            <span class="text-slate-500">({{ inv.team.academic_year }})</span>
-            <div class="text-xs text-slate-500">
+            <span class="font-semibold text-[#F5F0E8]">{{ inv.team.name }}</span>
+            <span class="text-[#A8A095] font-mono text-xs ml-1">({{ inv.team.academic_year }})</span>
+            <div class="text-xs text-[#A8A095] mt-0.5">
               {% trans "Invited by:" %} {{ inv.invited_by.get_full_name|default:inv.invited_by.username }}
             </div>
           </div>
@@ -16,7 +16,7 @@
             <form method="post" action="{% url 'teams:respond' inv.id %}">
               {% csrf_token %}
               <input type="hidden" name="action" value="accept">
-              <button type="submit" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium rounded">
+              <button type="submit" class="px-4 py-1.5 bg-[#4CAF50]/20 hover:bg-[#4CAF50]/30 text-[#66BB6A] border border-[#4CAF50]/40 text-xs font-semibold rounded-full transition-colors cursor-pointer">
                 {% trans "Accept" %}
               </button>
             </form>
@@ -27,7 +27,7 @@
                   hx-swap="outerHTML">
               {% csrf_token %}
               <input type="hidden" name="action" value="decline">
-              <button type="submit" class="px-3 py-1.5 border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-medium rounded">
+              <button type="submit" class="px-4 py-1.5 border border-[#2E2A26] bg-[#1E1C1A] hover:border-[#EF5350]/50 text-[#D6CFC4] text-xs font-medium rounded-full transition-colors cursor-pointer">
                 {% trans "Decline" %}
               </button>
             </form>
@@ -37,4 +37,3 @@
     </div>
   {% endif %}
 </div>
-

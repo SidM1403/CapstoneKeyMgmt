@@ -1,6 +1,5 @@
 {% with s=status|lower %}
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {% if s == 'approved' or s == 'published' or s == 'completed' or s == 'resolved' %}bg-emerald-100 text-emerald-800{% elif s == 'overdue' or s == 'rejected' or s == 'flagged' or s == 'failed' %}bg-red-100 text-red-800{% elif s == 'submitted' or s == 'pending' or s == 'in_review' %}bg-amber-100 text-amber-800{% else %}bg-slate-100 text-slate-800{% endif %}">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border {% if s == 'approved' or s == 'published' or s == 'completed' or s == 'resolved' %}bg-[#4CAF50]/12 text-[#66BB6A] border-[#4CAF50]/30{% elif s == 'overdue' or s == 'rejected' or s == 'flagged' or s == 'failed' %}bg-[#EF5350]/12 text-[#FCA5A5] border-[#EF5350]/30{% elif s == 'submitted' or s == 'pending' or s == 'in_review' %}bg-[#FFB74D]/12 text-[#FFB74D] border-[#FFB74D]/30{% else %}bg-[#24211F] text-[#D6CFC4] border-[#3D3833]{% endif %}">
   {{ label|default:status|title }}
 </span>
 {% endwith %}
-

@@ -5,35 +5,37 @@
 
 {% block content %}
 <div class="space-y-6">
-  <div class="flex items-center justify-between">
-    <h1 class="text-2xl font-bold text-slate-900">{% trans "Evaluation Rubrics" %}</h1>
-    <a href="{% url 'evaluations:examiner_queue' %}" class="text-sm text-indigo-600 hover:underline">{% trans "Back to Examiner Queue" %}</a>
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Evaluations" %}</span>
+      <h1 class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1">{% trans "Evaluation Rubrics" %}</h1>
+    </div>
+    <a href="{% url 'evaluations:examiner_queue' %}" class="text-xs sm:text-sm font-semibold text-[#E8732A] hover:text-[#F28C38] hover:underline">&larr; {% trans "Back to Examiner Queue" %}</a>
   </div>
 
   {% if can_manage %}
-  <form method="post" class="bg-white border border-slate-200 rounded-lg p-5 space-y-4">
-    {% csrf_token %}
-    <h2 class="text-base font-semibold text-slate-900">{% trans "Create New Rubric" %}</h2>
-    {{ form.as_p }}
-    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm font-medium hover:bg-indigo-700">{% trans "Save Rubric" %}</button>
-  </form>
+    <form method="post" class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 space-y-4 shadow-xl shadow-black/40">
+      {% csrf_token %}
+      <h2 class="font-serif text-lg font-semibold text-[#F5F0E8]">{% trans "Create New Rubric" %}</h2>
+      {{ form.as_p }}
+      <button type="submit" class="px-6 py-2.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] rounded-full text-sm font-bold transition-colors cursor-pointer">{% trans "Save Rubric" %}</button>
+    </form>
   {% endif %}
 
   <div class="grid gap-4">
     {% for rubric in rubrics %}
-      <div class="bg-white border border-slate-200 rounded-lg p-5">
+      <div class="cinematic-card rounded-2xl p-5">
         <div class="flex justify-between items-center">
           <div>
-            <h3 class="font-semibold text-slate-900">{{ rubric.name }}</h3>
-            <p class="text-xs text-slate-500">{{ rubric.programme }} · {% trans "Divergence threshold:" %} {{ rubric.divergence_threshold_pct }}%</p>
+            <h3 class="font-serif text-lg font-semibold text-[#F5F0E8]">{{ rubric.name }}</h3>
+            <p class="text-xs font-mono text-[#A8A095] mt-1">{{ rubric.programme }} &middot; {% trans "Divergence threshold:" %} {{ rubric.divergence_threshold_pct }}%</p>
           </div>
-          <span class="text-sm font-semibold text-indigo-700">{{ rubric.total_max_score }} {% trans "pts" %}</span>
+          <span class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-[#E8732A]/12 text-[#E8732A] border border-[#E8732A]/30">{{ rubric.total_max_score }} {% trans "pts" %}</span>
         </div>
       </div>
     {% empty %}
-      <p class="text-sm text-slate-500">{% trans "No rubrics configured yet." %}</p>
+      <p class="text-sm text-[#736C62]">{% trans "No rubrics configured yet." %}</p>
     {% endfor %}
   </div>
 </div>
 {% endblock %}
-

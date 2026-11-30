@@ -7,33 +7,33 @@
 <div class="space-y-6">
   <div class="flex flex-wrap justify-between items-center gap-4">
     <div>
-      <h1 class="text-2xl font-bold text-slate-900">{% trans "Sponsorship Participation & Milestone Digest" %}</h1>
-      <p class="text-sm text-slate-600">{% trans "Milestone delivery progress and sponsorship payment milestones." %}</p>
+      <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Analytics" %}</span>
+      <h1 class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1">{% trans "Sponsorship Participation & Milestone Digest" %}</h1>
+      <p class="text-xs sm:text-sm text-[#A8A095] mt-1">{% trans "Milestone delivery progress and sponsorship payment milestones." %}</p>
     </div>
     <div class="flex gap-2">
-      <a href="{% url 'dashboards:export_sponsor_pdf' %}" class="px-3 py-2 text-sm rounded bg-indigo-600 text-white hover:bg-indigo-700">{% trans "Progress Digest PDF" %}</a>
-      <a href="{% url 'dashboards:export_excel' %}" class="px-3 py-2 text-sm rounded border border-slate-300 bg-white hover:bg-slate-50">{% trans "Excel Summary" %}</a>
+      <a href="{% url 'dashboards:export_sponsor_pdf' %}" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-full bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] transition-colors">{% trans "Progress Digest PDF" %}</a>
+      <a href="{% url 'dashboards:export_excel' %}" class="px-4 py-2 text-xs sm:text-sm font-medium rounded-full border border-[#2E2A26] bg-[#1A1918] text-[#F5F0E8] hover:border-[#E8732A] transition-colors">{% trans "Excel Summary" %}</a>
     </div>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-    <div class="bg-white border border-slate-200 rounded-lg p-4">
-      <p class="text-xs text-slate-500">{% trans "Verified Sponsors" %}</p>
-      <p class="text-2xl font-bold">{{ financial_metrics.verified_sponsors }}</p>
+    <div class="cinematic-card rounded-2xl p-5">
+      <p class="text-xs font-mono text-[#A8A095]">{% trans "Verified Sponsors" %}</p>
+      <p class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1 tabular-nums">{{ financial_metrics.verified_sponsors }}</p>
     </div>
-    <div class="bg-white border border-slate-200 rounded-lg p-4">
-      <p class="text-xs text-slate-500">{% trans "Committed Amount" %}</p>
-      <p class="text-2xl font-bold">{{ financial_metrics.total_committed_amount }}</p>
+    <div class="cinematic-card rounded-2xl p-5">
+      <p class="text-xs font-mono text-[#A8A095]">{% trans "Committed Amount" %}</p>
+      <p class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1 tabular-nums">{{ financial_metrics.total_committed_amount }}</p>
     </div>
-    <div class="bg-white border border-slate-200 rounded-lg p-4">
-      <p class="text-xs text-slate-500">{% trans "Paid Amount" %}</p>
-      <p class="text-2xl font-bold text-emerald-700">{{ financial_metrics.paid_amount }}</p>
+    <div class="cinematic-card rounded-2xl p-5">
+      <p class="text-xs font-mono text-[#A8A095]">{% trans "Paid Amount" %}</p>
+      <p class="font-serif text-3xl font-semibold text-[#66BB6A] mt-1 tabular-nums">{{ financial_metrics.paid_amount }}</p>
     </div>
-    <div class="bg-white border border-slate-200 rounded-lg p-4">
-      <p class="text-xs text-slate-500">{% trans "Milestone Completion" %}</p>
-      <p class="text-2xl font-bold text-indigo-700">{{ dept_metrics.completion_rate_pct }}%</p>
+    <div class="cinematic-card rounded-2xl p-5">
+      <p class="text-xs font-mono text-[#A8A095]">{% trans "Milestone Completion" %}</p>
+      <p class="font-serif text-3xl font-semibold text-[#E8732A] mt-1 tabular-nums">{{ dept_metrics.completion_rate_pct }}%</p>
     </div>
   </div>
 </div>
 {% endblock %}
-

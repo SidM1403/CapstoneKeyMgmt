@@ -4,20 +4,22 @@
 {% block title %}{% trans "Problem Statement Form · CapStoneMgmt" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-2xl bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
-  <h1 class="text-xl font-bold text-slate-900 mb-4">
+<div class="max-w-2xl bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40">
+  <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Marketplace" %}</span>
+  <h1 class="font-serif text-2xl font-semibold text-[#F5F0E8] mt-1 mb-5">
     {% if problem %}{% trans "Edit Problem Statement" %}{% else %}{% trans "New Problem Statement" %}{% endif %}
   </h1>
   <form method="post" class="space-y-4">
     {% csrf_token %}
     {% if form.errors %}
-      <div class="p-3 bg-red-50 border border-red-200 rounded-md text-sm text-red-800">{{ form.errors }}</div>
+      <div class="p-3 bg-[#EF5350]/12 border border-[#EF5350]/35 rounded-xl text-sm text-[#FCA5A5]">{{ form.errors }}</div>
     {% endif %}
     {{ form.as_p }}
-    <button type="submit" class="px-5 py-2.5 bg-slate-950 hover:bg-black text-white text-sm font-semibold rounded-xl shadow-xs transition-colors">
-      {% trans "Save Draft" %}
-    </button>
+    <div class="pt-2">
+      <button type="submit" class="px-6 py-2.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] text-sm font-bold rounded-full shadow-lg shadow-[#E8732A]/20 transition-all cursor-pointer">
+        {% trans "Save Draft" %}
+      </button>
+    </div>
   </form>
 </div>
 {% endblock %}
-

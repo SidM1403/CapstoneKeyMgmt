@@ -6,28 +6,28 @@
 {% block content %}
 <div class="space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-    <div class="space-y-1">
-      <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-orange-200 bg-white text-[11px] font-mono text-slate-800 shadow-2xs">
-        <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
-        <span class="font-bold text-slate-900">Keystone</span>
-        <span class="text-slate-300">/</span>
-        <span class="font-semibold text-orange-700">{% trans "Marketplace" %}</span>
+    <div class="space-y-1.5">
+      <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-[#2E2A26] bg-[#1A1918] text-[11px] font-mono text-[#A8A095]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#E8732A]"></span>
+        <span class="font-semibold text-[#F5F0E8]">Keystone</span>
+        <span class="text-[#3D3833]">/</span>
+        <span class="text-[#E8732A]">{% trans "Marketplace" %}</span>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F0E8]">
         {% trans "Problem Statement Marketplace" %}
       </h1>
-      <p class="text-xs sm:text-sm text-slate-500 max-w-2xl">
+      <p class="text-xs sm:text-sm text-[#A8A095] max-w-2xl">
         {% trans "Browse faculty and industry-sponsored capstone projects." %}
       </p>
     </div>
     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
       <a href="{% url 'problems:create' %}"
-         class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-950 hover:bg-black text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-orange-500/10 hover:shadow-orange-500/20 transition-all group">
-        <svg class="h-4 w-4 text-orange-400 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
+         class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] text-xs sm:text-sm font-bold rounded-full shadow-lg shadow-[#E8732A]/20 transition-all group">
+        <svg class="h-4 w-4 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
         <span>{% trans "Propose Problem" %}</span>
       </a>
       <a href="{% url 'problems:curation' %}"
-         class="px-4 py-2.5 border border-slate-300/80 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-all">
+         class="px-5 py-2.5 border border-[#2E2A26] bg-[#1A1918] hover:border-[#E8732A]/60 text-[#F5F0E8] text-xs sm:text-sm font-semibold rounded-full transition-all">
         {% trans "Curation Queue" %}
       </a>
     </div>
@@ -37,25 +37,25 @@
         hx-trigger="keyup changed delay:300ms from:input, change from:select"
         hx-target="#problem-results"
         hx-push-url="true"
-        class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs grid grid-cols-1 sm:grid-cols-4 gap-3">
+        class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-4 sm:p-5 shadow-lg shadow-black/30 grid grid-cols-1 sm:grid-cols-4 gap-3">
     <div>
-      <label for="search-q" class="block text-xs font-medium text-slate-600 mb-1">{% trans "Search" %}</label>
+      <label for="search-q" class="block text-xs font-medium text-[#A8A095] mb-1">{% trans "Search" %}</label>
       <input id="search-q" type="search" name="q" value="{{ query }}" placeholder="{% trans 'Keywords...' %}"
-             class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm">
+             class="w-full px-3.5 py-2 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]">
     </div>
     <div>
-      <label for="filter-dept" class="block text-xs font-medium text-slate-600 mb-1">{% trans "Department" %}</label>
+      <label for="filter-dept" class="block text-xs font-medium text-[#A8A095] mb-1">{% trans "Department" %}</label>
       <input id="filter-dept" type="text" name="department" value="{{ department }}" placeholder="CSE"
-             class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm">
+             class="w-full px-3.5 py-2 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]">
     </div>
     <div>
-      <label for="filter-skill" class="block text-xs font-medium text-slate-600 mb-1">{% trans "Skill / Tag" %}</label>
+      <label for="filter-skill" class="block text-xs font-medium text-[#A8A095] mb-1">{% trans "Skill / Tag" %}</label>
       <input id="filter-skill" type="text" name="skill" value="{{ skill }}" placeholder="Python"
-             class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm">
+             class="w-full px-3.5 py-2 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]">
     </div>
     <div>
-      <label for="filter-sponsored" class="block text-xs font-medium text-slate-600 mb-1">{% trans "Type" %}</label>
-      <select id="filter-sponsored" name="sponsored" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm bg-white">
+      <label for="filter-sponsored" class="block text-xs font-medium text-[#A8A095] mb-1">{% trans "Type" %}</label>
+      <select id="filter-sponsored" name="sponsored" class="w-full px-3.5 py-2 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E8732A]">
         <option value="" {% if sponsored == "" %}selected{% endif %}>{% trans "All Problems" %}</option>
         <option value="true" {% if sponsored == "true" %}selected{% endif %}>{% trans "Industry Sponsored" %}</option>
         <option value="false" {% if sponsored == "false" %}selected{% endif %}>{% trans "Academic / Faculty" %}</option>
@@ -68,4 +68,3 @@
   </div>
 </div>
 {% endblock %}
-

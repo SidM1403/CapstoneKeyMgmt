@@ -5,27 +5,28 @@
 
 {% block content %}
 <div class="space-y-6">
-  <div class="flex flex-wrap items-center justify-between gap-3">
+  <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
-      <h1 class="text-2xl font-bold text-slate-900">{% trans "External Sponsor Portal" %}</h1>
-      <p class="text-sm text-slate-600">{% trans "Manage your organization profile, IP agreements, and payment milestones." %}</p>
+      <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Industry Partners" %}</span>
+      <h1 class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1">{% trans "External Sponsor Portal" %}</h1>
+      <p class="text-xs sm:text-sm text-[#A8A095] mt-1">{% trans "Manage your organization profile, IP agreements, and payment milestones." %}</p>
     </div>
-    <div class="flex gap-2">
-      <a href="{% url 'sponsors:onboard' %}" class="px-4 py-2 border border-slate-300 bg-white rounded-md text-sm font-medium">
+    <div class="flex flex-wrap gap-2.5">
+      <a href="{% url 'sponsors:onboard' %}" class="px-4 py-2 border border-[#2E2A26] bg-[#1A1918] hover:border-[#E8732A] text-[#F5F0E8] rounded-full text-xs sm:text-sm font-semibold transition-colors">
         {% trans "Organization Profile" %}
       </a>
-      <a href="{% url 'sponsors:agreement_create' %}" class="px-5 py-2.5 bg-slate-950 hover:bg-black text-white rounded-xl text-sm font-semibold shadow-xs transition-colors">
+      <a href="{% url 'sponsors:agreement_create' %}" class="px-5 py-2 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] rounded-full text-xs sm:text-sm font-bold shadow-lg shadow-[#E8732A]/20 transition-all">
         {% trans "New Agreement" %}
       </a>
     </div>
   </div>
 
   {% if sponsor %}
-    <section class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
-      <div class="flex items-center justify-between">
+    <section class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40">
+      <div class="flex items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-semibold text-slate-900">{{ sponsor.company_name }}</h2>
-          <p class="text-xs text-slate-500">{{ sponsor.industry }}{% if sponsor.website %} · {{ sponsor.website }}{% endif %}</p>
+          <h2 class="font-serif text-xl font-semibold text-[#F5F0E8]">{{ sponsor.company_name }}</h2>
+          <p class="text-xs font-mono text-[#A8A095] mt-1">{{ sponsor.industry }}{% if sponsor.website %} &middot; {{ sponsor.website }}{% endif %}</p>
         </div>
         {% if sponsor.is_verified %}
           {% include "components/_status_badge.html" with status="approved" label="Verified" %}
@@ -36,46 +37,46 @@
     </section>
   {% endif %}
 
-  <section class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
-    <h2 class="text-base font-semibold text-slate-900 mb-3">{% trans "Sponsorship Agreements" %}</h2>
-    <div class="divide-y divide-slate-100">
+  <section class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40">
+    <h2 class="font-serif text-lg font-semibold text-[#F5F0E8] mb-3">{% trans "Sponsorship Agreements" %}</h2>
+    <div class="divide-y divide-[#24211F]">
       {% for ag in agreements %}
-        <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p class="font-medium text-slate-900 text-sm">{{ ag.problem_statement.title }}</p>
-            <p class="text-xs text-slate-500">{% trans "Total:" %} {{ ag.total_amount }} · {{ ag.status|title }}</p>
+            <p class="font-semibold text-[#F5F0E8] text-sm">{{ ag.problem_statement.title }}</p>
+            <p class="text-xs font-mono text-[#A8A095] mt-0.5">{% trans "Total:" %} <span class="text-[#E8732A]">{{ ag.total_amount }}</span> &middot; {{ ag.status|title }}</p>
           </div>
           <div class="flex gap-2">
             {% if ag.agreement_document %}
-              <a href="{% url 'sponsors:agreement_download' pk=ag.pk %}" class="px-3 py-1 border border-slate-300 rounded text-xs">{% trans "Download PDF" %}</a>
+              <a href="{% url 'sponsors:agreement_download' pk=ag.pk %}" class="px-3.5 py-1.5 border border-[#2E2A26] bg-[#161514] hover:border-[#E8732A] text-[#F5F0E8] rounded-full text-xs transition-colors">{% trans "Download PDF" %}</a>
             {% endif %}
-            <a href="{% url 'sponsors:milestone_create' agreement_id=ag.pk %}" class="px-3 py-1 bg-slate-100 rounded text-xs">{% trans "Add Payment Milestone" %}</a>
+            <a href="{% url 'sponsors:milestone_create' agreement_id=ag.pk %}" class="px-3.5 py-1.5 bg-[#24211F] hover:bg-[#E8732A] hover:text-[#121212] text-[#F5F0E8] rounded-full text-xs font-medium transition-colors">{% trans "Add Payment Milestone" %}</a>
           </div>
         </div>
       {% empty %}
-        <p class="text-sm text-slate-500">{% trans "No sponsorship agreements recorded yet." %}</p>
+        <p class="text-sm text-[#736C62]">{% trans "No sponsorship agreements recorded yet." %}</p>
       {% endfor %}
     </div>
   </section>
 
   {% if project_milestones %}
-    <section class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-3">
-      <h2 class="text-base font-semibold text-slate-900">{% trans "Sponsored Project Milestones & Deliverables" %}</h2>
-      <div class="divide-y divide-slate-100 text-sm">
+    <section class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40 space-y-3">
+      <h2 class="font-serif text-lg font-semibold text-[#F5F0E8]">{% trans "Sponsored Project Milestones & Deliverables" %}</h2>
+      <div class="divide-y divide-[#24211F] text-sm">
         {% for pm in project_milestones %}
-          <div class="py-3 space-y-2">
+          <div class="py-3.5 space-y-2">
             <div class="flex flex-wrap justify-between gap-2">
               <div>
-                <span class="font-medium text-slate-900">{{ pm.title }}</span>
-                <span class="text-xs text-slate-500 ml-2">{{ pm.allocation.problem_statement.title }} · {{ pm.allocation.team.name }}</span>
+                <span class="font-semibold text-[#F5F0E8]">{{ pm.title }}</span>
+                <span class="text-xs font-mono text-[#A8A095] ml-2">{{ pm.allocation.problem_statement.title }} &middot; {{ pm.allocation.team.name }}</span>
               </div>
-              <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700">{{ pm.get_status_display }}</span>
+              <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#24211F] border border-[#2E2A26] text-[#D6CFC4]">{{ pm.get_status_display }}</span>
             </div>
             {% for deliv in pm.deliverables.all %}
               {% for ver in deliv.versions.all %}
-                <div class="flex items-center justify-between text-xs bg-slate-50 rounded px-2.5 py-1.5">
-                  <span>{{ deliv.title }} v{{ ver.version_number }} ({{ ver.original_filename }})</span>
-                  <a href="{% url 'milestones:download' ver.id %}" class="text-orange-600 hover:text-orange-700 font-semibold hover:underline">{% trans "Download" %}</a>
+                <div class="flex items-center justify-between text-xs bg-[#161514] border border-[#2A2724] rounded-xl px-3 py-2">
+                  <span class="text-[#D6CFC4]">{{ deliv.title }} v{{ ver.version_number }} ({{ ver.original_filename }})</span>
+                  <a href="{% url 'milestones:download' ver.id %}" class="text-[#E8732A] hover:text-[#F28C38] font-semibold hover:underline">{% trans "Download" %}</a>
                 </div>
               {% endfor %}
             {% endfor %}
@@ -86,4 +87,3 @@
   {% endif %}
 </div>
 {% endblock %}
-

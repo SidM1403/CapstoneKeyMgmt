@@ -5,28 +5,29 @@
 
 {% block content %}
 <div class="space-y-6">
-  <section class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
-    <h1 class="text-xl font-bold text-slate-900 mb-2">{% trans "Privacy & Consent Management (DPDP Act 2023)" %}</h1>
-    <p class="text-sm text-slate-600 mb-4">{% trans "Manage purpose-specific consent, download your personal data, or request account anonymization." %}</p>
+  <section class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40">
+    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Compliance" %}</span>
+    <h1 class="font-serif text-2xl font-semibold text-[#F5F0E8] mt-1 mb-2">{% trans "Privacy & Consent Management (DPDP Act 2023)" %}</h1>
+    <p class="text-sm text-[#A8A095] mb-5">{% trans "Manage purpose-specific consent, download your personal data, or request account anonymization." %}</p>
 
     <div class="space-y-3">
       {% for item in purposes %}
-        <form method="post" class="flex items-center justify-between p-3 rounded-md border border-slate-200">
+        <form method="post" class="flex items-center justify-between p-4 rounded-xl bg-[#161514] border border-[#2A2724]">
           {% csrf_token %}
           <input type="hidden" name="purpose" value="{{ item.code }}">
           <div>
-            <p class="text-sm font-medium text-slate-900">{{ item.label }}</p>
-            <p class="text-xs text-slate-500">
+            <p class="text-sm font-semibold text-[#F5F0E8]">{{ item.label }}</p>
+            <p class="text-xs text-[#A8A095] mt-0.5">
               {% if item.record and item.record.granted %}{% trans "Granted" %}{% else %}{% trans "Not granted / Withdrawn" %}{% endif %}
             </p>
           </div>
           <div class="flex items-center gap-2">
             {% if item.record and item.record.granted %}
-              <button type="submit" name="granted" value="false" class="px-3 py-1.5 text-xs font-medium border border-red-300 text-red-700 rounded-md hover:bg-red-50">
+              <button type="submit" name="granted" value="false" class="px-3.5 py-1.5 text-xs font-semibold border border-[#EF5350]/40 bg-[#EF5350]/12 text-[#FCA5A5] rounded-full hover:bg-[#EF5350]/25 transition-colors cursor-pointer">
                 {% trans "Withdraw" %}
               </button>
             {% else %}
-              <button type="submit" name="granted" value="true" class="px-3.5 py-1.5 text-xs font-semibold bg-slate-950 text-white rounded-lg hover:bg-black shadow-xs transition-colors">
+              <button type="submit" name="granted" value="true" class="px-4 py-1.5 text-xs font-bold bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] rounded-full transition-colors cursor-pointer">
                 {% trans "Grant Consent" %}
               </button>
             {% endif %}
@@ -36,18 +37,18 @@
     </div>
   </section>
 
-  <section class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+  <section class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
     <div>
-      <h2 class="text-base font-semibold text-slate-900">{% trans "Your Data Rights" %}</h2>
-      <p class="text-xs text-slate-600">{% trans "Export your stored profile/consent JSON or anonymize your account." %}</p>
+      <h2 class="font-serif text-lg font-semibold text-[#F5F0E8]">{% trans "Your Data Rights" %}</h2>
+      <p class="text-xs text-[#A8A095] mt-0.5">{% trans "Export your stored profile/consent JSON or anonymize your account." %}</p>
     </div>
-    <div class="flex gap-3">
-      <a href="{% url 'accounts:privacy_export' %}" class="px-4 py-2 text-sm font-medium border border-slate-300 rounded-md hover:bg-slate-50">
+    <div class="flex flex-wrap gap-3">
+      <a href="{% url 'accounts:privacy_export' %}" class="px-4 py-2 text-xs font-semibold border border-[#2E2A26] bg-[#1E1C1A] text-[#F5F0E8] rounded-full hover:border-[#E8732A] transition-colors">
         {% trans "Export My Data (JSON)" %}
       </a>
       <form method="post" action="{% url 'accounts:privacy_delete' %}">
         {% csrf_token %}
-        <button type="submit" class="px-4 py-2 text-sm font-medium bg-red-700 text-white rounded-md hover:bg-red-800">
+        <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#EF5350]/15 border border-[#EF5350]/40 text-[#FCA5A5] rounded-full hover:bg-[#EF5350]/25 transition-colors cursor-pointer">
           {% trans "Request Anonymization" %}
         </button>
       </form>
@@ -55,4 +56,3 @@
   </section>
 </div>
 {% endblock %}
-

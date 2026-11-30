@@ -5,31 +5,35 @@
 
 {% block content %}
 <div class="space-y-6">
-  <h1 class="text-2xl font-bold text-slate-900">{% trans "Supervisor Workload & Meeting Frequency" %}</h1>
-  <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
-    <table class="min-w-full text-sm">
-      <thead class="bg-slate-50 text-left text-xs uppercase text-slate-500">
-        <tr>
-          <th class="px-4 py-3">{% trans "Supervisor" %}</th>
-          <th class="px-4 py-3">{% trans "Department" %}</th>
-          <th class="px-4 py-3">{% trans "Active Projects / Capacity" %}</th>
-          <th class="px-4 py-3">{% trans "Meetings Logged" %}</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-200">
-        {% for s in supervisors %}
+  <div>
+    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Analytics" %}</span>
+    <h1 class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1">{% trans "Supervisor Workload & Meeting Frequency" %}</h1>
+  </div>
+  <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl overflow-hidden shadow-xl shadow-black/40">
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-[#161514] text-left text-[11px] font-mono uppercase tracking-wider text-[#736C62]">
           <tr>
-            <td class="px-4 py-3 font-medium">{{ s.full_name }}</td>
-            <td class="px-4 py-3">{{ s.department }}</td>
-            <td class="px-4 py-3">{{ s.active_projects }} / {{ s.max_slots }}</td>
-            <td class="px-4 py-3">{{ s.meeting_count }}</td>
+            <th class="px-5 py-3.5">{% trans "Supervisor" %}</th>
+            <th class="px-5 py-3.5">{% trans "Department" %}</th>
+            <th class="px-5 py-3.5">{% trans "Active Projects / Capacity" %}</th>
+            <th class="px-5 py-3.5">{% trans "Meetings Logged" %}</th>
           </tr>
-        {% empty %}
-          <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">{% trans "No supervisors found." %}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+        </thead>
+        <tbody class="divide-y divide-[#24211F]">
+          {% for s in supervisors %}
+            <tr class="hover:bg-[#22201E]/60 transition-colors">
+              <td class="px-5 py-3.5 font-semibold text-[#F5F0E8]">{{ s.full_name }}</td>
+              <td class="px-5 py-3.5 text-[#A8A095]">{{ s.department }}</td>
+              <td class="px-5 py-3.5 font-mono text-[#E8732A]">{{ s.active_projects }} / {{ s.max_slots }}</td>
+              <td class="px-5 py-3.5 font-mono text-[#D6CFC4]">{{ s.meeting_count }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" class="px-5 py-8 text-center text-[#736C62]">{% trans "No supervisors found." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
 {% endblock %}
-

@@ -5,42 +5,46 @@
 
 {% block content %}
 <div class="space-y-6">
-  <div class="flex justify-between items-center">
+  <div class="flex flex-wrap justify-between items-center gap-4">
     <div>
-      <h1 class="text-2xl font-bold text-slate-900">{% trans "Examiner Scoring Variance Report" %}</h1>
-      <p class="text-sm text-slate-600">{% trans "Restricted to Coordinators, Heads of Department, and Administrators." %}</p>
+      <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Analytics" %}</span>
+      <h1 class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1">{% trans "Examiner Scoring Variance Report" %}</h1>
+      <p class="text-xs sm:text-sm text-[#A8A095] mt-1">{% trans "Restricted to Coordinators, Heads of Department, and Administrators." %}</p>
     </div>
-    <span class="text-sm font-medium text-slate-700">{% trans "Institutional Mean:" %} {{ variance.overall_mean_score }} (SD {{ variance.overall_stddev }})</span>
+    <span class="px-3.5 py-1.5 rounded-full bg-[#1A1918] border border-[#2E2A26] text-xs font-mono font-medium text-[#D6CFC4]">
+      {% trans "Institutional Mean:" %} <strong class="text-[#E8732A]">{{ variance.overall_mean_score }}</strong> (SD {{ variance.overall_stddev }})
+    </span>
   </div>
 
-  <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
-    <table class="min-w-full text-sm">
-      <thead class="bg-slate-50 text-left text-xs uppercase text-slate-500">
-        <tr>
-          <th class="px-4 py-3">{% trans "Examiner" %}</th>
-          <th class="px-4 py-3">{% trans "Evaluations" %}</th>
-          <th class="px-4 py-3">{% trans "Mean Score" %}</th>
-          <th class="px-4 py-3">{% trans "Min / Max" %}</th>
-          <th class="px-4 py-3">{% trans "StdDev" %}</th>
-          <th class="px-4 py-3">{% trans "Deviation vs Mean" %}</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-200">
-        {% for ex in variance.examiners %}
+  <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl overflow-hidden shadow-xl shadow-black/40">
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-[#161514] text-left text-[11px] font-mono uppercase tracking-wider text-[#736C62]">
           <tr>
-            <td class="px-4 py-3 font-medium">{{ ex.examiner_name }}</td>
-            <td class="px-4 py-3">{{ ex.evaluation_count }}</td>
-            <td class="px-4 py-3 font-semibold">{{ ex.mean_score }}</td>
-            <td class="px-4 py-3">{{ ex.min_score }} / {{ ex.max_score }}</td>
-            <td class="px-4 py-3">{{ ex.stddev }}</td>
-            <td class="px-4 py-3 font-semibold">{{ ex.deviation_from_overall_mean }}</td>
+            <th class="px-5 py-3.5">{% trans "Examiner" %}</th>
+            <th class="px-5 py-3.5">{% trans "Evaluations" %}</th>
+            <th class="px-5 py-3.5">{% trans "Mean Score" %}</th>
+            <th class="px-5 py-3.5">{% trans "Min / Max" %}</th>
+            <th class="px-5 py-3.5">{% trans "StdDev" %}</th>
+            <th class="px-5 py-3.5">{% trans "Deviation vs Mean" %}</th>
           </tr>
-        {% empty %}
-          <tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">{% trans "No finalized evaluations recorded yet." %}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+        </thead>
+        <tbody class="divide-y divide-[#24211F]">
+          {% for ex in variance.examiners %}
+            <tr class="hover:bg-[#22201E]/60 transition-colors">
+              <td class="px-5 py-3.5 font-semibold text-[#F5F0E8]">{{ ex.examiner_name }}</td>
+              <td class="px-5 py-3.5 font-mono text-[#D6CFC4]">{{ ex.evaluation_count }}</td>
+              <td class="px-5 py-3.5 font-mono font-semibold text-[#E8732A]">{{ ex.mean_score }}</td>
+              <td class="px-5 py-3.5 font-mono text-[#A8A095]">{{ ex.min_score }} / {{ ex.max_score }}</td>
+              <td class="px-5 py-3.5 font-mono text-[#A8A095]">{{ ex.stddev }}</td>
+              <td class="px-5 py-3.5 font-mono font-semibold text-[#F5F0E8]">{{ ex.deviation_from_overall_mean }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="px-5 py-8 text-center text-[#736C62]">{% trans "No finalized evaluations recorded yet." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
 {% endblock %}
-

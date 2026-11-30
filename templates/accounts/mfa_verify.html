@@ -4,21 +4,23 @@
 {% block title %}{% trans "Verify Two-Factor Authentication" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-md mx-auto bg-white border border-slate-200 rounded-lg p-6 shadow-sm space-y-4">
-  <h1 class="text-xl font-bold text-slate-900">{% trans "Two-Factor Verification" %}</h1>
+<div class="max-w-md mx-auto bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40 space-y-5">
+  <div>
+    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Security" %}</span>
+    <h1 class="font-serif text-2xl font-semibold text-[#F5F0E8] mt-1">{% trans "Two-Factor Verification" %}</h1>
+  </div>
   <form method="post" class="space-y-4">
     {% csrf_token %}
     <div>
-      <label for="{{ form.token.id_for_label }}" class="block text-sm font-medium text-slate-700 mb-1">
+      <label for="{{ form.token.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4] mb-1.5">
         {% trans "6-Digit Code" %}
       </label>
       <input type="text" name="token" id="{{ form.token.id_for_label }}" inputmode="numeric" required
-             class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm" placeholder="123456">
+             class="w-full px-3.5 py-2.5 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]" placeholder="123456">
     </div>
-    <button type="submit" class="w-full py-2.5 px-4 bg-slate-950 hover:bg-black text-white font-semibold rounded-xl text-sm shadow-xs transition-colors">
+    <button type="submit" class="w-full py-2.5 px-4 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] font-bold rounded-full text-sm shadow-lg shadow-[#E8732A]/20 transition-all cursor-pointer">
       {% trans "Verify" %}
     </button>
   </form>
 </div>
 {% endblock %}
-
