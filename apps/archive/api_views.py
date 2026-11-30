@@ -4,6 +4,7 @@ from django.core.cache import cache
 from django.core.exceptions import PermissionDenied as DjangoPermissionDenied
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.http import Http404
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
@@ -16,6 +17,7 @@ from apps.archive.cache import (
     showcase_detail_cache_key,
     showcase_list_cache_key,
 )
+from apps.archive.models import ArchiveEntry
 from apps.archive.permissions import CanManageShowcasePermission
 from apps.archive.selectors import get_institutional_archive_queryset, get_public_showcase_queryset
 from apps.archive.serializers import (
@@ -43,6 +45,7 @@ def _translate_err(exc: Exception) -> None:
 
 
 class ArchiveEntryViewSet(viewsets.ModelViewSet):
+    queryset = ArchiveEntry.objects.none()
     serializer_class = ArchiveEntrySerializer
     permission_classes = [IsAuthenticated, CanManageShowcasePermission, IsSameInstitution]
     http_method_names = ["get", "post", "head", "options"]
@@ -116,7 +119,10 @@ class PublicShowcaseViewSet(viewsets.ViewSet):
             cache.set(key, items, timeout=SHOWCASE_CACHE_TTL_SECONDS)
         return Response({"results": items})
 
-    @extend_schema(responses=PublicShowcaseItemSerializer)
+    @extend_schema(
+        parameters=[OpenApiParameter("id", OpenApiTypes.UUID, OpenApiParameter.PATH)],
+        responses=PublicShowcaseItemSerializer,
+    )
     def retrieve(self, request, pk=None):
         key = showcase_detail_cache_key(pk)
         item = cache.get(key)

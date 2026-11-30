@@ -36,8 +36,10 @@ def get_visible_repo_links_for_user(user: CustomUser) -> QuerySet[ProjectReposit
     if not user.is_authenticated or not user.institution_id:
         return ProjectRepositoryLink.objects.none()
 
-    qs = ProjectRepositoryLink.objects.for_institution(user.institution_id).select_related(
-        "allocation", "allocation__team"
+    qs = (
+        ProjectRepositoryLink.objects.for_institution(user.institution_id)
+        .select_related("allocation", "allocation__team")
+        .order_by("-created_at")
     )
     if user_has_any_role(user, (ROLE_COORDINATOR, ROLE_ADMIN, ROLE_HOD)):
         return qs

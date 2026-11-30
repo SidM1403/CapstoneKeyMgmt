@@ -2,13 +2,14 @@
 
 import pytest
 from django.contrib.auth.models import Group
-from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.exceptions import ImproperlyConfigured, PermissionDenied, ValidationError
 from django.core.management import call_command
 from django.test import override_settings
 from django.urls import reverse
 
 from apps.accounts.models import CustomUser
 from apps.accounts.roles import CANONICAL_ROLES
+from apps.common.fields import decrypt_value, encrypt_value
 from apps.common.models import AuditLog, ConsentRecord, Institution, Notification
 from apps.common.services import create_audit_log, send_notification
 
@@ -109,10 +110,10 @@ def test_seed_data_with_full_demo_populates_all_sections_idempotently():
     call_command("seed_data", with_full_demo=True)
     call_command("seed_data", with_full_demo=True)
 
-    assert ProblemStatement.objects.filter(institution__slug="default-university").count() == 5
-    assert Team.objects.filter(institution__slug="default-university").count() == 3
+    assert ProblemStatement.objects.filter(institution__slug="default-university").count() == 11
+    assert Team.objects.filter(institution__slug="default-university").count() == 5
     assert Moderation.objects.filter(status=Moderation.Status.PENDING).count() == 1
-    assert ShowcasePermission.objects.filter(is_public=True).count() == 1
+    assert ShowcasePermission.objects.filter(is_public=True).count() == 3
 
 
 @pytest.mark.django_db
@@ -149,8 +150,46 @@ def test_home_view_renders_empty_and_seeded_institutional_data(client):
     seeded_resp = client.get(reverse("home"))
     html = seeded_resp.content.decode()
     assert seeded_resp.status_code == 200
-    assert "2,50,000" in html
+    assert "5,50,000" in html
     assert "Bharat AgriTech Solutions Pvt. Ltd." in html
     assert "Smart Metro Feeder E-Rickshaw Demand" in html
-    assert "UPI Micro-Merchant Offline Fraud" in html
+    assert "Autonomous Greenhouse Drone Thermal Stress" in html
     assert "Rural Primary Health Centre Triage" not in html  # submitted, not published
+
+
+@pytest.mark.django_db
+def test_authenticated_home_preserves_centered_width_while_dashboard_uses_full_width(client):
+    call_command("seed_data", with_demo_users=True)
+    user = CustomUser.objects.get(username="student1")
+    client.force_login(user)
+
+    home_html = client.get(reverse("home")).content.decode()
+    assert "max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 gap-6" in home_html
+    assert 'aria-label="Sidebar navigation"' not in home_html
+
+    dash_html = client.get(reverse("accounts:dashboard")).content.decode()
+    assert 'aria-label="Sidebar navigation"' in dash_html
+    assert "max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 gap-6" not in dash_html
+
+
+def test_field_encryption_derives_from_strong_secret_key_in_production_and_rejects_default():
+    with override_settings(
+        DEBUG=False,
+        SETTINGS_MODULE="config.settings.production",
+        FIELD_ENCRYPTION_KEY="",
+        SECRET_KEY="a-real-render-generated-secret-key-for-testing-only",
+    ):
+        token = encrypt_value("27AABCB1234D1Z5")
+        assert token and token.startswith("enc::")
+        assert decrypt_value(token) == "27AABCB1234D1Z5"
+
+    with (
+        override_settings(
+            DEBUG=False,
+            SETTINGS_MODULE="config.settings.production",
+            FIELD_ENCRYPTION_KEY="",
+            SECRET_KEY="insecure-build-only-key",
+        ),
+        pytest.raises(ImproperlyConfigured),
+    ):
+        encrypt_value("27AABCB1234D1Z5")

@@ -20,6 +20,8 @@ db.sqlite3-journal
 *.sqlite3
 staticfiles/
 media/
+agreements/
+institutions/
 
 # Environment & Secrets
 .env

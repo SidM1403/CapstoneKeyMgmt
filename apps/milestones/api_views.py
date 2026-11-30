@@ -2,6 +2,8 @@
 
 from django.core.exceptions import PermissionDenied as DjangoPermissionDenied
 from django.core.exceptions import ValidationError as DjangoValidationError
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
@@ -12,7 +14,7 @@ from rest_framework.response import Response
 from apps.common.permissions import IsSameInstitution
 from apps.common.services import get_client_ip
 from apps.common.storage import build_protected_file_response
-from apps.milestones.models import DeliverableVersion
+from apps.milestones.models import Deliverable, DeliverableVersion
 from apps.milestones.permissions import (
     CanAccessDeliverable,
     CanAccessMilestone,
@@ -122,6 +124,7 @@ class MilestoneViewSet(viewsets.ModelViewSet):
 
 
 class DeliverableViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Deliverable.objects.none()
     serializer_class = DeliverableSerializer
     permission_classes = [IsAuthenticated, CanAccessDeliverable, IsSameInstitution]
     parser_classes = [MultiPartParser, FormParser, JSONParser]
@@ -145,6 +148,10 @@ class DeliverableViewSet(viewsets.ReadOnlyModelViewSet):
             _raise_drf_error(exc)
         return Response(DeliverableVersionSerializer(version).data, status=status.HTTP_201_CREATED)
 
+    @extend_schema(
+        parameters=[OpenApiParameter("version_id", OpenApiTypes.UUID, OpenApiParameter.PATH)],
+        responses=OpenApiTypes.BINARY,
+    )
     @action(
         detail=False,
         methods=["get"],

@@ -21,10 +21,10 @@ env_file = BASE_DIR / ".env"
 if env_file.exists():
     environ.Env.read_env(env_file)
 
-SECRET_KEY = env("DJANGO_SECRET_KEY", default="insecure-build-only-key")
+SECRET_KEY = env("SECRET_KEY", default=env("DJANGO_SECRET_KEY", default="insecure-build-only-key"))
 DEBUG = env("DJANGO_DEBUG")
 
-# Resolve allowed hosts from either ALLOWED_HOSTS or DJANGO_ALLOWED_HOSTS, ensuring onrender.com is always permitted
+# Resolve allowed hosts from ALLOWED_HOSTS or DJANGO_ALLOWED_HOSTS (always include onrender.com)
 _raw_hosts = env("ALLOWED_HOSTS", default=None) or env("DJANGO_ALLOWED_HOSTS", default=["*"])
 if isinstance(_raw_hosts, str):
     ALLOWED_HOSTS = [h.strip() for h in _raw_hosts.split(",") if h.strip()]
@@ -43,7 +43,10 @@ if "*" not in ALLOWED_HOSTS:
     if "127.0.0.1" not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append("127.0.0.1")
 
-_raw_csrf = env("CSRF_TRUSTED_ORIGINS", default=["https://*.onrender.com", "https://keystone-capstone-platform.onrender.com"])
+_raw_csrf = env(
+    "CSRF_TRUSTED_ORIGINS",
+    default=["https://*.onrender.com", "https://keystone-capstone-platform.onrender.com"],
+)
 if isinstance(_raw_csrf, str):
     CSRF_TRUSTED_ORIGINS = [c.strip() for c in _raw_csrf.split(",") if c.strip()]
 elif isinstance(_raw_csrf, (list, tuple)):
@@ -140,14 +143,22 @@ DATABASES = {
 }
 DATABASES["default"]["CONN_MAX_AGE"] = 60
 
-# Cache (Redis)
-REDIS_URL = env("REDIS_URL", default="redis://localhost:6379/0")
-CACHES = {
-    "default": {
-        "BACKEND": "django.core.cache.backends.redis.RedisCache",
-        "LOCATION": REDIS_URL,
+# Cache: Use Redis when REDIS_URL is explicitly set; otherwise fall back safely to in-memory cache
+REDIS_URL = env("REDIS_URL", default="")
+if REDIS_URL:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": REDIS_URL,
+        }
     }
-}
+else:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+            "LOCATION": "keystone-default-cache",
+        }
+    }
 
 # Celery
 CELERY_BROKER_URL = env("CELERY_BROKER_URL", default="redis://localhost:6379/1")

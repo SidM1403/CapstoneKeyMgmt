@@ -27,7 +27,14 @@ from apps.common.permissions import RoleRequiredMixin
 from apps.common.services import get_client_ip
 
 
-@method_decorator(ratelimit(key="ip", rate="10/m", method="POST", block=False), name="post")
+def _login_ratelimit_ip(group, request) -> str:
+    """Resolve client IP safely behind reverse proxies where REMOTE_ADDR may be empty."""
+    return get_client_ip(request) or "127.0.0.1"
+
+
+@method_decorator(
+    ratelimit(key=_login_ratelimit_ip, rate="10/m", method="POST", block=False), name="post"
+)
 @method_decorator(
     ratelimit(key="post:username", rate="5/m", method="POST", block=False), name="post"
 )

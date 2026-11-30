@@ -184,6 +184,8 @@ paths:
         name: id
         schema:
           type: string
+          format: uuid
+        description: A UUID string identifying this archive entry.
         required: true
       tags:
       - archive
@@ -204,6 +206,8 @@ paths:
         name: id
         schema:
           type: string
+          format: uuid
+        description: A UUID string identifying this archive entry.
         required: true
       tags:
       - archive
@@ -300,6 +304,8 @@ paths:
         name: id
         schema:
           type: string
+          format: uuid
+        description: A UUID string identifying this deliverable.
         required: true
       tags:
       - deliverables
@@ -320,6 +326,8 @@ paths:
         name: id
         schema:
           type: string
+          format: uuid
+        description: A UUID string identifying this deliverable.
         required: true
       tags:
       - deliverables
@@ -351,6 +359,7 @@ paths:
         name: version_id
         schema:
           type: string
+          format: uuid
         required: true
       tags:
       - deliverables
@@ -361,7 +370,8 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Deliverable'
+                type: string
+                format: binary
           description: ''
   /api/v1/evaluations/moderations/:
     get:
@@ -1140,6 +1150,7 @@ paths:
         name: id
         schema:
           type: string
+          format: uuid
         required: true
       tags:
       - showcase
@@ -2171,6 +2182,7 @@ paths:
         name: invitation_id
         schema:
           type: string
+          format: uuid
         required: true
       tags:
       - teams
@@ -2178,13 +2190,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Team'
+              $ref: '#/components/schemas/InvitationRespond'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Team'
+              $ref: '#/components/schemas/InvitationRespond'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Team'
+              $ref: '#/components/schemas/InvitationRespond'
         required: true
       security:
       - cookieAuth: []
@@ -2193,10 +2205,18 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Team'
+                $ref: '#/components/schemas/TeamInvitation'
           description: ''
 components:
   schemas:
+    ActionEnum:
+      enum:
+      - accept
+      - decline
+      type: string
+      description: |-
+        * `accept` - accept
+        * `decline` - decline
     AllocationMethodEnum:
       enum:
       - auto
@@ -2539,6 +2559,13 @@ components:
       - overall_mean_score
       - overall_stddev
       - total_final_evaluations
+    InvitationRespond:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/ActionEnum'
+      required:
+      - action
     MeetingLog:
       type: object
       properties:
@@ -3863,6 +3890,57 @@ components:
       - members
       - name
       - status
+    TeamInvitation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        team:
+          type: string
+          format: uuid
+          readOnly: true
+        team_name:
+          type: string
+          readOnly: true
+        invited_by:
+          type: string
+          format: uuid
+          readOnly: true
+        invitee:
+          type: string
+          format: uuid
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/TeamInvitationStatusEnum'
+          readOnly: true
+          default: pending
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - invited_by
+      - invitee
+      - status
+      - team
+      - team_name
+    TeamInvitationStatusEnum:
+      enum:
+      - pending
+      - accepted
+      - declined
+      - expired
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `accepted` - Accepted
+        * `declined` - Declined
+        * `expired` - Expired
     TeamStatusEnum:
       enum:
       - forming

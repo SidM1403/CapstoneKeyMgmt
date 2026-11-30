@@ -14,6 +14,7 @@ from apps.accounts.roles import (
     ROLE_EXAMINER,
     ROLE_SPONSOR,
     ROLE_STUDENT,
+    ROLE_SUPERVISOR,
 )
 from apps.accounts.services import assign_role
 from apps.allocations.models import ProjectAllocation, TeamPreference
@@ -93,6 +94,60 @@ EXTRA_USERS = [
         "",
         "",
     ),
+    (
+        "sponsor3",
+        "Suresh",
+        "Kulkarni",
+        "suresh.kulkarni@kavericleangrid.in",
+        ROLE_SPONSOR,
+        "",
+        "",
+    ),
+    (
+        "supervisor2",
+        "Dr. Rajesh",
+        "Nair",
+        "rajesh.nair@capstone.local",
+        ROLE_SUPERVISOR,
+        "ECE",
+        "",
+    ),
+    (
+        "tanvi.sharma",
+        "Tanvi",
+        "Sharma",
+        "tanvi.sharma@capstone.local",
+        ROLE_STUDENT,
+        "CSE",
+        "2022CSE011",
+    ),
+    (
+        "vivek.patel",
+        "Vivek",
+        "Patel",
+        "vivek.patel@capstone.local",
+        ROLE_STUDENT,
+        "ECE",
+        "2022ECE019",
+    ),
+    (
+        "ananya.nair",
+        "Ananya",
+        "Nair",
+        "ananya.nair@capstone.local",
+        ROLE_STUDENT,
+        "IT",
+        "2022IT007",
+    ),
+    (
+        "devansh.verma",
+        "Devansh",
+        "Verma",
+        "devansh.verma@capstone.local",
+        ROLE_STUDENT,
+        "CSE",
+        "2022CSE034",
+    ),
 ]
 
 
@@ -153,7 +208,7 @@ def _seed_sponsors_and_problems(
             "verified_at": now - timedelta(days=20),
         },
     )
-    Sponsor.objects.get_or_create(
+    sponsor2, _ = Sponsor.objects.update_or_create(
         institution=institution,
         contact_person=users["sponsor2"],
         defaults={
@@ -161,7 +216,22 @@ def _seed_sponsors_and_problems(
             "industry": "Rural Healthcare Diagnostics",
             "website": "https://nirmaanmed.example.in",
             "tax_or_registration_id": "29AAACN9876M1Z2",
-            "is_verified": False,
+            "is_verified": True,
+            "verified_by": users["coordinator1"],
+            "verified_at": now - timedelta(days=15),
+        },
+    )
+    sponsor3, _ = Sponsor.objects.update_or_create(
+        institution=institution,
+        contact_person=users["sponsor3"],
+        defaults={
+            "company_name": "Kaveri CleanGrid Systems Pvt. Ltd.",
+            "industry": "Water Telemetry & Renewable Microgrids",
+            "website": "https://kavericleangrid.example.in",
+            "tax_or_registration_id": "33AAACK4512P1Z8",
+            "is_verified": True,
+            "verified_by": users["coordinator1"],
+            "verified_at": now - timedelta(days=18),
         },
     )
 
@@ -251,6 +321,132 @@ def _seed_sponsors_and_problems(
             },
         ),
         (
+            "zk_credentials",
+            {
+                "title": "Zero-Knowledge Academic Transcript & Degree Verification Ledger",
+                "description": (
+                    "Privacy-preserving verifiable credential wallet allowing graduates to "
+                    "prove GPA and capstone outcomes to employers without exposing PII."
+                ),
+                "submitted_by": users["supervisor1"],
+                "sponsor": None,
+                "status": ProblemStatement.Status.PUBLISHED,
+                "department": "CSE",
+                "tags": ["Cryptography", "Security", "Web3"],
+                "required_skills": ["Python", "Cryptography", "Django", "React"],
+                "min_team_size": 2,
+                "max_team_size": 4,
+                "academic_year": "2026-27",
+                "is_sponsored": False,
+                "published_at": now - timedelta(days=3),
+            },
+        ),
+        (
+            "med_triage_ai",
+            {
+                "title": "Edge-AI Chest X-Ray Screening & TB Triage Assistant for Clinics",
+                "description": (
+                    "Lightweight quantized vision model running on clinic laptops to flag "
+                    "high-risk pulmonary scans in rural health centers."
+                ),
+                "submitted_by": users["sponsor2"],
+                "sponsor": sponsor2,
+                "status": ProblemStatement.Status.PUBLISHED,
+                "department": "CSE",
+                "tags": ["HealthTech", "Medical AI", "Quantization"],
+                "required_skills": ["PyTorch", "ONNX", "Python", "FastAPI"],
+                "min_team_size": 3,
+                "max_team_size": 4,
+                "academic_year": "2026-27",
+                "is_sponsored": True,
+                "published_at": now - timedelta(days=2),
+            },
+        ),
+        (
+            "campus_bus_eta",
+            {
+                "title": "Campus Shuttle Telemetry & Real-Time Crowd Occupancy Forecaster",
+                "description": (
+                    "Predict morning peak queue buildup across university shuttle stops using "
+                    "GPS telemetry and student timetable schedules."
+                ),
+                "submitted_by": users["supervisor1"],
+                "sponsor": None,
+                "status": ProblemStatement.Status.PUBLISHED,
+                "department": "IT",
+                "tags": ["Smart Campus", "Time Series", "Telemetry"],
+                "required_skills": ["Python", "PostgreSQL", "Leaflet", "Django"],
+                "min_team_size": 2,
+                "max_team_size": 4,
+                "academic_year": "2026-27",
+                "is_sponsored": False,
+                "published_at": now - timedelta(days=2),
+            },
+        ),
+        (
+            "autonomous_drone",
+            {
+                "title": "Autonomous Greenhouse Drone Thermal Stress & Pest Mapper",
+                "description": (
+                    "Onboard optical-flow drone flight planner for polyhouse crop monitoring "
+                    "and early fungal hotspot localization."
+                ),
+                "submitted_by": users["sponsor1"],
+                "sponsor": sponsor1,
+                "status": ProblemStatement.Status.PUBLISHED,
+                "department": "ECE",
+                "tags": ["Robotics", "Drones", "AgriTech"],
+                "required_skills": ["ROS2", "C++", "OpenCV", "Python"],
+                "min_team_size": 3,
+                "max_team_size": 4,
+                "academic_year": "2026-27",
+                "is_sponsored": True,
+                "published_at": now - timedelta(days=1),
+            },
+        ),
+        (
+            "smart_water_iot",
+            {
+                "title": "Smart Canal IoT Flow & Soil Moisture Telemetry Grid",
+                "description": (
+                    "Solar-powered LoRaWAN sensor mesh regulating distributary canal gates "
+                    "and preventing tail-end agricultural water scarcity."
+                ),
+                "submitted_by": users["sponsor3"],
+                "sponsor": sponsor3,
+                "status": ProblemStatement.Status.ALLOCATED,
+                "department": "ECE",
+                "tags": ["IoT", "LoRaWAN", "AgriTech"],
+                "required_skills": ["Embedded C", "LoRaWAN", "Python", "TimescaleDB"],
+                "min_team_size": 2,
+                "max_team_size": 4,
+                "academic_year": "2025-26",
+                "is_sponsored": True,
+                "published_at": now - timedelta(days=120),
+            },
+        ),
+        (
+            "indic_sign_translator",
+            {
+                "title": "Real-Time Indian Sign Language Gesture-to-Speech Bridge",
+                "description": (
+                    "Bi-directional ISL pose-estimation pipeline synthesizing natural "
+                    "Hindi and English voice output at 30 FPS on browser and mobile."
+                ),
+                "submitted_by": users["sponsor2"],
+                "sponsor": sponsor2,
+                "status": ProblemStatement.Status.ALLOCATED,
+                "department": "CSE",
+                "tags": ["Accessibility", "Computer Vision", "Indic Speech"],
+                "required_skills": ["MediaPipe", "PyTorch", "React", "FastAPI"],
+                "min_team_size": 2,
+                "max_team_size": 4,
+                "academic_year": "2025-26",
+                "is_sponsored": True,
+                "published_at": now - timedelta(days=135),
+            },
+        ),
+        (
             "phc_triage",
             {
                 "title": "Rural Primary Health Centre Triage & Tele-Diagnostics Hub",
@@ -320,6 +516,85 @@ def _seed_sponsors_and_problems(
             "amount": Decimal("125000.00"),
             "due_date": today + timedelta(days=40),
             "reference_note": "Payable upon Final Thesis approval",
+        },
+    )
+
+    agreement_med, _ = SponsorshipAgreement.objects.get_or_create(
+        institution=institution,
+        sponsor=sponsor2,
+        problem_statement=problems["med_triage_ai"],
+        defaults={
+            "ip_terms": (
+                "Dual-use clinical research license; rural PHC deployment rights "
+                "shared with Nirmaan MedTech Innovations LLP."
+            ),
+            "total_amount": Decimal("150000.00"),
+            "agreement_document": _make_sample_pdf(
+                "nirmaan_medtech_mou.pdf", "Nirmaan MedTech Clinical AI Grant MoU"
+            ),
+            "signed_at": now - timedelta(days=9),
+            "status": SponsorshipAgreement.Status.ACTIVE,
+        },
+    )
+    PaymentMilestone.objects.get_or_create(
+        institution=institution,
+        agreement=agreement_med,
+        title="Tranche 1: Clinical Dataset Curations & Edge GPU Lab Grant",
+        defaults={
+            "amount": Decimal("75000.00"),
+            "due_date": today - timedelta(days=4),
+            "paid_at": now - timedelta(days=2),
+            "reference_note": "RTGS Ref #ICIC20261118IN",
+        },
+    )
+    PaymentMilestone.objects.get_or_create(
+        institution=institution,
+        agreement=agreement_med,
+        title="Tranche 2: PHC Field Validation & Audit Sign-off",
+        defaults={
+            "amount": Decimal("75000.00"),
+            "due_date": today + timedelta(days=50),
+            "reference_note": "Payable upon clinical benchmark review",
+        },
+    )
+
+    agreement_kaveri, _ = SponsorshipAgreement.objects.get_or_create(
+        institution=institution,
+        sponsor=sponsor3,
+        problem_statement=problems["smart_water_iot"],
+        defaults={
+            "ip_terms": (
+                "Apache-2.0 firmware release with commercial field telemetry rights "
+                "retained by Kaveri CleanGrid Systems."
+            ),
+            "total_amount": Decimal("150000.00"),
+            "agreement_document": _make_sample_pdf(
+                "kaveri_cleangrid_mou.pdf", "Kaveri CleanGrid Canal IoT MoU"
+            ),
+            "signed_at": now - timedelta(days=110),
+            "status": SponsorshipAgreement.Status.COMPLETED,
+        },
+    )
+    PaymentMilestone.objects.get_or_create(
+        institution=institution,
+        agreement=agreement_kaveri,
+        title="Tranche 1: LoRaWAN Nodes & Canal Sensor Hardware",
+        defaults={
+            "amount": Decimal("75000.00"),
+            "due_date": today - timedelta(days=90),
+            "paid_at": now - timedelta(days=88),
+            "reference_note": "NEFT Ref #SBIN20260711IN",
+        },
+    )
+    PaymentMilestone.objects.get_or_create(
+        institution=institution,
+        agreement=agreement_kaveri,
+        title="Tranche 2: Final Deployment & Public Showcase Clearance",
+        defaults={
+            "amount": Decimal("75000.00"),
+            "due_date": today - timedelta(days=15),
+            "paid_at": now - timedelta(days=12),
+            "reference_note": "NEFT Ref #SBIN20261019IN",
         },
     )
     return problems
@@ -445,7 +720,82 @@ def _seed_teams_and_allocations(
             "allocated_at": now - timedelta(days=25),
         },
     )
-    return alloc_pragati, alloc_sankalp
+
+    garuda, _ = Team.objects.get_or_create(
+        institution=institution,
+        name="Team Garuda",
+        academic_year="2025-26",
+        defaults={
+            "leader": users["tanvi.sharma"],
+            "status": Team.Status.LOCKED,
+            "is_cross_department": True,
+            "locked_at": now - timedelta(days=110),
+        },
+    )
+    for member_key, role in [
+        ("tanvi.sharma", TeamMember.RoleInTeam.LEADER),
+        ("vivek.patel", TeamMember.RoleInTeam.MEMBER),
+    ]:
+        TeamMember.objects.get_or_create(
+            institution=institution,
+            team=garuda,
+            student=users[member_key],
+            defaults={"role_in_team": role, "academic_year": "2025-26", "is_active": True},
+        )
+
+    vikrant, _ = Team.objects.get_or_create(
+        institution=institution,
+        name="Team Vikrant",
+        academic_year="2025-26",
+        defaults={
+            "leader": users["ananya.nair"],
+            "status": Team.Status.LOCKED,
+            "is_cross_department": True,
+            "locked_at": now - timedelta(days=125),
+        },
+    )
+    for member_key, role in [
+        ("ananya.nair", TeamMember.RoleInTeam.LEADER),
+        ("devansh.verma", TeamMember.RoleInTeam.MEMBER),
+    ]:
+        TeamMember.objects.get_or_create(
+            institution=institution,
+            team=vikrant,
+            student=users[member_key],
+            defaults={"role_in_team": role, "academic_year": "2025-26", "is_active": True},
+        )
+
+    alloc_garuda, _ = ProjectAllocation.objects.get_or_create(
+        institution=institution,
+        team=garuda,
+        defaults={
+            "problem_statement": problems["smart_water_iot"],
+            "supervisor": users["supervisor2"],
+            "academic_year": "2025-26",
+            "allocated_by": users["coordinator1"],
+            "allocation_method": ProjectAllocation.Method.AUTO,
+            "match_score": 0.93,
+            "status": ProjectAllocation.Status.ARCHIVED,
+            "notes": "Completed Kaveri CleanGrid solar canal IoT deployment.",
+            "allocated_at": now - timedelta(days=108),
+        },
+    )
+    alloc_vikrant, _ = ProjectAllocation.objects.get_or_create(
+        institution=institution,
+        team=vikrant,
+        defaults={
+            "problem_statement": problems["indic_sign_translator"],
+            "supervisor": users["supervisor2"],
+            "academic_year": "2025-26",
+            "allocated_by": users["coordinator1"],
+            "allocation_method": ProjectAllocation.Method.AUTO,
+            "match_score": 0.92,
+            "status": ProjectAllocation.Status.ARCHIVED,
+            "notes": "Delivered live Hindi/English ISL speech synthesizer.",
+            "allocated_at": now - timedelta(days=122),
+        },
+    )
+    return alloc_pragati, alloc_sankalp, alloc_garuda, alloc_vikrant
 
 
 def _seed_milestones_supervision_and_similarity(
@@ -668,6 +1018,8 @@ def _seed_evaluations_archive_and_privacy(
     users: dict[str, CustomUser],
     alloc_pragati: ProjectAllocation,
     alloc_sankalp: ProjectAllocation,
+    alloc_garuda: ProjectAllocation | None = None,
+    alloc_vikrant: ProjectAllocation | None = None,
 ) -> None:
     now = timezone.now()
     rubric = Rubric.objects.filter(
@@ -768,6 +1120,54 @@ def _seed_evaluations_archive_and_privacy(
                 },
             )
 
+        # Showcase consensus scores for Garuda & Vikrant
+        for showcase_alloc, days_ago, score_pair, comment_text in [
+            (
+                alloc_garuda,
+                22,
+                ("88.00", "86.00"),
+                "Reliable LoRaWAN node uptime and canal valve telemetry validation.",
+            ),
+            (
+                alloc_vikrant,
+                30,
+                ("91.00", "89.00"),
+                "Low-latency ISL pose recognition with clear Indic speech synthesis.",
+            ),
+        ]:
+            if showcase_alloc is None:
+                continue
+            viva_done, vd_created = VivaSchedule.objects.get_or_create(
+                institution=institution,
+                allocation=showcase_alloc,
+                defaults={
+                    "scheduled_at": now - timedelta(days=days_ago),
+                    "venue": "Block 34, Capstone Jury Room",
+                    "status": VivaSchedule.Status.COMPLETED,
+                    "notes": "Completed jury defense and archive verification.",
+                },
+            )
+            if vd_created:
+                viva_done.examiners.add(users["examiner1"], users["examiner2"])
+            for ex_key, total in [("examiner1", score_pair[0]), ("examiner2", score_pair[1])]:
+                Evaluation.objects.get_or_create(
+                    institution=institution,
+                    allocation=showcase_alloc,
+                    examiner=users[ex_key],
+                    rubric=rubric,
+                    defaults={
+                        "scores": {
+                            "problem_formulation": "23.00",
+                            "implementation": "44.00" if total == score_pair[0] else "42.00",
+                            "viva_defense": "22.00",
+                        },
+                        "total_score": Decimal(total),
+                        "comments": comment_text,
+                        "evaluated_at": now - timedelta(days=days_ago),
+                        "is_final": True,
+                    },
+                )
+
     # Archive & Public Showcase
     entry_sankalp, _ = ArchiveEntry.objects.get_or_create(
         institution=institution,
@@ -806,6 +1206,86 @@ def _seed_evaluations_archive_and_privacy(
             "restricted_fields": [],
         },
     )
+
+    if alloc_garuda is not None:
+        entry_garuda, _ = ArchiveEntry.objects.get_or_create(
+            institution=institution,
+            allocation=alloc_garuda,
+            defaults={
+                "abstract": (
+                    "Solar-powered LoRaWAN sensor grid built by Team Garuda (Tanvi Sharma & "
+                    "Vivek Patel) automating canal flow metering and soil moisture balancing "
+                    "across 18 km of feeder distributaries."
+                ),
+                "keywords": ["iot", "lorawan", "smart-canal", "agritech", "telemetry"],
+                "final_report": _make_sample_pdf(
+                    "garuda_canal_iot_report.pdf",
+                    "Smart Canal IoT Flow & Telemetry Final Report",
+                ),
+                "repository_url": "https://github.com/team-garuda/canal-telemetry-grid",
+                "outcomes": [
+                    {
+                        "type": "deployment",
+                        "title": "Kaveri CleanGrid 12-Node Field Pilot",
+                        "url": "https://kavericleangrid.example.in/pilot",
+                        "year": 2026,
+                    }
+                ],
+                "search_blob": (
+                    "smart canal iot lorawan telemetry tanvi sharma vivek patel kaveri cleangrid"
+                ),
+            },
+        )
+        ShowcasePermission.objects.get_or_create(
+            institution=institution,
+            archive_entry=entry_garuda,
+            defaults={
+                "is_public": True,
+                "approved_by": users["coordinator1"],
+                "approved_at": now - timedelta(days=20),
+                "restricted_fields": [],
+            },
+        )
+
+    if alloc_vikrant is not None:
+        entry_vikrant, _ = ArchiveEntry.objects.get_or_create(
+            institution=institution,
+            allocation=alloc_vikrant,
+            defaults={
+                "abstract": (
+                    "Real-time 30 FPS Indian Sign Language pose-to-speech translator built by "
+                    "Team Vikrant (Ananya Nair & Devansh Verma) supporting bilingual Hindi and "
+                    "English voice synthesis for clinical and campus accessibility desks."
+                ),
+                "keywords": ["accessibility", "indian-sign-language", "mediapipe", "speech-ai"],
+                "final_report": _make_sample_pdf(
+                    "vikrant_isl_bridge_thesis.pdf",
+                    "Indian Sign Language Gesture-to-Speech Bridge Thesis",
+                ),
+                "repository_url": "https://github.com/team-vikrant/isl-voice-bridge",
+                "outcomes": [
+                    {
+                        "type": "patent",
+                        "title": "Indian Patent App #202611048219: Edge ISL Gesture Pipeline",
+                        "url": "https://ipindia.gov.in/example",
+                        "year": 2026,
+                    }
+                ],
+                "search_blob": (
+                    "indian sign language gesture speech ananya nair devansh verma accessibility"
+                ),
+            },
+        )
+        ShowcasePermission.objects.get_or_create(
+            institution=institution,
+            archive_entry=entry_vikrant,
+            defaults={
+                "is_public": True,
+                "approved_by": users["coordinator1"],
+                "approved_at": now - timedelta(days=25),
+                "restricted_fields": [],
+            },
+        )
 
     entry_pragati, _ = ArchiveEntry.objects.get_or_create(
         institution=institution,
@@ -861,6 +1341,15 @@ def seed_full_demo_content(institution: Institution, demo_password: str) -> None
     """Populate realistic Indian-named domain records across every left-sidebar module."""
     users = _get_or_create_extra_users(institution, demo_password)
     problems = _seed_sponsors_and_problems(institution, users)
-    alloc_pragati, alloc_sankalp = _seed_teams_and_allocations(institution, users, problems)
+    alloc_pragati, alloc_sankalp, alloc_garuda, alloc_vikrant = _seed_teams_and_allocations(
+        institution, users, problems
+    )
     _seed_milestones_supervision_and_similarity(institution, users, alloc_pragati, alloc_sankalp)
-    _seed_evaluations_archive_and_privacy(institution, users, alloc_pragati, alloc_sankalp)
+    _seed_evaluations_archive_and_privacy(
+        institution,
+        users,
+        alloc_pragati,
+        alloc_sankalp,
+        alloc_garuda,
+        alloc_vikrant,
+    )

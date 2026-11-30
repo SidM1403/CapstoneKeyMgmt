@@ -4,6 +4,8 @@
 {% block title %}{% trans "Home · Keystone · Lovely Professional University" %}{% endblock %}
 
 {% block has_sidebar %}{% endblock %}
+{% block shell_container_classes %}max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 gap-6{% endblock %}
+{% block main_padding_classes %}{% endblock %}
 
 {% block content %}
 <div class="space-y-24 sm:space-y-36">
@@ -80,11 +82,11 @@
                timer: null,
                slides: [
                  {
-                   src: '{% static 'images/lpu-amphitheater-sunset.jpg' %}',
-                   tag: 'Innovation Plaza &middot; Amphitheater',
-                   title: 'When The Sky Matches The Dreams',
-                   badge: 'Crimson Sunset',
-                   alt: 'Lovely Professional University red brick open-air amphitheater with university seal'
+                   src: '{% static 'images/lpu-innotek-expo.jpg' %}',
+                   tag: 'INNOTEK Capstone Expo',
+                   title: 'Technology Brings People Together',
+                   badge: 'Team Collaboration',
+                   alt: 'LPU student engineering teams working together at INNOTEK technical expo'
                  },
                  {
                    src: '{% static 'images/lpu-capstone-robot-demo.jpg' %}',
@@ -94,18 +96,32 @@
                    alt: 'LPU student team presenting robotics prototype to evaluation panel'
                  },
                  {
-                   src: '{% static 'images/lpu-mac-lab.jpg' %}',
+                   src: '{% static 'images/lpu-imac-studio-hd.jpg' %}',
                    tag: 'Apple iMac Computing Studio',
                    title: 'Block 34 Advanced Systems Lab',
                    badge: 'State-of-Art Lab',
-                   alt: 'LPU students developing prototypes in Apple iMac lab'
+                   alt: 'LPU students developing prototypes in Apple iMac studio'
                  },
                  {
-                   src: '{% static 'images/lpu-campus-aerial.jpg' %}',
-                   tag: 'Central Academic Complex',
-                   title: '500+ Active Capstone Teams',
-                   badge: 'NAAC A++ Campus',
-                   alt: 'Panoramic aerial view of LPU central academic terraced blocks'
+                   src: '{% static 'images/lpu-industry-panel.jpg' %}',
+                   tag: 'Shanti Devi Mittal Auditorium',
+                   title: 'Techfluence 6.0 Industry Panel',
+                   badge: 'Corporate Leaders',
+                   alt: 'Industry leaders speaking at LPU Techfluence corporate panel'
+                 },
+                 {
+                   src: '{% static 'images/lpu-cse-mentorship.jpg' %}',
+                   tag: 'School of CSE &middot; Faculty Advisory',
+                   title: 'Mentored Code &amp; Architecture Reviews',
+                   badge: 'NAAC A++ Mentorship',
+                   alt: 'Faculty mentor guiding LPU CSE students with laptops'
+                 },
+                 {
+                   src: '{% static 'images/lpu-viva-boardroom.jpg' %}',
+                   tag: 'Academic Assessment Panel',
+                   title: 'Formal Viva Defense &amp; Examiner Briefing',
+                   badge: 'Blind Rubric Viva',
+                   alt: 'Students presenting capstone viva evaluation in formal boardroom'
                  },
                  {
                    src: '{% static 'images/lpu-auditorium-hall.jpg' %}',
@@ -115,11 +131,18 @@
                    alt: 'Full house student research conference in auditorium'
                  },
                  {
+                   src: '{% static 'images/lpu-campus-aerial.jpg' %}',
+                   tag: 'Central Academic Complex',
+                   title: '500+ Active Capstone Teams',
+                   badge: 'NAAC A++ Campus',
+                   alt: 'Panoramic aerial view of LPU central academic terraced blocks'
+                 },
+                 {
                    src: '{% static 'images/lpu-campus-sunset-hd.jpg' %}',
                    tag: 'LPU Campus Boulevard',
-                   title: 'From Concept to Industry Impact',
-                   badge: 'Golden Hour R&amp;D',
-                   alt: 'Golden sunset over LPU central academic spine'
+                   title: 'From Concept to Contribution',
+                   badge: 'Golden Hour',
+                   alt: 'Golden sunset over Lovely Professional University campus boulevard'
                  },
                  {
                    src: '{% static 'images/lpu-main-gate-real.jpg' %}',
@@ -190,7 +213,7 @@
             <!-- Top Counter & Live HD Indicator Badge -->
             <div class="absolute top-4 right-4 z-20 flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#121212]/80 backdrop-blur-md text-[#E8732A] border border-[#E8732A]/30">
-                <span x-text="'0' + (current + 1)">01</span> / 06 &middot; HD
+                <span x-text="String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0') + ' · HD'">01 / 10 &middot; HD</span>
               </span>
             </div>
 
@@ -244,73 +267,40 @@
     </div>
   </section>
 
-  <!-- SECTION 2: SOPHISTICATED INSTITUTIONAL PARTNER ALLIANCE CONSOLE -->
-  <section class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#181615] via-[#141312] to-[#121212] border border-[#2E2A26] p-6 sm:p-8 shadow-2xl shadow-black/60">
-    <!-- Subtle Ambient Burnt-Orange Radial Light -->
-    <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-40 bg-[#E8732A]/12 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-    <div class="absolute top-0 left-12 right-12 h-[1px] bg-gradient-to-r from-transparent via-[#E8732A]/50 to-transparent pointer-events-none"></div>
-
-    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-5 border-b border-[#24211F]">
+  <!-- SECTION 2: CLEAN INSTITUTIONAL ALLIANCE STRIP -->
+  <section class="border-y border-[#E2D7C7] dark:border-[#24211F] py-8 sm:py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <div class="space-y-1">
-        <div class="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#E8732A] font-bold">
-          <span class="h-2 w-2 rounded-full bg-[#E8732A] animate-pulse"></span>
-          <span>{% trans "Academic &amp; Industry Alliance Network" %}</span>
-        </div>
-        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[#F5F0E8] tracking-tight">
-          Enterprise Partners Supporting <span class="italic text-[#E8732A]">LPU Capstone R&amp;D</span>
-        </h3>
-        <p class="text-xs text-[#A8A095]">
-          Verified research grants, engineering problem briefs, and placement fast-tracks.
+        <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-[#D95F18] dark:text-[#E8732A] font-medium">
+          {% trans "Industry &amp; Institutional Alliances" %}
         </p>
+        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[#181512] dark:text-[#F5F0E8] tracking-tight">
+          Trusted by research sponsors &amp; technical societies
+        </h3>
       </div>
-
       <a href="{% url 'sponsors:portal' %}"
-         class="inline-flex items-center gap-2 self-start lg:self-center px-4 py-2 rounded-full border border-[#E8732A]/40 bg-[#E8732A]/10 hover:bg-[#E8732A] text-xs font-semibold text-[#E8732A] hover:text-[#121212] transition-all group shrink-0 shadow-sm">
+         class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] hover:underline shrink-0">
         <span>{% trans "Become an Industry Partner" %}</span>
-        <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+        <span>&rarr;</span>
       </a>
     </div>
 
-    <!-- Elevated Partner Grid with Domain Pills & Active Status Indicators -->
-    <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-5">
-      <!-- Partner 1 -->
-      <div class="p-4 rounded-2xl bg-[#1D1B19]/80 border border-[#2A2724] hover:border-[#E8732A]/40 transition-all group">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="h-2 w-2 rounded-full bg-[#4CAF50] ring-4 ring-[#4CAF50]/15"></span>
-          <span class="text-[10px] font-mono text-[#4CAF50] uppercase tracking-wider font-semibold">Active Sponsor</span>
-        </div>
-        <p class="font-serif text-sm font-bold text-[#F5F0E8] group-hover:text-[#E8732A] transition-colors">Bharat AgriTech Solutions</p>
-        <p class="text-[11px] font-mono text-[#A8A095] mt-1">&#8377;2,50,000 Research Pool &middot; AI/ML</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2D7C7] dark:divide-[#24211F]">
+      <div class="py-4 sm:py-1 sm:pr-6 space-y-1">
+        <p class="font-serif text-base font-semibold text-[#181512] dark:text-[#F5F0E8]">Bharat AgriTech Solutions</p>
+        <p class="text-xs text-[#6B6257] dark:text-[#A8A095]">&#8377;2,50,000 AI/ML Research Grant</p>
       </div>
-
-      <!-- Partner 2 -->
-      <div class="p-4 rounded-2xl bg-[#1D1B19]/80 border border-[#2A2724] hover:border-[#E8732A]/40 transition-all group">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="h-2 w-2 rounded-full bg-[#FFB74D] ring-4 ring-[#FFB74D]/15"></span>
-          <span class="text-[10px] font-mono text-[#FFB74D] uppercase tracking-wider font-semibold">Enterprise Recruiter</span>
-        </div>
-        <p class="font-serif text-sm font-bold text-[#F5F0E8] group-hover:text-[#E8732A] transition-colors">Cognizant Technologies</p>
-        <p class="text-[11px] font-mono text-[#A8A095] mt-1">Cloud Systems &middot; Digital Engineering</p>
+      <div class="py-4 sm:py-1 sm:px-6 space-y-1">
+        <p class="font-serif text-base font-semibold text-[#181512] dark:text-[#F5F0E8]">Cognizant Technologies</p>
+        <p class="text-xs text-[#6B6257] dark:text-[#A8A095]">Cloud Systems &amp; Digital Engineering</p>
       </div>
-
-      <!-- Partner 3 -->
-      <div class="p-4 rounded-2xl bg-[#1D1B19]/80 border border-[#2A2724] hover:border-[#E8732A]/40 transition-all group">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="h-2 w-2 rounded-full bg-[#E8732A] ring-4 ring-[#E8732A]/15"></span>
-          <span class="text-[10px] font-mono text-[#E8732A] uppercase tracking-wider font-semibold">Accreditation</span>
-        </div>
-        <p class="font-serif text-sm font-bold text-[#F5F0E8] group-hover:text-[#E8732A] transition-colors">IEEE LPU Student Branch</p>
-        <p class="text-[11px] font-mono text-[#A8A095] mt-1">INDICON 2026 Proceedings &middot; R&amp;D</p>
+      <div class="py-4 sm:py-1 sm:px-6 space-y-1">
+        <p class="font-serif text-base font-semibold text-[#181512] dark:text-[#F5F0E8]">IEEE LPU Student Branch</p>
+        <p class="text-xs text-[#6B6257] dark:text-[#A8A095]">INDICON 2026 Proceedings &amp; R&amp;D</p>
       </div>
-
-      <!-- Partner 4 -->
-      <div class="p-4 rounded-2xl bg-[#1D1B19]/80 border border-[#2A2724] hover:border-[#E8732A]/40 transition-all group">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="h-2 w-2 rounded-full bg-[#29B6F6] ring-4 ring-[#29B6F6]/15"></span>
-          <span class="text-[10px] font-mono text-[#29B6F6] uppercase tracking-wider font-semibold">National Standard</span>
-        </div>
-        <p class="font-serif text-sm font-bold text-[#F5F0E8] group-hover:text-[#E8732A] transition-colors">AICTE Capstone Framework</p>
-        <p class="text-[11px] font-mono text-[#A8A095] mt-1">Ministry of Education Rubric Mandate</p>
+      <div class="py-4 sm:py-1 sm:pl-6 space-y-1">
+        <p class="font-serif text-base font-semibold text-[#181512] dark:text-[#F5F0E8]">AICTE Capstone Standard</p>
+        <p class="text-xs text-[#6B6257] dark:text-[#A8A095]">Ministry of Education Rubric Alignment</p>
       </div>
     </div>
   </section>
@@ -318,14 +308,14 @@
   <!-- LPU CAMPUS & STUDIO HIGHLIGHTS (Lovely Professional University · Phagwara) -->
   <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
     <figure class="relative overflow-hidden rounded-2xl border border-[#2A2724] bg-[#1A1918] group h-56 shadow-lg shadow-black/40">
-      <img src="{% static 'images/lpu-amphitheater-sunset.jpg' %}"
-           alt="{% trans 'Lovely Professional University Open-Air Amphitheater and Innovation Plaza at sunset' %}"
+      <img src="{% static 'images/lpu-industry-panel.jpg' %}"
+           alt="{% trans 'Corporate engineering leaders on stage at Shanti Devi Mittal Auditorium Techfluence event' %}"
            class="w-full h-full object-cover contrast-105 group-hover:scale-105 transition-transform duration-500">
       <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/45 to-transparent"></div>
       <figcaption class="absolute bottom-0 inset-x-0 p-4 space-y-0.5">
-        <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">Innovation Plaza &middot; Sunset</span>
-        <p class="font-serif text-base font-semibold text-[#FAF7F2]">{% trans "Open-Air Amphitheater" %}</p>
-        <p class="text-[10px] font-mono text-[#D6CFC4] line-clamp-1">When the sky matches our dreams &middot; Shanti Devi Mittal</p>
+        <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">Shanti Devi Mittal Auditorium</span>
+        <p class="font-serif text-base font-semibold text-[#FAF7F2]">{% trans "Industry Panel · Techfluence" %}</p>
+        <p class="text-[10px] font-mono text-[#D6CFC4] line-clamp-1">Engineering Leaders &amp; Sponsors</p>
       </figcaption>
     </figure>
 
@@ -342,8 +332,8 @@
     </figure>
 
     <figure class="relative overflow-hidden rounded-2xl border border-[#2A2724] bg-[#1A1918] group h-56 shadow-lg shadow-black/40">
-      <img src="{% static 'images/lpu-mac-lab.jpg' %}"
-           alt="{% trans 'LPU iMac computer lab with students developing project prototypes' %}"
+      <img src="{% static 'images/lpu-imac-studio-hd.jpg' %}"
+           alt="{% trans 'LPU iMac computer studio with students developing project prototypes' %}"
            class="w-full h-full object-cover contrast-105 group-hover:scale-105 transition-transform duration-500">
       <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/45 to-transparent"></div>
       <figcaption class="absolute bottom-0 inset-x-0 p-4 space-y-0.5">
@@ -354,28 +344,28 @@
     </figure>
 
     <figure class="relative overflow-hidden rounded-2xl border border-[#2A2724] bg-[#1A1918] group h-56 shadow-lg shadow-black/40">
-      <img src="{% static 'images/lpu-campus-aerial.jpg' %}"
-           alt="{% trans 'Aerial view of Lovely Professional University academic terraced complex and central plaza' %}"
+      <img src="{% static 'images/lpu-innotek-expo.jpg' %}"
+           alt="{% trans 'Students collaborating around laptops at LPU INNOTEK technical exhibition hall' %}"
            class="w-full h-full object-cover contrast-105 group-hover:scale-105 transition-transform duration-500">
       <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/45 to-transparent"></div>
       <figcaption class="absolute bottom-0 inset-x-0 p-4 space-y-0.5">
-        <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#F28C38]">Central Academic Terraces</span>
-        <p class="font-serif text-base font-semibold text-[#FAF7F2]">{% trans "Academic Complex 30–34" %}</p>
-        <p class="text-[10px] font-mono text-[#D6CFC4] line-clamp-1">Autonomous Project Studios &middot; NAAC A++</p>
+        <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#F28C38]">INNOTEK Technical Expo</span>
+        <p class="font-serif text-base font-semibold text-[#FAF7F2]">{% trans "Team Ideation &amp; Hackathons" %}</p>
+        <p class="text-[10px] font-mono text-[#D6CFC4] line-clamp-1">Collaborative Engineering Studios</p>
       </figcaption>
     </figure>
   </section>
 
   <!-- SECTION 3: EXPLORE CAPSTONE PROJECTS (Matching Reference Top-Right Architectural Panel) -->
   <section class="relative overflow-hidden rounded-3xl bg-[#161514] border border-[#2A2724] p-6 sm:p-10 lg:p-12 shadow-2xl shadow-black/50">
-    <!-- Real LPU Campus Aerial Backdrop - Full-Bleed High Definition Cover -->
+    <!-- Real LPU Campus Aerial Backdrop - High Visibility Full-Bleed Cover -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
       <img src="{% static 'images/lpu-campus-aerial.jpg' %}"
            alt="{% trans 'Lovely Professional University academic complex panorama' %}"
-           class="w-full h-full object-cover object-center lg:object-right opacity-35 dark:opacity-40 brightness-105 contrast-105">
-      <!-- Multi-Stop Gradient Mask: Keeps text and cards perfectly legible while campus buildings span the entire background -->
-      <div class="absolute inset-0 bg-gradient-to-r from-[#FAF6EE] via-[#FAF6EE]/90 to-transparent dark:from-[#161514] dark:via-[#161514]/85 dark:to-[#161514]/40"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-transparent to-[#FAF6EE]/30 dark:from-[#161514] via-transparent dark:to-[#161514]/40"></div>
+           class="w-full h-full object-cover object-center lg:object-right opacity-75 dark:opacity-75 brightness-110 contrast-105">
+      <!-- Lighter Multi-Stop Gradient Mask: Keeps text readable while campus buildings stay clearly visible -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#FAF6EE] via-[#FAF6EE]/70 to-transparent dark:from-[#161514] dark:via-[#161514]/65 dark:to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#FAF6EE]/80 via-transparent to-transparent dark:from-[#161514]/80 dark:via-transparent dark:to-transparent"></div>
     </div>
 
     <div class="relative z-10 space-y-8">
@@ -459,147 +449,159 @@
     </div>
   </section>
 
-  <!-- SECTION 4: THREE CORE ADVANTAGES -->
-  <section class="space-y-8">
-    <div class="text-center max-w-3xl mx-auto space-y-2.5">
-      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-semibold bg-[#E8732A]/15 text-[#E8732A] border border-[#E8732A]/30">
-        <span>01 / BUILT FOR LPU STUDENTS &amp; FACULTY</span>
-      </div>
-      <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-[#F5F0E8] tracking-tight">
+  <!-- SECTION 4: ALTERNATING EDITORIAL ADVANTAGES (Zig-Zag Left / Right Flow) -->
+  <section class="space-y-12 sm:space-y-16 py-6 sm:py-10">
+    <div class="text-center max-w-2xl mx-auto space-y-2.5">
+      <p class="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#D95F18] dark:text-[#E8732A]">
+        01 / Built for LPU Students &amp; Faculty
+      </p>
+      <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-[#181512] dark:text-[#F5F0E8] tracking-tight">
         Why university capstones need an <em class="italic text-[#E8732A]">operating system.</em>
       </h2>
-      <p class="text-sm sm:text-base text-[#A8A095] leading-relaxed">
-        Everything you need for your final-year project in one place. No more scattered spreadsheets or lost deliverables. Keystone keeps students, faculty mentors, and industry sponsors aligned.
+      <p class="text-sm sm:text-base text-[#5C554D] dark:text-[#A8A095] leading-relaxed">
+        No more scattered spreadsheets or lost deliverables. Keystone aligns students, faculty mentors, and industry sponsors across three connected phases.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-      <!-- Card 1 -->
-      <div class="cinematic-card rounded-3xl overflow-hidden flex flex-col justify-between">
-        <div>
-          <div class="bg-gradient-to-br from-[#E8732A] to-[#C2410C] p-6 flex items-center justify-between text-[#121212]">
-            <div>
-              <span class="text-[11px] font-mono font-bold uppercase tracking-wider opacity-80">PILLAR 01</span>
-              <h3 class="font-serif text-xl font-bold mt-0.5">Industry Challenges</h3>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-[#121212]/15 flex items-center justify-center">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            </div>
+    <div class="space-y-12 sm:space-y-16">
+      <!-- Point 01: Left Text / Right Campus Photo -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="font-serif text-3xl font-semibold text-[#D95F18]/40 dark:text-[#E8732A]/40">01</span>
+            <span class="h-[1px] w-10 bg-[#D5C7B5] dark:bg-[#2E2A26]"></span>
+            <span class="text-xs font-mono uppercase tracking-wider text-[#D95F18] dark:text-[#E8732A] font-semibold">Industry Challenges</span>
           </div>
-          <div class="p-6 space-y-4">
-            <div class="space-y-1.5">
-              <h4 class="text-base font-bold text-[#F5F0E8]">Sponsored Industry Challenges</h4>
-              <p class="text-xs sm:text-sm text-[#A8A095] leading-relaxed">
-                Work on real-world engineering problems posted by partner companies with direct guidance from industry mentors and milestone-linked funding.
-              </p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-[#141312] border border-[#2A2724] space-y-2 text-xs">
-              <div class="flex justify-between items-center">
-                <span class="font-mono text-[11px] font-semibold text-[#A8A095]">RESEARCH GRANT</span>
-                <span class="font-mono font-bold text-[#E8732A]">&#8377;2,50,000</span>
-              </div>
-              <div class="w-full bg-[#2A2724] rounded-full h-2 overflow-hidden">
-                <div class="h-full rounded-full gradient-bar-orange" style="width: 75%;"></div>
-              </div>
-              <div class="flex justify-between text-[10px] font-mono text-[#736C62]">
-                <span>Phase 1 Disbursed</span>
-                <span class="text-[#66BB6A] font-semibold">&#10003; Milestone Linked</span>
-              </div>
-            </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8] leading-snug">
+            Tackle real engineering briefs backed by industry grants.
+          </h3>
+          <p class="text-sm text-[#5C554D] dark:text-[#A8A095] leading-relaxed">
+            Work on live engineering challenges submitted by verified partner companies. Student teams receive committed research grants alongside active mentorship from corporate technical leads.
+          </p>
+          <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-[#3E3832] dark:text-[#D6CFC4]">
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#E8732A]">&#10003;</span>
+              <span>Curated briefs from verified enterprise sponsors</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#E8732A]">&#10003;</span>
+              <span>Milestone-linked funding and hardware grants</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#E8732A]">&#10003;</span>
+              <span>Fast-track placement interviews for top prototypes</span>
+            </li>
+          </ul>
+          <div class="pt-2">
+            <a href="{% url 'problems:list' %}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] hover:underline">
+              <span>Explore open problem briefs</span> &rarr;
+            </a>
           </div>
         </div>
-        <div class="p-6 pt-0">
-          <div class="p-3 rounded-xl bg-[#24211F] border border-[#2E2A26] text-xs font-mono text-[#D6CFC4] flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-[#E8732A]"></span>
-            <span>Verified Industry Mentors &amp; Grants</span>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden border border-[#E2D7C7] dark:border-[#2A2724] shadow-xl shadow-black/15 dark:shadow-black/50 group">
+            <img src="{% static 'images/lpu-industry-panel.jpg' %}"
+                 alt="Corporate engineering leaders speaking on stage at LPU Techfluence industry panel"
+                 class="w-full h-64 sm:h-72 object-cover object-center group-hover:scale-[1.02] transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-[#FAF7F2]">
+              <span class="font-medium">Techfluence Corporate Panel &amp; Industry Sponsors</span>
+              <span class="font-mono text-[10px] text-[#E8732A]">Sponsored Track</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Card 2 -->
-      <div class="cinematic-card rounded-3xl overflow-hidden flex flex-col justify-between">
-        <div>
-          <div class="bg-gradient-to-br from-[#D97706] to-[#B45309] p-6 flex items-center justify-between text-[#121212]">
-            <div>
-              <span class="text-[11px] font-mono font-bold uppercase tracking-wider opacity-80">PILLAR 02</span>
-              <h3 class="font-serif text-xl font-bold mt-0.5">Fair Matching</h3>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-[#121212]/15 flex items-center justify-center">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
-            </div>
-          </div>
-          <div class="p-6 space-y-4">
-            <div class="space-y-1.5">
-              <h4 class="text-base font-bold text-[#F5F0E8]">Mathematical Fair Allocation</h4>
-              <p class="text-xs sm:text-sm text-[#A8A095] leading-relaxed">
-                Form your student team and rank your preferred topics. Deterministic allocation ensures transparent, bias-free project matching.
-              </p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-[#141312] border border-[#2A2724] space-y-2 text-xs">
-              <div class="flex justify-between items-center">
-                <span class="font-mono text-[11px] font-semibold text-[#A8A095]">PREFERENCE BIDDING</span>
-                <span class="font-mono font-semibold text-[#66BB6A]">&#10003; 98.4% Matched</span>
-              </div>
-              <div class="space-y-1 text-[11px] font-mono">
-                <div class="flex justify-between bg-[#1A1918] px-2.5 py-1.5 rounded-lg border border-[#24211F]">
-                  <span class="text-[#F5F0E8]">Team Pragati</span>
-                  <span class="text-[#66BB6A]">1st Choice</span>
-                </div>
-                <div class="flex justify-between bg-[#1A1918] px-2.5 py-1.5 rounded-lg border border-[#24211F]">
-                  <span class="text-[#F5F0E8]">Team Sankalp</span>
-                  <span class="text-[#66BB6A]">1st Choice</span>
-                </div>
-              </div>
+      <!-- Point 02: Left Campus Photo / Right Text (Alternating!) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <div class="relative rounded-2xl overflow-hidden border border-[#E2D7C7] dark:border-[#2A2724] shadow-xl shadow-black/15 dark:shadow-black/50 group">
+            <img src="{% static 'images/lpu-innotek-expo.jpg' %}"
+                 alt="Student teams collaborating around round tables with mentors at LPU INNOTEK expo"
+                 class="w-full h-64 sm:h-72 object-cover object-center group-hover:scale-[1.02] transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-[#FAF7F2]">
+              <span class="font-medium">INNOTEK Cohort Allocation &amp; Project Teams</span>
+              <span class="font-mono text-[10px] text-[#E8732A]">Gale-Shapley Matching</span>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
-          <div class="p-3 rounded-xl bg-[#24211F] border border-[#2E2A26] text-xs font-mono text-[#D6CFC4] flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-[#FFB74D]"></span>
-            <span>100% Deterministic &amp; Audited</span>
+
+        <div class="lg:col-span-6 order-1 lg:order-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="font-serif text-3xl font-semibold text-[#D95F18]/40 dark:text-[#E8732A]/40">02</span>
+            <span class="h-[1px] w-10 bg-[#D5C7B5] dark:bg-[#2E2A26]"></span>
+            <span class="text-xs font-mono uppercase tracking-wider text-[#D95F18] dark:text-[#E8732A] font-semibold">Fair Allocation</span>
           </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8] leading-snug">
+            Transparent, conflict-free project matching.
+          </h3>
+          <p class="text-sm text-[#5C554D] dark:text-[#A8A095] leading-relaxed">
+            Eliminate favoritism and scheduling bottlenecks. Teams lock their roster and submit ranked choices—our deterministic solver matches every cohort fairly while capping mentor workload.
+          </p>
+          <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-[#3E3832] dark:text-[#D6CFC4]">
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#E8732A]">&#10003;</span>
+              <span>Pareto-optimal Gale-Shapley stable allocation solver</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#E8732A]">&#10003;</span>
+              <span>Cryptographically locked student team preference ballots</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#E8732A]">&#10003;</span>
+              <span>Balanced mentor quota caps (maximum 3 teams per faculty guide)</span>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <!-- Card 3 -->
-      <div class="cinematic-card rounded-3xl overflow-hidden flex flex-col justify-between">
-        <div>
-          <div class="bg-[#24211F] border-b border-[#2E2A26] p-6 flex items-center justify-between text-[#F5F0E8]">
-            <div>
-              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E8732A]">PILLAR 03</span>
-              <h3 class="font-serif text-xl font-bold mt-0.5">Defense &amp; Showcase</h3>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-[#E8732A]/15 border border-[#E8732A]/35 flex items-center justify-center text-[#E8732A]">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            </div>
+      <!-- Point 03: Left Text / Right Campus Photo -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="font-serif text-3xl font-semibold text-[#D95F18]/40 dark:text-[#E8732A]/40">03</span>
+            <span class="h-[1px] w-10 bg-[#D5C7B5] dark:bg-[#2E2A26]"></span>
+            <span class="text-xs font-mono uppercase tracking-wider text-[#D95F18] dark:text-[#E8732A] font-semibold">Defense &amp; Showcase</span>
           </div>
-          <div class="p-6 space-y-4">
-            <div class="space-y-1.5">
-              <h4 class="text-base font-bold text-[#F5F0E8]">Audited Defense &amp; Showcase</h4>
-              <p class="text-xs sm:text-sm text-[#A8A095] leading-relaxed">
-                Submit project deliverables, verify originality automatically, and defend your work before internal and external examiners.
-              </p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-[#141312] border border-[#2A2724] space-y-2 text-xs">
-              <div class="flex justify-between items-center">
-                <span class="font-mono text-[11px] font-semibold text-[#A8A095]">INDEPENDENT VIVA</span>
-                <span class="font-mono font-semibold text-[#66BB6A]">&#10003; 91% Verified</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-center text-[11px] font-mono">
-                <div class="p-1.5 bg-[#1A1918] rounded-lg border border-[#24211F]">
-                  <span class="text-[#736C62]">Internal: </span><strong class="text-[#F5F0E8]">92</strong>
-                </div>
-                <div class="p-1.5 bg-[#1A1918] rounded-lg border border-[#24211F]">
-                  <span class="text-[#736C62]">External: </span><strong class="text-[#F5F0E8]">90</strong>
-                </div>
-              </div>
-            </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8] leading-snug">
+            Double-blind evaluations and accredited portfolios.
+          </h3>
+          <p class="text-sm text-[#5C554D] dark:text-[#A8A095] leading-relaxed">
+            Every final report undergoes automatic originality verification before reaching examiners. Internal and external assessors grade independently, with accredited outcomes showcased to recruiters.
+          </p>
+          <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-[#3E3832] dark:text-[#D6CFC4]">
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#E8732A]">&#10003;</span>
+              <span>Built-in n-gram similarity &amp; originality screening</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#E8732A]">&#10003;</span>
+              <span>Dual-examiner blind scoring with divergence moderation</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#E8732A]">&#10003;</span>
+              <span>DPDP Act consented public recruitment showcase</span>
+            </li>
+          </ul>
+          <div class="pt-2">
+            <a href="{% url 'showcase:list' %}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] hover:underline">
+              <span>Browse public showcase</span> &rarr;
+            </a>
           </div>
         </div>
-        <div class="p-6 pt-0">
-          <div class="p-3 rounded-xl bg-[#24211F] border border-[#2E2A26] text-xs font-mono text-[#D6CFC4] flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-[#4CAF50]"></span>
-            <span>DPDP Act Consented Showcase</span>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden border border-[#E2D7C7] dark:border-[#2A2724] shadow-xl shadow-black/15 dark:shadow-black/50 group">
+            <img src="{% static 'images/lpu-viva-boardroom.jpg' %}"
+                 alt="Students in formal attire presenting capstone defense in LPU boardroom seminar"
+                 class="w-full h-64 sm:h-72 object-cover object-center group-hover:scale-[1.02] transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-[#FAF7F2]">
+              <span class="font-medium">Formal Viva Defense &amp; Examiner Briefing</span>
+              <span class="font-mono text-[10px] text-[#E8732A]">Viva &amp; Showcase</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1076,173 +1078,310 @@
     </script>
   </section>
 
-  <!-- SECTION 7: STAKEHOLDERS -->
-  <section class="space-y-12 sm:space-y-16 py-4 sm:py-8">
-    <div class="text-center max-w-3xl mx-auto space-y-3">
-      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-semibold bg-[#E8732A]/15 text-[#E8732A] border border-[#E8732A]/30">
-        <span>03 / STAKEHOLDERS</span>
+  <!-- SECTION 7: INTERACTIVE EDITORIAL MAGAZINE SPREAD (Stakeholders) -->
+  <section x-data="{ activeIssue: 'students' }" class="space-y-8 sm:space-y-12 py-6 sm:py-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2D7C7] dark:border-[#24211F] pb-6">
+      <div class="space-y-2 max-w-2xl">
+        <p class="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#D95F18] dark:text-[#E8732A]">
+          02 / Campus Editions
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#181512] dark:text-[#F5F0E8] tracking-tight">
+          Tailored workspaces for everyone at <em class="italic text-[#E8732A]">LPU.</em>
+        </h2>
       </div>
-      <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-[#F5F0E8] tracking-tight">
-        Tailored tools for everyone at <em class="italic text-[#E8732A]">LPU.</em>
-      </h2>
-      <p class="text-sm sm:text-base text-[#A8A095] leading-relaxed">
-        Whether you are a final-year student, faculty guide, project coordinator, or industry partner, Keystone provides purpose-built governance tools.
+      <p class="text-xs sm:text-sm text-[#5C554D] dark:text-[#A8A095] max-w-sm leading-relaxed">
+        Select a role chapter below to inspect how each participant collaborates across the capstone year.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-      <!-- Students -->
-      <div class="cinematic-card rounded-3xl overflow-hidden flex flex-col justify-between min-h-[300px]">
-        <div>
-          <div class="p-5 flex items-center justify-between bg-gradient-to-r from-[#E8732A] to-[#D97706] text-[#121212]">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider">FOR STUDENTS</span>
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+    <!-- Magazine Spread Container -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+
+      <!-- Left Column: Magazine Table of Contents / Chapter Selector (4 Cols) -->
+      <div class="lg:col-span-4 flex flex-col justify-between divide-y divide-[#E2D7C7] dark:divide-[#24211F] border-y border-[#E2D7C7] dark:border-[#24211F]">
+        <!-- Chapter 01 -->
+        <button type="button"
+                @click="activeIssue = 'students'"
+                class="group w-full text-left py-5 px-3 transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer"
+                :class="activeIssue === 'students' ? 'bg-[#FAF6EE]/80 dark:bg-[#1C1A18] pl-5 border-l-2 border-[#E8732A]' : 'hover:pl-5 hover:bg-[#FAF6EE]/40 dark:hover:bg-[#181615]'">
+          <div class="flex items-baseline gap-4">
+            <span class="font-serif text-2xl font-semibold transition-colors"
+                  :class="activeIssue === 'students' ? 'text-[#D95F18] dark:text-[#E8732A]' : 'text-[#8C8275] dark:text-[#5C554D]'">01</span>
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8]">Students</h3>
+              <p class="text-xs text-[#6B6257] dark:text-[#A8A095]">Teams, Bidding &amp; Deliverables</p>
+            </div>
           </div>
-          <div class="p-6 space-y-2">
-            <h3 class="font-serif text-lg font-semibold text-[#F5F0E8]">Student Workspace</h3>
-            <p class="text-xs text-[#A8A095] leading-relaxed">
-              Form teams, bid on industry challenges, submit versioned deliverables on time, and build a verified career portfolio.
-            </p>
+          <span class="text-sm transition-transform duration-300"
+                :class="activeIssue === 'students' ? 'text-[#E8732A] translate-x-0 opacity-100' : 'text-[#736C62] -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'">&rarr;</span>
+        </button>
+
+        <!-- Chapter 02 -->
+        <button type="button"
+                @click="activeIssue = 'faculty'"
+                class="group w-full text-left py-5 px-3 transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer"
+                :class="activeIssue === 'faculty' ? 'bg-[#FAF6EE]/80 dark:bg-[#1C1A18] pl-5 border-l-2 border-[#E8732A]' : 'hover:pl-5 hover:bg-[#FAF6EE]/40 dark:hover:bg-[#181615]'">
+          <div class="flex items-baseline gap-4">
+            <span class="font-serif text-2xl font-semibold transition-colors"
+                  :class="activeIssue === 'faculty' ? 'text-[#D95F18] dark:text-[#E8732A]' : 'text-[#8C8275] dark:text-[#5C554D]'">02</span>
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8]">Faculty Guides</h3>
+              <p class="text-xs text-[#6B6257] dark:text-[#A8A095]">Advisory Logs &amp; Approvals</p>
+            </div>
           </div>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="{% url 'accounts:login' %}" class="inline-flex items-center gap-1 text-xs font-semibold text-[#E8732A] hover:text-[#F28C38]">
-            <span>Student Sign In</span> &rarr;
-          </a>
-        </div>
+          <span class="text-sm transition-transform duration-300"
+                :class="activeIssue === 'faculty' ? 'text-[#E8732A] translate-x-0 opacity-100' : 'text-[#736C62] -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'">&rarr;</span>
+        </button>
+
+        <!-- Chapter 03 -->
+        <button type="button"
+                @click="activeIssue = 'sponsors'"
+                class="group w-full text-left py-5 px-3 transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer"
+                :class="activeIssue === 'sponsors' ? 'bg-[#FAF6EE]/80 dark:bg-[#1C1A18] pl-5 border-l-2 border-[#E8732A]' : 'hover:pl-5 hover:bg-[#FAF6EE]/40 dark:hover:bg-[#181615]'">
+          <div class="flex items-baseline gap-4">
+            <span class="font-serif text-2xl font-semibold transition-colors"
+                  :class="activeIssue === 'sponsors' ? 'text-[#D95F18] dark:text-[#E8732A]' : 'text-[#8C8275] dark:text-[#5C554D]'">03</span>
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8]">Corporate Sponsors</h3>
+              <p class="text-xs text-[#6B6257] dark:text-[#A8A095]">Grants, Briefs &amp; Talent</p>
+            </div>
+          </div>
+          <span class="text-sm transition-transform duration-300"
+                :class="activeIssue === 'sponsors' ? 'text-[#E8732A] translate-x-0 opacity-100' : 'text-[#736C62] -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'">&rarr;</span>
+        </button>
+
+        <!-- Chapter 04 -->
+        <button type="button"
+                @click="activeIssue = 'coordinators'"
+                class="group w-full text-left py-5 px-3 transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer"
+                :class="activeIssue === 'coordinators' ? 'bg-[#FAF6EE]/80 dark:bg-[#1C1A18] pl-5 border-l-2 border-[#E8732A]' : 'hover:pl-5 hover:bg-[#FAF6EE]/40 dark:hover:bg-[#181615]'">
+          <div class="flex items-baseline gap-4">
+            <span class="font-serif text-2xl font-semibold transition-colors"
+                  :class="activeIssue === 'coordinators' ? 'text-[#D95F18] dark:text-[#E8732A]' : 'text-[#8C8275] dark:text-[#5C554D]'">04</span>
+            <div>
+              <h3 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8]">Coordinators</h3>
+              <p class="text-xs text-[#6B6257] dark:text-[#A8A095]">Matching &amp; Rubric Governance</p>
+            </div>
+          </div>
+          <span class="text-sm transition-transform duration-300"
+                :class="activeIssue === 'coordinators' ? 'text-[#E8732A] translate-x-0 opacity-100' : 'text-[#736C62] -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'">&rarr;</span>
+        </button>
       </div>
 
-      <!-- Faculty -->
-      <div class="cinematic-card rounded-3xl overflow-hidden flex flex-col justify-between min-h-[300px]">
-        <div>
-          <div class="p-5 flex items-center justify-between bg-gradient-to-r from-[#D97706] to-[#B45309] text-[#121212]">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider">FOR FACULTY GUIDES</span>
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          </div>
-          <div class="p-6 space-y-2">
-            <h3 class="font-serif text-lg font-semibold text-[#F5F0E8]">Faculty Advisory</h3>
-            <p class="text-xs text-[#A8A095] leading-relaxed">
-              Monitor mentored student cohorts, log weekly supervision minutes, review prototype iterations, and approve milestone gates.
-            </p>
-          </div>
-        </div>
-        <div class="p-6 pt-0">
-          <a href="{% url 'accounts:login' %}" class="inline-flex items-center gap-1 text-xs font-semibold text-[#FFB74D] hover:text-[#F28C38]">
-            <span>Faculty Sign In</span> &rarr;
-          </a>
-        </div>
-      </div>
+      <!-- Right Column: Magazine Feature Article Spread (8 Cols) -->
+      <div class="lg:col-span-8 relative min-h-[380px] rounded-2xl border border-[#E2D7C7] dark:border-[#2A2724] bg-white dark:bg-[#161514] overflow-hidden shadow-xl shadow-black/10 dark:shadow-black/40">
 
-      <!-- Industry Sponsors -->
-      <div class="cinematic-card rounded-3xl overflow-hidden flex flex-col justify-between min-h-[300px]">
-        <div>
-          <div class="p-5 flex items-center justify-between bg-gradient-to-r from-[#C2410C] to-[#9A3412] text-[#F5F0E8]">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider">FOR INDUSTRY SPONSORS</span>
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        <!-- Edition 01: Students -->
+        <div x-show="activeIssue === 'students'"
+             x-transition:enter="transition ease-out duration-500"
+             x-transition:enter-start="opacity-0 translate-y-3"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             class="grid grid-cols-1 md:grid-cols-12 h-full">
+          <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[#D95F18] dark:text-[#E8732A]">
+                <span>Edition 01</span>
+                <span class="text-[#D5C7B5] dark:text-[#3D3833]">/</span>
+                <span>Student Studio</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8] leading-snug">
+                Build real software, track every gate, and own a <em class="italic text-[#E8732A]">verified portfolio.</em>
+              </h3>
+              <p class="text-sm text-[#5C554D] dark:text-[#A8A095] leading-relaxed">
+                Form cross-functional teams using university registration IDs, submit ranked bids on sponsored briefs, upload versioned deliverables with cryptographic timestamps, and showcase published projects directly to recruiters.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-[#E2D7C7] dark:border-[#24211F] flex items-center justify-between">
+              <span class="text-xs font-mono text-[#736C62] dark:text-[#8C8275]">B.Tech &amp; M.Tech CSE</span>
+              <a href="{% url 'accounts:login' %}" class="inline-flex items-center gap-2 text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] hover:underline">
+                <span>Enter Student Studio</span> &rarr;
+              </a>
+            </div>
           </div>
-          <div class="p-6 space-y-2">
-            <h3 class="font-serif text-lg font-semibold text-[#F5F0E8]">Industry Sponsorship</h3>
-            <p class="text-xs text-[#A8A095] leading-relaxed">
-              Sponsor real engineering challenges, review milestone prototypes, disburse research tranches, and connect with graduating talent.
-            </p>
+          <div class="md:col-span-5 relative min-h-[220px] md:min-h-full overflow-hidden">
+            <img src="{% static 'images/lpu-imac-studio-hd.jpg' %}" alt="Students collaborating in LPU Apple iMac studio" class="absolute inset-0 w-full h-full object-cover object-center">
+            <div class="hidden md:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white dark:from-[#161514] to-transparent"></div>
           </div>
         </div>
-        <div class="p-6 pt-0">
-          <a href="{% url 'accounts:login' %}?next={% url 'sponsors:onboard' %}" class="inline-flex items-center gap-1 text-xs font-semibold text-[#F28C38] hover:text-[#E8732A]">
-            <span>Sponsor Portal</span> &rarr;
-          </a>
-        </div>
-      </div>
 
-      <!-- Coordinators -->
-      <div class="cinematic-card rounded-3xl overflow-hidden flex flex-col justify-between min-h-[300px]">
-        <div>
-          <div class="p-5 flex items-center justify-between bg-[#24211F] border-b border-[#2E2A26] text-[#E8732A]">
-            <span class="font-mono text-xs font-bold uppercase tracking-wider">FOR COORDINATORS</span>
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+        <!-- Edition 02: Faculty Guides -->
+        <div x-show="activeIssue === 'faculty'"
+             x-cloak
+             x-transition:enter="transition ease-out duration-500"
+             x-transition:enter-start="opacity-0 translate-y-3"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             class="grid grid-cols-1 md:grid-cols-12 h-full">
+          <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[#D95F18] dark:text-[#E8732A]">
+                <span>Edition 02</span>
+                <span class="text-[#D5C7B5] dark:text-[#3D3833]">/</span>
+                <span>Faculty Advisory</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8] leading-snug">
+                Mentor cohorts with structured <em class="italic text-[#E8732A]">clarity.</em>
+              </h3>
+              <p class="text-sm text-[#5C554D] dark:text-[#A8A095] leading-relaxed">
+                Eliminate messy email threads and missing sign-offs. Log bi-weekly supervision attendance, review architecture drafts alongside originality similarity reports, and sign milestone approvals with one click.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-[#E2D7C7] dark:border-[#24211F] flex items-center justify-between">
+              <span class="text-xs font-mono text-[#736C62] dark:text-[#8C8275]">Max 3 Mentee Teams</span>
+              <a href="{% url 'accounts:login' %}" class="inline-flex items-center gap-2 text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] hover:underline">
+                <span>Enter Faculty Portal</span> &rarr;
+              </a>
+            </div>
           </div>
-          <div class="p-6 space-y-2">
-            <h3 class="font-serif text-lg font-semibold text-[#F5F0E8]">Department Governance</h3>
-            <p class="text-xs text-[#A8A095] leading-relaxed">
-              Curate briefs, execute fair automated allocations, moderate viva scoring rubrics, and publish the institutional archive.
-            </p>
+          <div class="md:col-span-5 relative min-h-[220px] md:min-h-full overflow-hidden">
+            <img src="{% static 'images/lpu-cse-mentorship.jpg' %}" alt="LPU School of CSE faculty mentoring engineering students with laptops" class="absolute inset-0 w-full h-full object-cover object-top">
+            <div class="hidden md:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white dark:from-[#161514] to-transparent"></div>
           </div>
         </div>
-        <div class="p-6 pt-0">
-          <a href="{% url 'accounts:login' %}" class="inline-flex items-center gap-1 text-xs font-semibold text-[#F5F0E8] hover:text-[#E8732A]">
-            <span>Coordinator Console</span> &rarr;
-          </a>
+
+        <!-- Edition 03: Corporate Sponsors -->
+        <div x-show="activeIssue === 'sponsors'"
+             x-cloak
+             x-transition:enter="transition ease-out duration-500"
+             x-transition:enter-start="opacity-0 translate-y-3"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             class="grid grid-cols-1 md:grid-cols-12 h-full">
+          <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[#D95F18] dark:text-[#E8732A]">
+                <span>Edition 03</span>
+                <span class="text-[#D5C7B5] dark:text-[#3D3833]">/</span>
+                <span>Corporate Alliance</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8] leading-snug">
+                Sponsor real R&amp;D and connect with <em class="italic text-[#E8732A]">top builders.</em>
+              </h3>
+              <p class="text-sm text-[#5C554D] dark:text-[#A8A095] leading-relaxed">
+                Author engineering problem briefs, track real-time prototype delivery across student milestones, manage research tranche disbursements, and discover high-performing engineers before campus placement drives.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-[#E2D7C7] dark:border-[#24211F] flex items-center justify-between">
+              <span class="text-xs font-mono text-[#736C62] dark:text-[#8C8275]">Enterprise Sponsorship</span>
+              <a href="{% url 'accounts:login' %}?next={% url 'sponsors:onboard' %}" class="inline-flex items-center gap-2 text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] hover:underline">
+                <span>Sponsor Portal</span> &rarr;
+              </a>
+            </div>
+          </div>
+          <div class="md:col-span-5 relative min-h-[220px] md:min-h-full overflow-hidden">
+            <img src="{% static 'images/lpu-industry-panel.jpg' %}" alt="Corporate leaders speaking on LPU Techfluence industry panel" class="absolute inset-0 w-full h-full object-cover object-center">
+            <div class="hidden md:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white dark:from-[#161514] to-transparent"></div>
+          </div>
         </div>
+
+        <!-- Edition 04: Coordinators -->
+        <div x-show="activeIssue === 'coordinators'"
+             x-cloak
+             x-transition:enter="transition ease-out duration-500"
+             x-transition:enter-start="opacity-0 translate-y-3"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             class="grid grid-cols-1 md:grid-cols-12 h-full">
+          <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[#D95F18] dark:text-[#E8732A]">
+                <span>Edition 04</span>
+                <span class="text-[#D5C7B5] dark:text-[#3D3833]">/</span>
+                <span>Governance Panel</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8] leading-snug">
+                Institutional governance on <em class="italic text-[#E8732A]">autopilot.</em>
+              </h3>
+              <p class="text-sm text-[#5C554D] dark:text-[#A8A095] leading-relaxed">
+                Curate incoming proposals, execute fair Gale-Shapley allocations in seconds, automatically audit viva scoring variances exceeding 15%, and export accreditation-ready NAAC &amp; AICTE mark sheets.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-[#E2D7C7] dark:border-[#24211F] flex items-center justify-between">
+              <span class="text-xs font-mono text-[#736C62] dark:text-[#8C8275]">Department Administration</span>
+              <a href="{% url 'accounts:login' %}" class="inline-flex items-center gap-2 text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] hover:underline">
+                <span>Coordinator Console</span> &rarr;
+              </a>
+            </div>
+          </div>
+          <div class="md:col-span-5 relative min-h-[220px] md:min-h-full overflow-hidden">
+            <img src="{% static 'images/lpu-viva-boardroom.jpg' %}" alt="Academic boardroom seminar and capstone evaluation panel at LPU" class="absolute inset-0 w-full h-full object-cover object-center">
+            <div class="hidden md:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white dark:from-[#161514] to-transparent"></div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
   <!-- SECTION 8: LIVE OPPORTUNITIES & PUBLIC SHOWCASE -->
-  <section class="space-y-12 sm:space-y-16 py-4 sm:py-8">
-    <div class="text-center max-w-3xl mx-auto space-y-3">
+  <section class="space-y-8 sm:space-y-12 py-4 sm:py-8">
+    <div class="text-center max-w-3xl mx-auto space-y-2.5">
       <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-semibold bg-[#E8732A]/15 text-[#E8732A] border border-[#E8732A]/30">
-        <span>04 / LIVE OPPORTUNITIES</span>
+        <span>03 / LIVE DIRECTORY</span>
       </div>
-      <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-[#F5F0E8] tracking-tight">
-        Explore current challenges and <em class="italic text-[#E8732A]">past outcomes.</em>
+      <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-[#181512] dark:text-[#F5F0E8] tracking-tight">
+        Explore current challenges and <em class="italic text-[#D95F18] dark:text-[#E8732A]">past outcomes.</em>
       </h2>
-      <p class="text-sm sm:text-base text-[#A8A095] leading-relaxed">
-        Browse open problems seeking student team bids or review completed projects cleared for institutional reading.
+      <p class="text-sm sm:text-base text-[#5C554D] dark:text-[#A8A095] leading-relaxed">
+        Browse open problems seeking student team bids or review completed capstone projects cleared for institutional reading.
       </p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
       <!-- Left: Problem Marketplace -->
-      <div class="lg:col-span-7 bg-[#1A1918] border border-[#2A2724] rounded-3xl overflow-hidden flex flex-col shadow-xl shadow-black/40">
-        <div class="px-6 py-5 border-b border-[#2A2724] flex items-center justify-between gap-2 bg-[#161514]">
+      <div class="lg:col-span-7 bg-white dark:bg-[#181615] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl overflow-hidden flex flex-col shadow-lg shadow-black/5 dark:shadow-black/25">
+        <div class="px-6 py-4 border-b border-[#E2D7C7] dark:border-[#2A2724] flex items-center justify-between gap-3 bg-[#FAF6EE]/70 dark:bg-[#151413]">
           <div>
-            <h3 class="font-serif text-lg font-semibold text-[#F5F0E8]">{% trans "Problem Marketplace" %}</h3>
-            <p class="text-xs text-[#A8A095]">Curated statements open for student team bidding</p>
+            <h3 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8]">{% trans "Problem Marketplace" %}</h3>
+            <p class="text-xs text-[#5C554D] dark:text-[#A8A095]">Curated statements open for student team bidding</p>
           </div>
-          <a href="{% url 'problems:list' %}" class="text-xs font-semibold text-[#E8732A] hover:text-[#F28C38]">
-            {% trans "View all" %} &rarr;
+          <a href="{% url 'problems:list' %}" class="inline-flex items-center gap-1 text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] hover:underline">
+            <span>{% trans "View all" %}</span> &rarr;
           </a>
         </div>
 
-        <div class="divide-y divide-[#24211F] flex-1">
+        <div class="divide-y divide-[#E2D7C7] dark:divide-[#24211F] flex-1">
           {% for problem in open_problems %}
-            <div class="p-5 hover:bg-[#22201E]/60 transition-colors">
+            <div class="p-5 sm:p-6 hover:bg-[#FAF6EE]/40 dark:hover:bg-[#201D1A]/50 transition-colors">
               <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0">
-                  <a href="{% url 'problems:detail' problem.id %}" class="text-sm font-bold text-[#F5F0E8] hover:text-[#E8732A] transition-colors">
+                  <a href="{% url 'problems:detail' problem.id %}" class="text-sm sm:text-base font-semibold text-[#181512] dark:text-[#F5F0E8] hover:text-[#D95F18] dark:hover:text-[#E8732A] transition-colors leading-snug">
                     {{ problem.title }}
                   </a>
-                  <p class="mt-1 text-xs text-[#A8A095] line-clamp-2 leading-relaxed">{{ problem.description|truncatewords:22 }}</p>
+                  <p class="mt-1.5 text-xs text-[#5C554D] dark:text-[#A8A095] line-clamp-2 leading-relaxed">{{ problem.description|truncatewords:22 }}</p>
                 </div>
-                <span class="shrink-0 font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#E8732A]/12 text-[#E8732A] border border-[#E8732A]/30 font-semibold">
+                <span class="shrink-0 font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#E8732A]/10 text-[#D95F18] dark:text-[#E8732A] border border-[#E8732A]/25 font-semibold">
                   {{ problem.department }}
                 </span>
               </div>
-              <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+              <div class="mt-3.5 flex flex-wrap items-center gap-2 text-xs">
                 {% if problem.sponsor %}
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FFB74D]/12 text-[#FFB74D] border border-[#FFB74D]/25 font-medium text-[11px]">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FFB74D]/15 text-[#B45309] dark:text-[#FFB74D] border border-[#FFB74D]/30 font-medium text-[11px]">
                     {{ problem.sponsor.company_name }}
                   </span>
                 {% else %}
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#24211F] text-[#D6CFC4] border border-[#2E2A26] text-[11px]">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FAF6EE] text-[#5C554D] dark:bg-[#24211F] dark:text-[#D6CFC4] border border-[#E2D7C7] dark:border-[#2E2A26] text-[11px]">
                     {% trans "Faculty Track" %}
                   </span>
                 {% endif %}
-                <span class="font-mono text-[#A8A095]">{% trans "Size" %}: {{ problem.min_team_size }}-{{ problem.max_team_size }}</span>
-                <span class="font-mono text-[#736C62]">&middot; {{ problem.academic_year }}</span>
+                <span class="font-mono text-[#736C62] dark:text-[#A8A095]">{% trans "Size" %}: {{ problem.min_team_size }}–{{ problem.max_team_size }}</span>
+                <span class="font-mono text-[#8C8275] dark:text-[#736C62]">&middot; {{ problem.academic_year }}</span>
               </div>
             </div>
           {% empty %}
-            <div class="p-5 space-y-4">
-              <div class="p-4 rounded-2xl border border-[#2A2724] bg-[#161514] space-y-1">
-                <h4 class="text-sm font-bold text-[#F5F0E8]">Smart Metro Feeder E-Rickshaw Demand &amp; Battery-Swap Optimizer</h4>
-                <p class="text-xs text-[#A8A095]">Predict peak last-mile passenger demand around metro stations in Jaipur.</p>
-                <div class="text-xs font-mono text-[#E8732A] pt-1">Bharat AgriTech Solutions Pvt. Ltd. &middot; CSE</div>
+            <div class="p-6 space-y-4">
+              <div class="p-4 rounded-xl border border-[#E2D7C7] dark:border-[#262320] bg-[#FAF6EE]/50 dark:bg-[#161514] space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="text-sm font-semibold text-[#181512] dark:text-[#F5F0E8]">Smart Metro Feeder Demand &amp; Battery-Swap Optimizer</h4>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#E8732A]/10 text-[#D95F18] dark:text-[#E8732A] border border-[#E8732A]/20">CSE</span>
+                </div>
+                <p class="text-xs text-[#5C554D] dark:text-[#A8A095]">Predict peak last-mile passenger demand around metro stations in Jaipur.</p>
+                <div class="text-[11px] font-mono text-[#D95F18] dark:text-[#E8732A] pt-1">Bharat AgriTech Solutions Pvt. Ltd. &middot; AY 2026–27</div>
               </div>
-              <div class="p-4 rounded-2xl border border-[#2A2724] bg-[#161514] space-y-1">
-                <h4 class="text-sm font-bold text-[#F5F0E8]">UPI Micro-Merchant Offline Fraud &amp; Phishing Voice Alert Assistant</h4>
-                <p class="text-xs text-[#A8A095]">Real-time SMS/notification spoofing detector with spoken confirmation.</p>
-                <div class="text-xs font-mono text-[#FFB74D] pt-1">Nirmaan MedTech LLP &middot; CSE</div>
+              <div class="p-4 rounded-xl border border-[#E2D7C7] dark:border-[#262320] bg-[#FAF6EE]/50 dark:bg-[#161514] space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="text-sm font-semibold text-[#181512] dark:text-[#F5F0E8]">UPI Micro-Merchant Offline Fraud Alert Assistant</h4>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#E8732A]/10 text-[#D95F18] dark:text-[#E8732A] border border-[#E8732A]/20">CSE</span>
+                </div>
+                <p class="text-xs text-[#5C554D] dark:text-[#A8A095]">Real-time SMS/notification spoofing detector with spoken confirmation.</p>
+                <div class="text-[11px] font-mono text-[#D95F18] dark:text-[#E8732A] pt-1">Nirmaan MedTech LLP &middot; AY 2026–27</div>
               </div>
             </div>
           {% endfor %}
@@ -1250,34 +1389,34 @@
       </div>
 
       <!-- Right: Featured Public Showcase -->
-      <div class="lg:col-span-5 bg-[#1A1918] border border-[#2A2724] rounded-3xl overflow-hidden flex flex-col shadow-xl shadow-black/40">
-        <div class="px-6 py-5 border-b border-[#2A2724] flex items-center justify-between gap-2 bg-[#161514]">
+      <div class="lg:col-span-5 bg-white dark:bg-[#181615] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl overflow-hidden flex flex-col shadow-lg shadow-black/5 dark:shadow-black/25">
+        <div class="px-6 py-4 border-b border-[#E2D7C7] dark:border-[#2A2724] flex items-center justify-between gap-3 bg-[#FAF6EE]/70 dark:bg-[#151413]">
           <div>
-            <h3 class="font-serif text-lg font-semibold text-[#F5F0E8]">{% trans "Featured Showcase" %}</h3>
-            <p class="text-xs text-[#A8A095]">Accredited outcomes cleared for reading</p>
+            <h3 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8]">{% trans "Featured Showcase" %}</h3>
+            <p class="text-xs text-[#5C554D] dark:text-[#A8A095]">Accredited outcomes cleared for reading</p>
           </div>
-          <a href="{% url 'showcase:list' %}" class="text-xs font-semibold text-[#E8732A] hover:text-[#F28C38]">
-            {% trans "Browse showcase" %} &rarr;
+          <a href="{% url 'showcase:list' %}" class="inline-flex items-center gap-1 text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] hover:underline">
+            <span>{% trans "Browse showcase" %}</span> &rarr;
           </a>
         </div>
 
-        <div class="p-5 space-y-4 flex-1 bg-[#141312]">
+        <div class="p-6 space-y-4 flex-1">
           {% for item in featured_showcase %}
-            <article class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-5 space-y-3 hover:border-[#E8732A]/45 transition-colors">
-              <div class="flex items-center justify-between gap-2 text-xs font-mono text-[#A8A095]">
-                <span class="font-semibold text-[#F5F0E8]">{{ item.team_name }} &middot; {{ item.department }}</span>
-                <span class="text-[#736C62]">{{ item.academic_year }}</span>
+            <article class="bg-[#FAF6EE]/50 dark:bg-[#161514] border border-[#E2D7C7] dark:border-[#262320] rounded-xl p-5 space-y-2.5 hover:border-[#E8732A]/40 transition-colors">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono text-[#5C554D] dark:text-[#A8A095]">
+                <span class="font-semibold text-[#181512] dark:text-[#F5F0E8]">{{ item.team_name }} &middot; {{ item.department }}</span>
+                <span class="text-[#8C8275] dark:text-[#736C62]">{{ item.academic_year }}</span>
               </div>
-              <h4 class="font-serif text-base font-semibold text-[#F5F0E8] leading-snug">
-                <a href="{% url 'showcase:detail' item.id %}" class="hover:text-[#E8732A] transition-colors">
+              <h4 class="font-serif text-base font-semibold text-[#181512] dark:text-[#F5F0E8] leading-snug">
+                <a href="{% url 'showcase:detail' item.id %}" class="hover:text-[#D95F18] dark:hover:text-[#E8732A] transition-colors">
                   {{ item.problem_title }}
                 </a>
               </h4>
-              <p class="text-xs text-[#A8A095] leading-relaxed">{{ item.abstract|truncatewords:24 }}</p>
+              <p class="text-xs text-[#5C554D] dark:text-[#A8A095] leading-relaxed">{{ item.abstract|truncatewords:24 }}</p>
               {% if item.outcomes %}
                 <div class="pt-1 flex flex-wrap gap-1.5">
                   {% for outcome in item.outcomes|slice:":2" %}
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#E8732A]/12 text-[#E8732A] border border-[#E8732A]/30 text-[10px] font-medium">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#E8732A]/10 text-[#D95F18] dark:text-[#E8732A] border border-[#E8732A]/25 text-[10px] font-medium">
                       {{ outcome.title|default:outcome.type|truncatechars:36 }}
                     </span>
                   {% endfor %}
@@ -1285,19 +1424,19 @@
               {% endif %}
             </article>
           {% empty %}
-            <article class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-5 space-y-3">
-              <div class="flex items-center justify-between gap-2 text-xs font-mono text-[#A8A095]">
-                <span class="font-semibold text-[#F5F0E8]">Team Sankalp &middot; Lovely Professional University</span>
-                <span>2026–2027</span>
+            <article class="bg-[#FAF6EE]/50 dark:bg-[#161514] border border-[#E2D7C7] dark:border-[#262320] rounded-xl p-5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono text-[#5C554D] dark:text-[#A8A095]">
+                <span class="font-semibold text-[#181512] dark:text-[#F5F0E8]">Team Sankalp &middot; Lovely Professional University</span>
+                <span class="text-[#8C8275] dark:text-[#736C62]">2026–2027</span>
               </div>
-              <h4 class="font-serif text-base font-semibold text-[#F5F0E8] leading-snug">
-                Smart Metro Feeder E-Rickshaw Demand &amp; Battery-Swap Optimizer
+              <h4 class="font-serif text-base font-semibold text-[#181512] dark:text-[#F5F0E8] leading-snug">
+                Smart Metro Feeder Demand &amp; Battery-Swap Optimizer
               </h4>
-              <p class="text-xs text-[#A8A095] leading-relaxed">
+              <p class="text-xs text-[#5C554D] dark:text-[#A8A095] leading-relaxed">
                 Autonomous schedule optimization for feeder mobility networks. Tested on 4 Jaipur metro stations.
               </p>
               <div class="pt-1 flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#E8732A]/12 text-[#E8732A] border border-[#E8732A]/30">IEEE INDICON 2026 Paper</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#E8732A]/10 text-[#D95F18] dark:text-[#E8732A] border border-[#E8732A]/25">IEEE INDICON 2026 Paper</span>
               </div>
             </article>
           {% endfor %}
@@ -1307,101 +1446,84 @@
   </section>
 
   <!-- SECTION 9: CLOSING EDITORIAL CTA ("From Concept to Contribution") -->
-  <section class="relative overflow-hidden rounded-3xl bg-[#FAF6EE] border border-[#E2D7C7] dark:bg-[#161514] dark:border-[#2A2724] p-6 sm:p-10 lg:p-12 my-12 sm:my-20 shadow-2xl shadow-black/25 dark:shadow-black/70">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+  <section class="relative overflow-hidden rounded-3xl bg-[#FAF6EE] border border-[#E2D7C7] dark:bg-[#161514] dark:border-[#2A2724] my-12 sm:my-20 shadow-2xl shadow-black/25 dark:shadow-black/70">
+    <!-- Seamlessly Integrated Edge-to-Edge Campus Photography on Right Half -->
+    <div class="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%] h-64 sm:h-72 lg:h-full overflow-hidden">
+      <img src="{% static 'images/lpu-campus-sunset-hd.jpg' %}"
+           alt="Lovely Professional University Campus Boulevard and Academic Blocks at Sunset"
+           class="w-full h-full object-cover object-center contrast-105 brightness-95 lg:brightness-100">
+      <!-- Smooth Horizontal Blend Mask (Desktop) melting campus photo directly into container surface -->
+      <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#FAF6EE] via-[#FAF6EE]/65 to-transparent dark:from-[#161514] dark:via-[#161514]/70 dark:to-transparent"></div>
+      <!-- Soft Vertical Blend Mask (Mobile) -->
+      <div class="lg:hidden absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-transparent to-transparent dark:from-[#161514]"></div>
+      <!-- Subtle Edge Vignette for Caption Legibility -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none"></div>
+      <div class="absolute bottom-4 right-5 z-10 text-right">
+        <p class="font-serif text-xs font-medium text-[#FAF7F2]">Campus Boulevard &middot; Sunset</p>
+        <p class="text-[10px] font-mono text-[#FFB74D]">NAAC A++ &middot; Phagwara</p>
+      </div>
+    </div>
 
-      <!-- Left Column: Editorial Headline & Actions (8 Cols) -->
-      <div class="lg:col-span-8 space-y-6">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#E2D7C7] bg-white/85 text-xs font-medium text-[#181512] backdrop-blur-md dark:border-[#2E2A26] dark:bg-[#1A1918]/85 dark:text-[#D6CFC4]">
-          <div class="h-5 w-5 rounded-full bg-white shadow-sm ring-1 ring-[#E8732A]/50 flex items-center justify-center p-0.5 shrink-0">
-            <img src="{% static 'images/lpu-logo.png' %}" alt="LPU" class="h-full w-full object-contain rounded-full">
-          </div>
-          <span class="font-semibold text-[#181512] dark:text-[#F5F0E8]">Lovely Professional University</span>
-          <span class="text-[#8C8275] dark:text-[#3D3833]">&#x2022;</span>
-          <span class="text-[#D95F18] dark:text-[#E8732A] font-semibold">Capstone &amp; Sponsored Portal</span>
+    <!-- Foreground Left Content Column sitting seamlessly over the blended canvas -->
+    <div class="relative z-10 lg:w-[60%] p-7 sm:p-10 lg:p-14 space-y-6">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#E2D7C7] bg-white/90 text-xs font-medium text-[#181512] backdrop-blur-md dark:border-[#2E2A26] dark:bg-[#1A1918]/90 dark:text-[#D6CFC4]">
+        <div class="h-5 w-5 rounded-full bg-white shadow-sm ring-1 ring-[#E8732A]/50 flex items-center justify-center p-0.5 shrink-0">
+          <img src="{% static 'images/lpu-logo.png' %}" alt="LPU" class="h-full w-full object-contain rounded-full">
         </div>
-
-        <h2 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#181512] dark:text-[#F5F0E8] leading-[1.08]">
-          From Concept<br />
-          to <em class="italic text-[#D95F18] dark:text-[#E8732A]">Contribution</em>
-        </h2>
-
-        <p class="text-sm sm:text-base text-[#5C554D] dark:text-[#A8A095] leading-relaxed max-w-lg">
-          Turn ambitious research briefs into audited real-world prototypes. Sign in with your university UID or faculty credentials to enter your studio.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3.5 pt-2">
-          {% if user.is_authenticated %}
-            <a href="{% url 'accounts:dashboard' %}"
-               class="inline-flex items-center gap-2 px-6 py-3 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] font-bold text-sm rounded-full shadow-lg shadow-[#E8732A]/25 transition-all group">
-              <span>{% trans "Go to Workspace Dashboard" %}</span>
-              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </a>
-          {% else %}
-            <a href="{% url 'accounts:login' %}"
-               class="inline-flex items-center gap-2 px-6 py-3 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] font-bold text-sm rounded-full shadow-lg shadow-[#E8732A]/25 transition-all group">
-              <span>{% trans "Sign In with Campus ID" %}</span>
-              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </a>
-            <a href="{% url 'problems:list' %}"
-               class="inline-flex items-center px-6 py-3 bg-white hover:bg-[#F5ECE0] text-[#181512] border border-[#D5C7B5] dark:bg-[#1A1918]/85 dark:hover:bg-[#24211F] dark:text-[#F5F0E8] dark:border-[#3D3833] font-semibold text-sm rounded-full transition-all backdrop-blur-md">
-              {% trans "Browse Open Problems" %}
-            </a>
-          {% endif %}
-        </div>
-
-        <!-- Bottom Metric & Quote Strip matching Reference Bottom-Right -->
-        <div class="pt-6 mt-2 border-t border-[#E2D7C7] dark:border-[#24211F] flex flex-wrap items-center justify-between gap-6 text-xs text-[#5C554D] dark:text-[#D6CFC4]">
-          <div class="flex items-center gap-6">
-            <div class="flex items-center gap-2">
-              <span class="text-[#D95F18] dark:text-[#E8732A] font-serif text-lg font-semibold">{{ metrics.open_problems }}+</span>
-              <span class="text-[#736C62] dark:text-[#A8A095]">Projects</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-[#D95F18] dark:text-[#E8732A] font-serif text-lg font-semibold">2K+</span>
-              <span class="text-[#736C62] dark:text-[#A8A095]">Students</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-[#D95F18] dark:text-[#E8732A] font-serif text-lg font-semibold">50+</span>
-              <span class="text-[#736C62] dark:text-[#A8A095]">Mentors</span>
-            </div>
-          </div>
-          <div class="hidden sm:block text-[11px] italic font-serif text-[#736C62] dark:text-[#A8A095] border-l border-[#E2D7C7] dark:border-[#2E2A26] pl-4">
-            &ldquo;Keystone helped me turn my ideas into reality.&rdquo; <span class="font-sans not-italic text-[10px] text-[#E8732A] font-mono">&mdash; Student, LPU CSE</span>
-          </div>
-        </div>
+        <span class="font-semibold text-[#181512] dark:text-[#F5F0E8]">Lovely Professional University</span>
+        <span class="text-[#8C8275] dark:text-[#3D3833]">&#x2022;</span>
+        <span class="text-[#D95F18] dark:text-[#E8732A] font-semibold">Capstone &amp; Sponsored Portal</span>
       </div>
 
-      <!-- Right Column: Perfectly Sized, Razor-Sharp, Gallery-Framed Photo (4 Cols) -->
-      <div class="lg:col-span-4 flex justify-center lg:justify-end">
-        <div class="w-full max-w-[340px] rounded-2xl p-1.5 border border-[#E2D7C7] dark:border-[#2E2A26] shadow-xl shadow-black/40 bg-white/50 dark:bg-[#1A1918]/80 backdrop-blur-md">
-          <div class="relative rounded-xl overflow-hidden bg-[#121212] group">
-            <img src="{% static 'images/lpu-campus-sunset-hd.jpg' %}"
-                 alt="Lovely Professional University Campus Boulevard and Academic Blocks at Sunset"
-                 class="w-full h-[220px] sm:h-[240px] object-cover object-center contrast-105 brightness-100 group-hover:scale-[1.02] transition-transform duration-500">
-            <!-- Subtle gradient vignette on image bottom -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+      <h2 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#181512] dark:text-[#F5F0E8] leading-[1.08]">
+        From Concept<br />
+        to <em class="italic text-[#D95F18] dark:text-[#E8732A]">Contribution</em>
+      </h2>
 
-            <!-- Top Tag Pill -->
-            <div class="absolute top-2.5 right-2.5 z-10 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#141312]/85 backdrop-blur-md border border-[#2E2A26] text-[10px] font-mono text-[#F5F0E8] shadow-md">
-              <span class="h-1.5 w-1.5 rounded-full bg-[#4CAF50] animate-pulse"></span>
-              <span>NAAC A++ &middot; Phagwara</span>
-            </div>
+      <p class="text-sm sm:text-base text-[#5C554D] dark:text-[#A8A095] leading-relaxed max-w-lg">
+        Turn ambitious research briefs into audited real-world prototypes. Sign in with your university UID or faculty credentials to enter your studio.
+      </p>
 
-            <!-- Bottom Caption on photo -->
-            <div class="absolute bottom-2.5 inset-x-2.5 z-10 flex items-center justify-between text-xs">
-              <div>
-                <p class="font-serif text-xs font-semibold text-[#FAF7F2] leading-tight">Campus Boulevard &middot; Sunset</p>
-                <p class="text-[9px] font-mono text-[#E8732A] mt-0.5">Lovely Professional University</p>
-              </div>
-              <span class="px-2 py-0.5 rounded-full text-[9px] font-mono bg-[#E8732A]/20 text-[#E8732A] border border-[#E8732A]/40 font-semibold">
-                Studio
-              </span>
-            </div>
-          </div>
-        </div>
+      <div class="flex flex-wrap items-center gap-3.5 pt-2">
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:dashboard' %}"
+             class="inline-flex items-center gap-2 px-6 py-3 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] font-bold text-sm rounded-full shadow-lg shadow-[#E8732A]/25 transition-all group">
+            <span>{% trans "Go to Workspace Dashboard" %}</span>
+            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}"
+             class="inline-flex items-center gap-2 px-6 py-3 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] font-bold text-sm rounded-full shadow-lg shadow-[#E8732A]/25 transition-all group">
+            <span>{% trans "Sign In with Campus ID" %}</span>
+            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </a>
+          <a href="{% url 'problems:list' %}"
+             class="inline-flex items-center px-6 py-3 bg-white hover:bg-[#F5ECE0] text-[#181512] border border-[#D5C7B5] dark:bg-[#1A1918]/90 dark:hover:bg-[#24211F] dark:text-[#F5F0E8] dark:border-[#3D3833] font-semibold text-sm rounded-full transition-all backdrop-blur-md">
+            {% trans "Browse Open Problems" %}
+          </a>
+        {% endif %}
       </div>
 
+      <!-- Bottom Metric & Quote Strip -->
+      <div class="pt-6 mt-2 border-t border-[#E2D7C7] dark:border-[#24211F] flex flex-wrap items-center justify-between gap-6 text-xs text-[#5C554D] dark:text-[#D6CFC4]">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2">
+            <span class="text-[#D95F18] dark:text-[#E8732A] font-serif text-lg font-semibold">{{ metrics.open_problems }}+</span>
+            <span class="text-[#736C62] dark:text-[#A8A095]">Projects</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[#D95F18] dark:text-[#E8732A] font-serif text-lg font-semibold">2K+</span>
+            <span class="text-[#736C62] dark:text-[#A8A095]">Students</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[#D95F18] dark:text-[#E8732A] font-serif text-lg font-semibold">50+</span>
+            <span class="text-[#736C62] dark:text-[#A8A095]">Mentors</span>
+          </div>
+        </div>
+        <div class="hidden sm:block text-[11px] italic font-serif text-[#736C62] dark:text-[#A8A095] border-l border-[#E2D7C7] dark:border-[#2E2A26] pl-4">
+          &ldquo;Keystone helped me turn my ideas into reality.&rdquo; <span class="font-sans not-italic text-[10px] text-[#E8732A] font-mono">&mdash; Student, LPU CSE</span>
+        </div>
+      </div>
     </div>
   </section>
 

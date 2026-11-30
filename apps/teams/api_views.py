@@ -2,6 +2,8 @@
 
 from django.core.exceptions import PermissionDenied as DjangoPermissionDenied
 from django.core.exceptions import ValidationError as DjangoValidationError
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
@@ -84,6 +86,13 @@ class TeamViewSet(viewsets.ModelViewSet):
             _raise_drf_error(exc)
         return Response(TeamInvitationSerializer(invitation).data, status=status.HTTP_201_CREATED)
 
+    @extend_schema(
+        parameters=[
+            OpenApiParameter("invitation_id", OpenApiTypes.UUID, OpenApiParameter.PATH),
+        ],
+        request=InvitationRespondSerializer,
+        responses=TeamInvitationSerializer,
+    )
     @action(
         detail=False,
         methods=["post"],

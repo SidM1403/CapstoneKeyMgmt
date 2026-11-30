@@ -78,7 +78,7 @@ def build_home_context(institution) -> dict:
             "funding_display": _format_inr(funding_total),
         },
         "open_problems": list(open_qs[:4]),
-        "featured_showcase": [serialize_public_showcase_entry(entry) for entry in showcase_qs[:2]],
+        "featured_showcase": [serialize_public_showcase_entry(entry) for entry in showcase_qs[:3]],
         "verified_sponsors": list(verified_sponsors_qs[:6]),
     }
 

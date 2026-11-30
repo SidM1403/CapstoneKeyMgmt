@@ -301,3 +301,18 @@ pytest tests/e2e/test_full_lifecycle_e2e.py -q
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
+
+---
+
+## Academic Accreditation Details
+
+- **Course Code:** CSE499 / INT306 (Capstone Project & Software Systems Engineering)
+- **Academic Term:** Autumn Term 2026
+- **Institution:** School of Computer Science & Engineering, Lovely Professional University, Punjab (India)
+- **Author / Lead Engineer:** Siddhant Maurya (Reg No: 12100000)
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.

@@ -12,7 +12,7 @@ python manage.py collectstatic --no-input
 echo "==> Running database migrations..."
 python manage.py migrate --no-input
 
-echo "==> Seeding initial roles and demo accounts..."
-python manage.py seed_data --with-demo-users
+echo "==> Seeding initial roles, demo accounts, and full showcase dataset..."
+python manage.py seed_data --with-demo-users --with-full-demo
 
 echo "==> Build complete!"

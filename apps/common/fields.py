@@ -19,12 +19,17 @@ def _get_fernet() -> Fernet:
         return Fernet(key_bytes)
 
     settings_module = settings.SETTINGS_MODULE or os.environ.get("DJANGO_SETTINGS_MODULE", "")
-    if not settings.DEBUG and "test" not in settings_module:
+    secret_key = getattr(settings, "SECRET_KEY", "")
+    if (
+        not settings.DEBUG
+        and "test" not in settings_module
+        and secret_key in ("", "insecure-build-only-key")
+    ):
         raise ImproperlyConfigured(
-            "FIELD_ENCRYPTION_KEY must be configured in production environments."
+            "FIELD_ENCRYPTION_KEY or a secure SECRET_KEY must be set in production."
         )
 
-    digest = hashlib.sha256(settings.SECRET_KEY.encode("utf-8")).digest()
+    digest = hashlib.sha256(secret_key.encode("utf-8")).digest()
     derived_key = base64.urlsafe_b64encode(digest)
     return Fernet(derived_key)
 

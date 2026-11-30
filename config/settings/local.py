@@ -48,5 +48,3 @@ if "DATABASE_URL" not in os.environ and not (BASE_DIR / ".env").exists():  # noq
 
 # Disable mandatory TOTP MFA during local development for easy turnkey login
 MFA_ENFORCE_ADMIN = False
-
-
