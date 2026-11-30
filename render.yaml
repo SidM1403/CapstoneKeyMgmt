@@ -12,10 +12,12 @@ services:
         value: config.settings.production
       - key: SECRET_KEY
         generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: "*"
       - key: ALLOWED_HOSTS
-        value: ".onrender.com,localhost,127.0.0.1"
+        value: "*"
       - key: CSRF_TRUSTED_ORIGINS
-        value: "https://*.onrender.com"
+        value: "https://*.onrender.com,https://keystone-capstone-platform.onrender.com"
       - key: MFA_ENFORCE_ADMIN
         value: "False"
       - key: DATABASE_URL

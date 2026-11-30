@@ -23,8 +23,36 @@ if env_file.exists():
 
 SECRET_KEY = env("DJANGO_SECRET_KEY", default="insecure-build-only-key")
 DEBUG = env("DJANGO_DEBUG")
-ALLOWED_HOSTS = env("DJANGO_ALLOWED_HOSTS")
-CSRF_TRUSTED_ORIGINS = env("CSRF_TRUSTED_ORIGINS")
+
+# Resolve allowed hosts from either ALLOWED_HOSTS or DJANGO_ALLOWED_HOSTS, ensuring onrender.com is always permitted
+_raw_hosts = env("ALLOWED_HOSTS", default=None) or env("DJANGO_ALLOWED_HOSTS", default=["*"])
+if isinstance(_raw_hosts, str):
+    ALLOWED_HOSTS = [h.strip() for h in _raw_hosts.split(",") if h.strip()]
+elif isinstance(_raw_hosts, (list, tuple)):
+    ALLOWED_HOSTS = list(_raw_hosts)
+else:
+    ALLOWED_HOSTS = ["*"]
+
+if "*" not in ALLOWED_HOSTS:
+    if ".onrender.com" not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(".onrender.com")
+    if "keystone-capstone-platform.onrender.com" not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append("keystone-capstone-platform.onrender.com")
+    if "localhost" not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append("localhost")
+    if "127.0.0.1" not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append("127.0.0.1")
+
+_raw_csrf = env("CSRF_TRUSTED_ORIGINS", default=["https://*.onrender.com", "https://keystone-capstone-platform.onrender.com"])
+if isinstance(_raw_csrf, str):
+    CSRF_TRUSTED_ORIGINS = [c.strip() for c in _raw_csrf.split(",") if c.strip()]
+elif isinstance(_raw_csrf, (list, tuple)):
+    CSRF_TRUSTED_ORIGINS = list(_raw_csrf)
+else:
+    CSRF_TRUSTED_ORIGINS = ["https://*.onrender.com"]
+
+if "https://*.onrender.com" not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append("https://*.onrender.com")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
