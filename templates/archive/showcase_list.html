@@ -18,7 +18,7 @@
   </div>
 
   <form method="get" class="bg-[#FAF6EE] border border-[#E2D7C7] dark:bg-[#1A1918] dark:border-[#2A2724] rounded-2xl p-4 sm:p-5 flex flex-wrap gap-3 shadow-lg shadow-black/10 dark:shadow-black/30">
-    <input type="text" name="q" value="{{ query }}" placeholder="{% trans 'Search showcase...' %}" class="flex-1 min-w-[220px] px-3.5 py-2 bg-white border border-[#D5C7B5] dark:bg-[#121212] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] placeholder:text-[#8C8275] dark:placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]">
+    <input type="text" name="q" value="{{ query }}" aria-label="{% trans 'Search showcase projects' %}" placeholder="{% trans 'Search showcase...' %}" class="flex-1 min-w-[220px] px-3.5 py-2 bg-white border border-[#D5C7B5] dark:bg-[#121212] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] placeholder:text-[#5C554D] dark:placeholder:text-[#A8A095] focus:outline-none focus:border-[#E8732A]">
     <button type="submit" class="px-5 py-2 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer">{% trans "Filter" %}</button>
   </form>
 
@@ -42,14 +42,14 @@
           <p class="text-sm text-[#5C554D] dark:text-[#D6CFC4] leading-relaxed">{{ item.abstract|truncatewords:30 }}</p>
         </div>
         <div class="pt-3 border-t border-[#E2D7C7] dark:border-[#24211F] flex items-center justify-between">
-          <span class="text-[11px] font-mono text-[#736C62]">{% trans "Accredited Showcase" %}</span>
+          <span class="text-[11px] font-mono text-[#5C554D] dark:text-[#A8A095]">{% trans "Accredited Showcase" %}</span>
           <a href="{% url 'showcase:detail' item.id %}" class="text-xs font-semibold text-[#D95F18] dark:text-[#E8732A] hover:text-[#F28C38]">
             {% trans "View Project" %} &rarr;
           </a>
         </div>
       </article>
     {% empty %}
-      <div class="col-span-2 bg-[#1A1918] border border-[#2A2724] rounded-2xl p-8 text-center text-sm text-[#736C62]">{% trans "No public projects published yet." %}</div>
+      <div class="col-span-2 bg-[#FAF6EE] border border-[#E2D7C7] text-[#5C554D] dark:bg-[#1A1918] dark:border-[#2A2724] rounded-2xl p-8 text-center text-sm dark:text-[#A8A095]">{% trans "No public projects published yet." %}</div>
     {% endfor %}
   </div>
 </div>

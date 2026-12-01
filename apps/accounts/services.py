@@ -272,11 +272,13 @@ def get_supervisor_dtos(
     *, institution_id: uuid.UUID, lock_rows: bool = False
 ) -> list[SupervisorDTO]:
     """Returns active supervisors scoped to an institution, optionally locked for update."""
-    qs = CustomUser.objects.filter(
+    # Subquery avoids DISTINCT + FOR UPDATE, which PostgreSQL rejects with NotSupportedError.
+    supervisor_ids = CustomUser.objects.filter(
         institution_id=institution_id,
         is_active=True,
         groups__name=ROLE_SUPERVISOR,
-    ).distinct()
+    ).values_list("id", flat=True)
+    qs = CustomUser.objects.filter(id__in=supervisor_ids)
     qs = qs.order_by("id").select_for_update() if lock_rows else qs.order_by("username")
     return [
         SupervisorDTO(
