@@ -124,16 +124,25 @@ class Command(BaseCommand):
                         "enrollment_number": enrollment,
                         "is_external": (role_name == ROLE_SPONSOR),
                         "is_staff": (role_name == ROLE_ADMIN),
+                        "is_superuser": (role_name == ROLE_ADMIN),
                     },
                 )
                 if user_created:
                     user.set_password(demo_password)
                     user.save()
                     created_count += 1
-                elif not user.first_name and not user.last_name:
-                    user.first_name = first_name
-                    user.last_name = last_name
-                    user.save(update_fields=["first_name", "last_name"])
+                else:
+                    changed_fields = []
+                    if not user.first_name and not user.last_name:
+                        user.first_name = first_name
+                        user.last_name = last_name
+                        changed_fields.extend(["first_name", "last_name"])
+                    if role_name == ROLE_ADMIN and (not user.is_staff or not user.is_superuser):
+                        user.is_staff = True
+                        user.is_superuser = True
+                        changed_fields.extend(["is_staff", "is_superuser"])
+                    if changed_fields:
+                        user.save(update_fields=changed_fields)
                 if not user.has_role(role_name):
                     assign_role(user=user, role_name=role_name)
 
