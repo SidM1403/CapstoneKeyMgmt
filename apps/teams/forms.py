@@ -3,6 +3,7 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.forms import FIELD_INPUT_CLASS
 from apps.teams.models import Team
 
 
@@ -15,14 +16,14 @@ class TeamCreateForm(forms.ModelForm):
         widgets = {
             "name": forms.TextInput(
                 attrs={
-                    "class": "w-full px-3 py-2 border border-slate-300 rounded-md text-sm",
+                    "class": FIELD_INPUT_CLASS,
                     "placeholder": _("e.g. Quantum Coders"),
                 }
             ),
             "academic_year": forms.TextInput(
                 attrs={
-                    "class": "w-full px-3 py-2 border border-slate-300 rounded-md text-sm",
-                    "placeholder": "2025-2026",
+                    "class": FIELD_INPUT_CLASS,
+                    "placeholder": "2026-27",
                 }
             ),
         }
@@ -33,9 +34,7 @@ class TeamInviteForm(forms.Form):
 
     invitee_id = forms.UUIDField(
         label=_("Select Student"),
-        widget=forms.Select(
-            attrs={"class": "w-full px-3 py-2 border border-slate-300 rounded-md text-sm bg-white"}
-        ),
+        widget=forms.Select(attrs={"class": FIELD_INPUT_CLASS}),
     )
 
     def __init__(self, *args, eligible_students=None, **kwargs):

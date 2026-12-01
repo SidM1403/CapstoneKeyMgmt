@@ -39,10 +39,16 @@
       {% endif %}
 
       {% if report.matched_sources %}
-        <div class="bg-[#161514] border border-[#2A2724] rounded-xl p-3.5 text-xs space-y-1 text-[#D6CFC4]">
+        <div class="bg-[#141312] border border-[#2A2724] rounded-xl p-3.5 text-xs space-y-1.5 text-[#D6CFC4]">
           <div class="font-semibold text-[#F5F0E8] mb-1">{% trans "Top Matched Corpus Sources:" %}</div>
           {% for src in report.matched_sources %}
-            <div>{{ src.label }} — <strong class="text-[#E8732A] font-mono">{{ src.similarity_pct }}%</strong></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 py-1 border-b border-[#24211F] last:border-b-0">
+              <span>
+                <strong class="text-[#F5F0E8]">{% if src.label %}{{ src.label }}{% elif src.team %}{{ src.team }}{% else %}{% trans "Corpus Match" %}{% endif %}</strong>
+                {% if src.note %}<span class="text-[#A8A095] ml-1.5">&middot; {{ src.note }}</span>{% endif %}
+              </span>
+              <strong class="text-[#E8732A] font-mono">{% if src.similarity_pct is not None %}{{ src.similarity_pct }}{% else %}{{ src.score }}{% endif %}%</strong>
+            </div>
           {% endfor %}
         </div>
       {% endif %}
