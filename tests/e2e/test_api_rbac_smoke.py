@@ -53,6 +53,7 @@ def test_coordinator_and_student_api_list_views_succeed(client):
     for url in PROTECTED_API_ENDPOINTS:
         resp = client.get(url)
         assert resp.status_code == 200, f"Coordinator failed on {url}: {resp.status_code}"
+    assert len(client.get("/api/v1/milestones/").json()["results"]) >= 3
 
     student = CustomUser.objects.get(username="student1")
     client.force_login(student)

@@ -3,7 +3,14 @@
 from django.db.models import Prefetch, QuerySet
 
 from apps.accounts.models import CustomUser
-from apps.accounts.roles import ROLE_EXAMINER, ROLE_HOD, ROLE_SPONSOR, ROLE_SUPERVISOR
+from apps.accounts.roles import (
+    ROLE_ADMIN,
+    ROLE_COORDINATOR,
+    ROLE_EXAMINER,
+    ROLE_HOD,
+    ROLE_SPONSOR,
+    ROLE_SUPERVISOR,
+)
 from apps.common.permissions import user_has_any_role
 from apps.milestones.models import Deliverable, DeliverableVersion, Milestone, MilestoneTemplate
 from apps.milestones.permissions import MILESTONE_MANAGER_ROLES
@@ -46,7 +53,7 @@ def get_visible_milestones_for_user(
     if status_filter:
         qs = qs.filter(status=status_filter)
 
-    if user_has_any_role(user, ("coordinator", "admin", ROLE_HOD, ROLE_EXAMINER)):
+    if user_has_any_role(user, (ROLE_COORDINATOR, ROLE_ADMIN, ROLE_HOD, ROLE_EXAMINER)):
         return qs
     if user_has_any_role(user, (ROLE_SUPERVISOR,)):
         return qs.filter(allocation__supervisor=user)
