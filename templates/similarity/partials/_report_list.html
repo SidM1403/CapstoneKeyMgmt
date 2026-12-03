@@ -4,11 +4,11 @@
     <div class="cinematic-card rounded-2xl p-5 sm:p-6 space-y-3.5 text-sm">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 class="font-serif text-lg font-semibold text-[#F5F0E8]">
+          <h2 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8]">
             {{ report.deliverable_version.deliverable.milestone.allocation.team.name }} &middot;
             {{ report.deliverable_version.original_filename }} (v{{ report.deliverable_version.version_number }})
           </h2>
-          <p class="text-xs font-mono text-[#A8A095] mt-1">
+          <p class="text-xs font-mono text-[#5C554D] dark:text-[#A8A095] mt-1">
             {{ report.get_tool_used_display }} &middot; {% trans "Threshold:" %} {{ report.threshold_used }}%
             {% if report.checked_at %} &middot; {% trans "Checked:" %} {{ report.checked_at }}{% endif %}
           </p>
@@ -20,7 +20,7 @@
               {{ report.similarity_score }}%
             </span>
           {% endif %}
-          <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-[#24211F] border border-[#2E2A26] text-[#D6CFC4]">
+          <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-[#EFE7DA] dark:bg-[#24211F] border border-[#D5C7B5] dark:border-[#2E2A26] text-[#443E37] dark:text-[#D6CFC4]">
             {{ report.get_status_display }}
           </span>
           <span class="px-2.5 py-1 rounded-full text-xs font-mono font-medium border
@@ -39,31 +39,31 @@
       {% endif %}
 
       {% if report.matched_sources %}
-        <div class="bg-[#141312] border border-[#2A2724] rounded-xl p-3.5 text-xs space-y-1.5 text-[#D6CFC4]">
-          <div class="font-semibold text-[#F5F0E8] mb-1">{% trans "Top Matched Corpus Sources:" %}</div>
+        <div class="bg-[#F3ECE1] dark:bg-[#141312] border border-[#E2D7C7] dark:border-[#2A2724] rounded-xl p-3.5 text-xs space-y-1.5 text-[#443E37] dark:text-[#D6CFC4]">
+          <div class="font-semibold text-[#181512] dark:text-[#F5F0E8] mb-1">{% trans "Top Matched Corpus Sources:" %}</div>
           {% for src in report.matched_sources %}
-            <div class="flex flex-wrap items-center justify-between gap-2 py-1 border-b border-[#24211F] last:border-b-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 py-1 border-b border-[#E2D7C7] dark:border-[#24211F] last:border-b-0">
               <span>
-                <strong class="text-[#F5F0E8]">{% if src.label %}{{ src.label }}{% elif src.team %}{{ src.team }}{% else %}{% trans "Corpus Match" %}{% endif %}</strong>
-                {% if src.note %}<span class="text-[#A8A095] ml-1.5">&middot; {{ src.note }}</span>{% endif %}
+                <strong class="text-[#181512] dark:text-[#F5F0E8]">{% if src.label %}{{ src.label }}{% elif src.team %}{{ src.team }}{% else %}{% trans "Corpus Match" %}{% endif %}</strong>
+                {% if src.note %}<span class="text-[#5C554D] dark:text-[#A8A095] ml-1.5">&middot; {{ src.note }}</span>{% endif %}
               </span>
-              <strong class="text-[#E8732A] font-mono">{% if src.similarity_pct is not None %}{{ src.similarity_pct }}{% else %}{{ src.score }}{% endif %}%</strong>
+              <strong class="text-[#C2410C] dark:text-[#E8732A] font-mono">{% if src.similarity_pct is not None %}{{ src.similarity_pct }}{% else %}{{ src.score }}{% endif %}%</strong>
             </div>
           {% endfor %}
         </div>
       {% endif %}
 
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#24211F]">
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E2D7C7] dark:border-[#24211F]">
         <div class="flex gap-4 text-xs">
           {% if report.report_file %}
-            <a href="{% url 'similarity:download' report.id %}" class="text-[#E8732A] hover:text-[#F28C38] hover:underline font-semibold">
+            <a href="{% url 'similarity:download' report.id %}" class="text-[#C2410C] dark:text-[#E8732A] hover:text-[#C2410C] dark:hover:text-[#F28C38] hover:underline font-semibold">
               {% trans "Download Report" %}
             </a>
           {% endif %}
           {% if can_review %}
             <form method="post" action="{% url 'similarity:trigger' report.deliverable_version_id %}">
               {% csrf_token %}
-              <button type="submit" class="text-[#A8A095] hover:text-[#F5F0E8] hover:underline cursor-pointer">{% trans "Re-check" %}</button>
+              <button type="submit" class="text-[#5C554D] dark:text-[#A8A095] hover:text-[#181512] dark:hover:text-[#F5F0E8] hover:underline cursor-pointer">{% trans "Re-check" %}</button>
             </form>
           {% endif %}
         </div>
@@ -71,11 +71,11 @@
         {% if can_review %}
           <form method="post" action="{% url 'similarity:review' report.id %}" class="flex flex-wrap items-center gap-2">
             {% csrf_token %}
-            <select name="decision" class="px-3 py-1.5 border border-[#2E2A26] rounded-xl text-xs bg-[#121212] text-[#F5F0E8]">
+            <select name="decision" class="px-3 py-1.5 border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-xs bg-[#FAF6EE] dark:bg-[#121212] text-[#181512] dark:text-[#F5F0E8]">
               <option value="cleared">{% trans "Clear Submission" %}</option>
               <option value="confirmed_plagiarism">{% trans "Confirm Plagiarism" %}</option>
             </select>
-            <input type="text" name="notes" value="{{ report.review_notes }}" placeholder="{% trans 'Review notes...' %}" class="px-3 py-1.5 border border-[#2E2A26] bg-[#121212] text-[#F5F0E8] placeholder:text-[#736C62] rounded-xl text-xs w-48">
+            <input type="text" name="notes" value="{{ report.review_notes }}" placeholder="{% trans 'Review notes...' %}" class="px-3 py-1.5 border border-[#D5C7B5] dark:border-[#2E2A26] bg-[#FAF6EE] dark:bg-[#121212] text-[#181512] dark:text-[#F5F0E8] placeholder:text-[#5C554D] dark:placeholder:text-[#736C62] rounded-xl text-xs w-48">
             <button type="submit" class="px-4 py-1.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] text-xs font-bold rounded-full cursor-pointer">
               {% trans "Save Decision" %}
             </button>
@@ -84,7 +84,7 @@
       </div>
     </div>
   {% empty %}
-    <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-8 text-center text-sm text-[#736C62]">
+    <div class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-8 text-center text-sm text-[#5C554D] dark:text-[#736C62]">
       {% trans "No similarity reports match the current filter." %}
     </div>
   {% endfor %}

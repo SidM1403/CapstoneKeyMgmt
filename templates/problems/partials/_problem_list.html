@@ -29,7 +29,7 @@
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-3 pb-3 border-b border-[#E2D7C7] dark:border-[#2A2724]">
               <h2 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8] leading-snug">
-                <a href="{% url 'problems:detail' pk=problem.pk %}" class="hover:text-[#E8732A] transition-colors">{{ problem.title }}</a>
+                <a href="{% url 'problems:detail' pk=problem.pk %}" class="hover:text-[#C2410C] dark:hover:text-[#E8732A] transition-colors">{{ problem.title }}</a>
               </h2>
               {% include "components/_status_badge.html" with status=problem.status %}
             </div>
@@ -75,7 +75,7 @@
             {% for problem in problems %}
               <tr class="hover:bg-[#FAF6EE] dark:hover:bg-[#24211F]/50 transition-colors">
                 <td class="p-3.5 sm:px-4 font-semibold text-[#181512] dark:text-[#F5F0E8]">
-                  <a href="{% url 'problems:detail' pk=problem.pk %}" class="hover:text-[#E8732A] transition-colors">{{ problem.title }}</a>
+                  <a href="{% url 'problems:detail' pk=problem.pk %}" class="hover:text-[#C2410C] dark:hover:text-[#E8732A] transition-colors">{{ problem.title }}</a>
                   {% if problem.is_sponsored %}
                     <span class="ml-2 text-[10px] font-mono font-semibold text-[#D95F18] dark:text-[#E8732A] bg-[#E8732A]/10 border border-[#E8732A]/25 px-2 py-0.5 rounded-full">Sponsored</span>
                   {% endif %}

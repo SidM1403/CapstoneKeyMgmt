@@ -4,9 +4,9 @@
 {% block title %}{% trans "Create Sponsorship Agreement · CapStoneMgmt" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-xl bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40">
-  <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Sponsor Portal" %}</span>
-  <h1 class="font-serif text-2xl font-semibold text-[#F5F0E8] mt-1 mb-5">{% trans "Create Sponsorship Agreement" %}</h1>
+<div class="max-w-xl bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40">
+  <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#C2410C] dark:text-[#E8732A]">{% trans "Sponsor Portal" %}</span>
+  <h1 class="font-serif text-2xl font-semibold text-[#181512] dark:text-[#F5F0E8] mt-1 mb-5">{% trans "Create Sponsorship Agreement" %}</h1>
   <form method="post" enctype="multipart/form-data" class="space-y-4">
     {% csrf_token %}
     {{ form.as_p }}

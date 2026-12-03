@@ -2,13 +2,13 @@
 <div id="pending-invitations-box" class="space-y-3">
   {% if pending_invitations %}
     <div class="bg-[#E8732A]/10 border border-[#E8732A]/30 rounded-2xl p-5 space-y-3">
-      <h2 class="font-serif text-base font-semibold text-[#F5F0E8]">{% trans "Pending Team Invitations" %}</h2>
+      <h2 class="font-serif text-base font-semibold text-[#181512] dark:text-[#F5F0E8]">{% trans "Pending Team Invitations" %}</h2>
       {% for inv in pending_invitations %}
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-[#1A1918] border border-[#2E2A26] rounded-xl p-4 text-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-[#1A1918] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl p-4 text-sm">
           <div>
-            <span class="font-semibold text-[#F5F0E8]">{{ inv.team.name }}</span>
-            <span class="text-[#A8A095] font-mono text-xs ml-1">({{ inv.team.academic_year }})</span>
-            <div class="text-xs text-[#A8A095] mt-0.5">
+            <span class="font-semibold text-[#181512] dark:text-[#F5F0E8]">{{ inv.team.name }}</span>
+            <span class="text-[#5C554D] dark:text-[#A8A095] font-mono text-xs ml-1">({{ inv.team.academic_year }})</span>
+            <div class="text-xs text-[#5C554D] dark:text-[#A8A095] mt-0.5">
               {% trans "Invited by:" %} {{ inv.invited_by.get_full_name|default:inv.invited_by.username }}
             </div>
           </div>
@@ -27,7 +27,7 @@
                   hx-swap="outerHTML">
               {% csrf_token %}
               <input type="hidden" name="action" value="decline">
-              <button type="submit" class="px-4 py-1.5 border border-[#2E2A26] bg-[#1E1C1A] hover:border-[#EF5350]/50 text-[#D6CFC4] text-xs font-medium rounded-full transition-colors cursor-pointer">
+              <button type="submit" class="px-4 py-1.5 border border-[#D5C7B5] dark:border-[#2E2A26] bg-[#F3ECE1] dark:bg-[#1E1C1A] hover:border-[#EF5350]/50 text-[#443E37] dark:text-[#D6CFC4] text-xs font-medium rounded-full transition-colors cursor-pointer">
                 {% trans "Decline" %}
               </button>
             </form>

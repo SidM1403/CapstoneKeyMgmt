@@ -5,29 +5,29 @@
 
 {% block content %}
 <div class="space-y-6">
-  <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 space-y-4 shadow-xl shadow-black/40">
+  <div class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 sm:p-8 space-y-4 shadow-xl shadow-black/40">
     <div class="flex flex-wrap justify-between items-start gap-3">
       <div>
-        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-[#F5F0E8]">{{ entry.allocation.problem_statement.title }}</h1>
-        <p class="text-xs font-mono text-[#A8A095] mt-2">{{ entry.allocation.team.name }} &middot; {{ entry.allocation.problem_statement.department }} &middot; {{ entry.allocation.academic_year }}</p>
+        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8]">{{ entry.allocation.problem_statement.title }}</h1>
+        <p class="text-xs font-mono text-[#5C554D] dark:text-[#A8A095] mt-2">{{ entry.allocation.team.name }} &middot; {{ entry.allocation.problem_statement.department }} &middot; {{ entry.allocation.academic_year }}</p>
       </div>
-      <a href="{% url 'archive:list' %}" class="text-xs sm:text-sm font-semibold text-[#E8732A] hover:text-[#F28C38] hover:underline">&larr; {% trans "Back to Archive" %}</a>
+      <a href="{% url 'archive:list' %}" class="text-xs sm:text-sm font-semibold text-[#C2410C] dark:text-[#E8732A] hover:text-[#C2410C] dark:hover:text-[#F28C38] hover:underline">&larr; {% trans "Back to Archive" %}</a>
     </div>
-    <p class="text-sm text-[#D6CFC4] whitespace-pre-line leading-relaxed">{{ entry.abstract }}</p>
+    <p class="text-sm text-[#443E37] dark:text-[#D6CFC4] whitespace-pre-line leading-relaxed">{{ entry.abstract }}</p>
     {% if entry.keywords %}
       <div class="flex flex-wrap gap-2 pt-2">
-        {% for kw in entry.keywords %}<span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#24211F] border border-[#2E2A26] text-[#A8A095]">{{ kw }}</span>{% endfor %}
+        {% for kw in entry.keywords %}<span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#EFE7DA] dark:bg-[#24211F] border border-[#D5C7B5] dark:border-[#2E2A26] text-[#5C554D] dark:text-[#A8A095]">{{ kw }}</span>{% endfor %}
       </div>
     {% endif %}
     {% if entry.repository_url %}
-      <p class="text-sm pt-2"><span class="font-medium text-[#A8A095]">{% trans "Repository:" %}</span> <a href="{{ entry.repository_url }}" class="text-[#E8732A] hover:text-[#F28C38] hover:underline font-mono text-xs">{{ entry.repository_url }}</a></p>
+      <p class="text-sm pt-2"><span class="font-medium text-[#5C554D] dark:text-[#A8A095]">{% trans "Repository:" %}</span> <a href="{{ entry.repository_url }}" class="text-[#C2410C] dark:text-[#E8732A] hover:text-[#C2410C] dark:hover:text-[#F28C38] hover:underline font-mono text-xs">{{ entry.repository_url }}</a></p>
     {% endif %}
   </div>
 
   {% if can_govern and perm_form %}
-    <form method="post" action="{% url 'archive:permission' entry.id %}" class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 space-y-4 shadow-xl shadow-black/40">
+    <form method="post" action="{% url 'archive:permission' entry.id %}" class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 space-y-4 shadow-xl shadow-black/40">
       {% csrf_token %}
-      <h2 class="font-serif text-lg font-semibold text-[#F5F0E8]">{% trans "Public Showcase Governance" %}</h2>
+      <h2 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8]">{% trans "Public Showcase Governance" %}</h2>
       {{ perm_form.as_p }}
       <button type="submit" class="px-6 py-2.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] rounded-full text-sm font-bold transition-colors cursor-pointer">{% trans "Update Showcase Policy" %}</button>
     </form>

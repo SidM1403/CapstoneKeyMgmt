@@ -4,18 +4,18 @@
 {% block title %}{% trans "Apply Milestone Template · Keystone" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-xl bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40 space-y-6">
+<div class="max-w-xl bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40 space-y-6">
   <div class="space-y-1.5">
-    <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-[#2E2A26] bg-[#161514] text-[11px] font-mono text-[#A8A095]">
+    <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-[#D5C7B5] dark:border-[#2E2A26] bg-white dark:bg-[#161514] text-[11px] font-mono text-[#5C554D] dark:text-[#A8A095]">
       <span class="h-1.5 w-1.5 rounded-full bg-[#E8732A]"></span>
-      <span class="font-semibold text-[#F5F0E8]">Keystone</span>
-      <span class="text-[#3D3833]">/</span>
-      <span class="text-[#E8732A]">{% trans "Milestones" %}</span>
+      <span class="font-semibold text-[#181512] dark:text-[#F5F0E8]">Keystone</span>
+      <span class="text-[#C2B39F] dark:text-[#3D3833]">/</span>
+      <span class="text-[#C2410C] dark:text-[#E8732A]">{% trans "Milestones" %}</span>
     </div>
-    <h1 class="font-serif text-2xl font-semibold tracking-tight text-[#F5F0E8]">
+    <h1 class="font-serif text-2xl font-semibold tracking-tight text-[#181512] dark:text-[#F5F0E8]">
       {% trans "Apply Programme Milestone Template" %}
     </h1>
-    <p class="text-xs text-[#A8A095]">
+    <p class="text-xs text-[#5C554D] dark:text-[#A8A095]">
       {% trans "Populate standard milestone checkpoints, weightages, and deliverable schedules for an allocated team." %}
     </p>
   </div>
@@ -24,7 +24,7 @@
     {% csrf_token %}
     {% for field in form %}
       <div class="space-y-1.5">
-        <label for="{{ field.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4]">{{ field.label }}</label>
+        <label for="{{ field.id_for_label }}" class="block text-xs font-medium text-[#443E37] dark:text-[#D6CFC4]">{{ field.label }}</label>
         {{ field }}
         {% if field.errors %}<p class="text-xs font-semibold text-[#FCA5A5] mt-1">{{ field.errors.0 }}</p>{% endif %}
       </div>
@@ -33,7 +33,7 @@
       <button type="submit" class="px-6 py-2.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] text-xs sm:text-sm font-bold rounded-full shadow-lg shadow-[#E8732A]/20 transition-all cursor-pointer">
         {% trans "Generate Milestones" %} &rarr;
       </button>
-      <a href="{% url 'milestones:board' %}" class="px-5 py-2.5 border border-[#2E2A26] bg-[#1E1C1A] hover:border-[#E8732A]/60 text-[#D6CFC4] text-xs sm:text-sm font-medium rounded-full transition-all">
+      <a href="{% url 'milestones:board' %}" class="px-5 py-2.5 border border-[#D5C7B5] dark:border-[#2E2A26] bg-[#F3ECE1] dark:bg-[#1E1C1A] hover:border-[#E8732A]/60 text-[#443E37] dark:text-[#D6CFC4] text-xs sm:text-sm font-medium rounded-full transition-all">
         {% trans "Cancel" %}
       </a>
     </div>

@@ -4,54 +4,54 @@
 {% block title %}{% trans "My Profile · CapStoneMgmt" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-xl bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40">
+<div class="max-w-xl bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40">
   <div class="mb-6">
-    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Account" %}</span>
-    <h1 class="font-serif text-2xl font-semibold text-[#F5F0E8] mt-1">{% trans "My Profile" %}</h1>
+    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#C2410C] dark:text-[#E8732A]">{% trans "Account" %}</span>
+    <h1 class="font-serif text-2xl font-semibold text-[#181512] dark:text-[#F5F0E8] mt-1">{% trans "My Profile" %}</h1>
   </div>
   <form method="post" class="space-y-4">
     {% csrf_token %}
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
-        <label for="{{ form.first_name.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4] mb-1.5">
+        <label for="{{ form.first_name.id_for_label }}" class="block text-xs font-medium text-[#443E37] dark:text-[#D6CFC4] mb-1.5">
           {% trans "First Name" %}
         </label>
         <input type="text" name="first_name" id="{{ form.first_name.id_for_label }}"
                value="{{ form.first_name.value|default:'' }}"
-               class="w-full px-3.5 py-2.5 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E8732A] transition-colors">
+               class="w-full px-3.5 py-2.5 bg-[#FAF6EE] dark:bg-[#121212] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] focus:outline-none focus:border-[#E8732A] transition-colors">
       </div>
       <div>
-        <label for="{{ form.last_name.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4] mb-1.5">
+        <label for="{{ form.last_name.id_for_label }}" class="block text-xs font-medium text-[#443E37] dark:text-[#D6CFC4] mb-1.5">
           {% trans "Last Name" %}
         </label>
         <input type="text" name="last_name" id="{{ form.last_name.id_for_label }}"
                value="{{ form.last_name.value|default:'' }}"
-               class="w-full px-3.5 py-2.5 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E8732A] transition-colors">
+               class="w-full px-3.5 py-2.5 bg-[#FAF6EE] dark:bg-[#121212] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] focus:outline-none focus:border-[#E8732A] transition-colors">
       </div>
     </div>
     <div>
-      <label for="{{ form.phone.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4] mb-1.5">
+      <label for="{{ form.phone.id_for_label }}" class="block text-xs font-medium text-[#443E37] dark:text-[#D6CFC4] mb-1.5">
         {% trans "Phone" %}
       </label>
       <input type="text" name="phone" id="{{ form.phone.id_for_label }}"
              value="{{ form.phone.value|default:'' }}"
-             class="w-full px-3.5 py-2.5 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E8732A] transition-colors">
+             class="w-full px-3.5 py-2.5 bg-[#FAF6EE] dark:bg-[#121212] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] focus:outline-none focus:border-[#E8732A] transition-colors">
     </div>
     <div>
-      <label for="{{ form.department.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4] mb-1.5">
+      <label for="{{ form.department.id_for_label }}" class="block text-xs font-medium text-[#443E37] dark:text-[#D6CFC4] mb-1.5">
         {% trans "Department" %}
       </label>
       <input type="text" name="department" id="{{ form.department.id_for_label }}"
              value="{{ form.department.value|default:'' }}"
-             class="w-full px-3.5 py-2.5 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E8732A] transition-colors">
+             class="w-full px-3.5 py-2.5 bg-[#FAF6EE] dark:bg-[#121212] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] focus:outline-none focus:border-[#E8732A] transition-colors">
     </div>
     <div>
-      <label for="{{ form.expertise_areas.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4] mb-1.5">
+      <label for="{{ form.expertise_areas.id_for_label }}" class="block text-xs font-medium text-[#443E37] dark:text-[#D6CFC4] mb-1.5">
         {% trans "Expertise / Skill Tags (comma-separated)" %}
       </label>
       <input type="text" name="expertise_areas" id="{{ form.expertise_areas.id_for_label }}"
              value="{{ form.expertise_areas.value|default:'' }}"
-             class="w-full px-3.5 py-2.5 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E8732A] transition-colors">
+             class="w-full px-3.5 py-2.5 bg-[#FAF6EE] dark:bg-[#121212] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] focus:outline-none focus:border-[#E8732A] transition-colors">
     </div>
     <div class="pt-2">
       <button type="submit" class="px-6 py-2.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] text-sm font-bold rounded-full shadow-lg shadow-[#E8732A]/20 transition-all cursor-pointer">

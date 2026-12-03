@@ -6,18 +6,18 @@
 {% block content %}
 <div class="space-y-6">
   <div>
-    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Governance" %}</span>
-    <h1 class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1">{% trans "Sponsor Verification & Payment Tracking" %}</h1>
+    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#C2410C] dark:text-[#E8732A]">{% trans "Governance" %}</span>
+    <h1 class="font-serif text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8] mt-1">{% trans "Sponsor Verification & Payment Tracking" %}</h1>
   </div>
 
-  <section class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40">
-    <h2 class="font-serif text-lg font-semibold text-[#F5F0E8] mb-3">{% trans "Registered Sponsors" %}</h2>
-    <div class="divide-y divide-[#24211F]">
+  <section class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40">
+    <h2 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8] mb-3">{% trans "Registered Sponsors" %}</h2>
+    <div class="divide-y divide-[#E2D7C7] dark:divide-[#24211F]">
       {% for sp in sponsors %}
         <div class="py-3.5 flex items-center justify-between gap-3">
           <div>
-            <p class="font-semibold text-sm text-[#F5F0E8]">{{ sp.company_name }}</p>
-            <p class="text-xs font-mono text-[#A8A095] mt-0.5">{{ sp.industry }} &middot; {{ sp.contact_person.username }}</p>
+            <p class="font-semibold text-sm text-[#181512] dark:text-[#F5F0E8]">{{ sp.company_name }}</p>
+            <p class="text-xs font-mono text-[#5C554D] dark:text-[#A8A095] mt-0.5">{{ sp.industry }} &middot; {{ sp.contact_person.username }}</p>
           </div>
           <form method="post" action="{% url 'sponsors:verify' pk=sp.pk %}">
             {% csrf_token %}
@@ -28,19 +28,19 @@
           </form>
         </div>
       {% empty %}
-        <p class="text-sm text-[#736C62]">{% trans "No sponsors registered yet." %}</p>
+        <p class="text-sm text-[#5C554D] dark:text-[#736C62]">{% trans "No sponsors registered yet." %}</p>
       {% endfor %}
     </div>
   </section>
 
-  <section class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40">
-    <h2 class="font-serif text-lg font-semibold text-[#F5F0E8] mb-3">{% trans "Payment Milestones" %}</h2>
-    <div class="divide-y divide-[#24211F]">
+  <section class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40">
+    <h2 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8] mb-3">{% trans "Payment Milestones" %}</h2>
+    <div class="divide-y divide-[#E2D7C7] dark:divide-[#24211F]">
       {% for m in milestones %}
         <div class="py-3.5 flex items-center justify-between gap-3">
           <div>
-            <p class="font-semibold text-sm text-[#F5F0E8]">{{ m.title }} — <span class="text-[#E8732A] font-mono">{{ m.amount }}</span></p>
-            <p class="text-xs font-mono text-[#A8A095] mt-0.5">{{ m.agreement.sponsor.company_name }} &middot; {% trans "Due" %} {{ m.due_date }}</p>
+            <p class="font-semibold text-sm text-[#181512] dark:text-[#F5F0E8]">{{ m.title }} — <span class="text-[#C2410C] dark:text-[#E8732A] font-mono">{{ m.amount }}</span></p>
+            <p class="text-xs font-mono text-[#5C554D] dark:text-[#A8A095] mt-0.5">{{ m.agreement.sponsor.company_name }} &middot; {% trans "Due" %} {{ m.due_date }}</p>
           </div>
           {% if m.is_paid %}
             {% include "components/_status_badge.html" with status="completed" label="Paid" %}
@@ -52,7 +52,7 @@
           {% endif %}
         </div>
       {% empty %}
-        <p class="text-sm text-[#736C62]">{% trans "No payment milestones found." %}</p>
+        <p class="text-sm text-[#5C554D] dark:text-[#736C62]">{% trans "No payment milestones found." %}</p>
       {% endfor %}
     </div>
   </section>

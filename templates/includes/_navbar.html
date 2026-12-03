@@ -18,10 +18,10 @@
           </div>
           <div class="flex flex-col">
             <div class="flex items-center gap-1.5">
-              <span class="text-lg font-serif font-semibold tracking-tight text-[#181512] dark:text-[#F5F0E8] group-hover:text-[#E8732A] transition-colors leading-tight">Keystone</span>
-              <span class="inline-flex items-center text-[10px] font-mono font-bold text-[#E8732A] bg-[#E8732A]/15 border border-[#E8732A]/30 px-1.5 py-0.2 rounded">LPU</span>
+              <span class="text-lg font-serif font-semibold tracking-tight text-[#181512] dark:text-[#F5F0E8] group-hover:text-[#C2410C] dark:group-hover:text-[#E8732A] transition-colors leading-tight">Keystone</span>
+              <span class="inline-flex items-center text-[10px] font-mono font-bold text-[#C2410C] dark:text-[#E8732A] bg-[#E8732A]/15 border border-[#E8732A]/30 px-1.5 py-0.2 rounded">LPU</span>
             </div>
-            <span class="hidden sm:block text-[9px] font-mono tracking-wider text-[#A8A095] dark:text-[#8C8275] leading-none uppercase">Lovely Professional University</span>
+            <span class="hidden sm:block text-[9px] font-mono tracking-wider text-[#5C554D] dark:text-[#A8A095] dark:text-[#8C8275] leading-none uppercase">Lovely Professional University</span>
           </div>
         </a>
 
@@ -52,7 +52,7 @@
                 @click="commandOpen = true; $nextTick(() => $refs.commandInput && $refs.commandInput.focus())"
                 class="px-3 py-1.5 text-xs rounded-full border border-[#D5C7B5] dark:border-[#2E2A26] bg-white dark:bg-[#1E1C1A] hover:border-[#E8732A]/60 text-[#5C554D] dark:text-[#A8A095] hover:text-[#181512] dark:hover:text-[#F5F0E8] transition-all inline-flex items-center gap-2 cursor-pointer group"
                 title="{% trans 'Quick Command Search (⌘K or Ctrl+K)' %}">
-          <svg class="h-3.5 w-3.5 text-[#E8732A] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="h-3.5 w-3.5 text-[#C2410C] dark:text-[#E8732A] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
           <span class="font-medium">{% trans "Search..." %}</span>
@@ -63,7 +63,7 @@
           {% csrf_token %}
           <label for="lang-select" class="sr-only">{% trans "Language" %}</label>
           <div class="relative inline-flex items-center">
-            <svg class="h-3.5 w-3.5 text-[#736C62] absolute left-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="h-3.5 w-3.5 text-[#5C554D] dark:text-[#736C62] absolute left-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" stroke-width="1.8"/>
               <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke-width="1.8"/>
             </svg>
@@ -81,10 +81,10 @@
         <!-- Light / Dark Mode Toggle -->
         <button type="button"
                 onclick="window.keystoneToggleTheme()"
-                class="p-2 rounded-full border border-[#D5C7B5] dark:border-[#2E2A26] bg-white dark:bg-[#1E1C1A] text-[#5C554D] dark:text-[#A8A095] hover:text-[#E8732A] hover:border-[#E8732A]/60 transition-all cursor-pointer"
+                class="p-2 rounded-full border border-[#D5C7B5] dark:border-[#2E2A26] bg-white dark:bg-[#1E1C1A] text-[#5C554D] dark:text-[#A8A095] hover:text-[#C2410C] dark:hover:text-[#E8732A] hover:border-[#E8732A]/60 transition-all cursor-pointer"
                 title="{% trans 'Toggle light or dark theme' %}"
                 aria-label="{% trans 'Toggle light or dark theme' %}">
-          <svg x-show="isDark" class="h-4 w-4 text-[#F28C38]" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-cloak>
+          <svg x-show="isDark" class="h-4 w-4 text-[#C2410C] dark:text-[#F28C38]" fill="none" stroke="currentColor" viewBox="0 0 24 24" x-cloak>
             <circle cx="12" cy="12" r="4" stroke-width="2"/>
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14l-1.41 1.41"/>
           </svg>
@@ -104,7 +104,7 @@
               <span class="text-xs font-semibold text-[#181512] dark:text-[#F5F0E8] group-hover:text-[#D95F18] dark:group-hover:text-[#F28C38] transition-colors">
                 {{ user.first_name|default:user.username }}
               </span>
-              <svg class="h-3.5 w-3.5 text-[#736C62] group-hover:text-[#D6CFC4] transition-transform"
+              <svg class="h-3.5 w-3.5 text-[#5C554D] dark:text-[#736C62] group-hover:text-[#443E37] dark:group-hover:text-[#D6CFC4] transition-transform"
                    :class="userMenuOpen ? 'rotate-180' : ''"
                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -120,44 +120,44 @@
                  x-transition:leave="transition ease-in duration-80"
                  x-transition:leave-start="transform opacity-100 scale-100 translate-y-0"
                  x-transition:leave-end="transform opacity-0 scale-95 -translate-y-1"
-                 class="absolute right-0 mt-2 w-64 bg-[#1A1918]/95 backdrop-blur-xl rounded-2xl shadow-2xl shadow-black/70 border border-[#2E2A26] p-2 z-50">
+                 class="absolute right-0 mt-2 w-64 bg-white/95 dark:bg-[#1A1918]/95 backdrop-blur-xl rounded-2xl shadow-2xl shadow-black/15 dark:shadow-black/70 border border-[#D5C7B5] dark:border-[#2E2A26] p-2 z-50">
 
-              <div class="p-3 bg-[#22201E] rounded-xl border border-[#2E2A26] mb-1.5">
-                <p class="text-xs font-bold text-[#F5F0E8] leading-snug">{{ user.get_full_name|default:user.username }}</p>
+              <div class="p-3 bg-[#F3ECE1] dark:bg-[#22201E] rounded-xl border border-[#D5C7B5] dark:border-[#2E2A26] mb-1.5">
+                <p class="text-xs font-bold text-[#181512] dark:text-[#F5F0E8] leading-snug">{{ user.get_full_name|default:user.username }}</p>
                 <div class="flex items-center gap-1.5 mt-0.5">
                   <span class="h-1.5 w-1.5 rounded-full bg-[#4CAF50]"></span>
-                  <span class="text-[10px] font-mono font-semibold text-[#E8732A] uppercase">{{ user.role.name|default:user.department|default:"LPU Workspace" }}</span>
+                  <span class="text-[10px] font-mono font-semibold text-[#C2410C] dark:text-[#E8732A] uppercase">{{ user.role.name|default:user.department|default:"LPU Workspace" }}</span>
                 </div>
                 {% if user.email %}
-                  <p class="text-[10px] text-[#A8A095] truncate mt-0.5">{{ user.email }}</p>
+                  <p class="text-[10px] text-[#5C554D] dark:text-[#A8A095] truncate mt-0.5">{{ user.email }}</p>
                 {% endif %}
               </div>
 
-              <div class="space-y-0.5 text-xs font-medium text-[#D6CFC4]">
+              <div class="space-y-0.5 text-xs font-medium text-[#443E37] dark:text-[#D6CFC4]">
                 <a href="{% url 'accounts:dashboard' %}"
-                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#24211F] hover:text-[#E8732A] transition-colors">
-                  <svg class="h-4 w-4 text-[#E8732A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] transition-colors">
+                  <svg class="h-4 w-4 text-[#C2410C] dark:text-[#E8732A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                   </svg>
                   <span>{% trans "Workspace Dashboard" %}</span>
                 </a>
                 <a href="{% url 'accounts:profile' %}"
-                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#24211F] hover:text-[#E8732A] transition-colors">
-                  <svg class="h-4 w-4 text-[#E8732A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] transition-colors">
+                  <svg class="h-4 w-4 text-[#C2410C] dark:text-[#E8732A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                   </svg>
                   <span>{% trans "My Profile" %}</span>
                 </a>
                 <a href="{% url 'home' %}"
-                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#24211F] hover:text-[#E8732A] transition-colors">
-                  <svg class="h-4 w-4 text-[#736C62]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                   class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] transition-colors">
+                  <svg class="h-4 w-4 text-[#5C554D] dark:text-[#736C62]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
                   </svg>
                   <span>{% trans "Public Portal" %}</span>
                 </a>
               </div>
 
-              <div class="pt-1 mt-1 border-t border-[#2A2724]">
+              <div class="pt-1 mt-1 border-t border-[#E2D7C7] dark:border-[#2A2724]">
                 <form action="{% url 'accounts:logout' %}" method="post">
                   {% csrf_token %}
                   <button type="submit"
@@ -185,7 +185,7 @@
 
       <!-- Mobile Hamburger Button -->
       <button type="button"
-              class="md:hidden p-2 rounded-xl text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#E8732A] transition-colors"
+              class="md:hidden p-2 rounded-xl text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] transition-colors"
               @click="mobileOpen = !mobileOpen"
               :aria-expanded="mobileOpen.toString()"
               aria-label="{% trans 'Toggle menu' %}">
@@ -196,46 +196,46 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div class="md:hidden pb-5 pt-3 border-t border-[#2A2724]" x-show="mobileOpen" x-cloak>
+    <div class="md:hidden pb-5 pt-3 border-t border-[#E2D7C7] dark:border-[#2A2724]" x-show="mobileOpen" x-cloak>
       <div class="flex flex-col gap-1.5">
-        <div class="flex items-center justify-between px-3 py-2 bg-[#1E1C1A] rounded-xl mb-1 border border-[#2E2A26]">
-          <span class="text-xs font-medium text-[#A8A095]">{% trans "Theme" %}</span>
+        <div class="flex items-center justify-between px-3 py-2 bg-[#F3ECE1] dark:bg-[#1E1C1A] rounded-xl mb-1 border border-[#D5C7B5] dark:border-[#2E2A26]">
+          <span class="text-xs font-medium text-[#5C554D] dark:text-[#A8A095]">{% trans "Theme" %}</span>
           <button type="button"
                   onclick="window.keystoneToggleTheme()"
-                  class="px-2.5 py-1 rounded-full border border-[#2E2A26] text-xs font-semibold text-[#F5F0E8] cursor-pointer">
+                  class="px-2.5 py-1 rounded-full border border-[#D5C7B5] dark:border-[#2E2A26] text-xs font-semibold text-[#181512] dark:text-[#F5F0E8] cursor-pointer">
             <span x-show="isDark" x-cloak>Light Mode</span>
             <span x-show="!isDark" x-cloak>Dark Mode</span>
           </button>
         </div>
         {% if user.is_authenticated %}
-          <div class="p-3 bg-[#1E1C1A] rounded-2xl border border-[#2E2A26] mb-2">
+          <div class="p-3 bg-[#F3ECE1] dark:bg-[#1E1C1A] rounded-2xl border border-[#D5C7B5] dark:border-[#2E2A26] mb-2">
             <div class="flex items-center gap-2.5">
               <div class="h-8 w-8 rounded-full bg-gradient-to-br from-[#E8732A] to-[#D45E17] text-[#121212] font-bold text-xs flex items-center justify-center">
                 {{ user.first_name|default:user.username|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}
               </div>
               <div>
-                <p class="text-sm font-bold text-[#F5F0E8]">{{ user.get_full_name|default:user.username }}</p>
-                <p class="text-xs font-mono text-[#E8732A] font-medium">{{ user.role.name|default:user.department|default:"LPU Workspace" }}</p>
+                <p class="text-sm font-bold text-[#181512] dark:text-[#F5F0E8]">{{ user.get_full_name|default:user.username }}</p>
+                <p class="text-xs font-mono text-[#C2410C] dark:text-[#E8732A] font-medium">{{ user.role.name|default:user.department|default:"LPU Workspace" }}</p>
               </div>
             </div>
           </div>
-          <a href="{% url 'accounts:dashboard' %}" class="px-3 py-2 text-sm font-medium text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Dashboard" %}</a>
-          <a href="{% url 'problems:list' %}" class="px-3 py-2 text-sm font-medium text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Problem Marketplace" %}</a>
-          <a href="{% url 'allocations:list' %}" class="px-3 py-2 text-sm font-medium text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Allocations" %}</a>
-          <a href="{% url 'teams:dashboard' %}" class="px-3 py-2 text-sm font-medium text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Teams" %}</a>
-          <a href="{% url 'milestones:board' %}" class="px-3 py-2 text-sm font-medium text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Milestones" %}</a>
-          <a href="{% url 'showcase:list' %}" class="px-3 py-2 text-sm font-medium text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Public Showcase" %}</a>
-          <a href="{% url 'accounts:profile' %}" class="px-3 py-2 text-sm font-medium text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#E8732A] rounded-xl transition-colors">{% trans "My Profile" %}</a>
-          <form action="{% url 'accounts:logout' %}" method="post" class="mt-2 pt-2 border-t border-[#2A2724]">
+          <a href="{% url 'accounts:dashboard' %}" class="px-3 py-2 text-sm font-medium text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Dashboard" %}</a>
+          <a href="{% url 'problems:list' %}" class="px-3 py-2 text-sm font-medium text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Problem Marketplace" %}</a>
+          <a href="{% url 'allocations:list' %}" class="px-3 py-2 text-sm font-medium text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Allocations" %}</a>
+          <a href="{% url 'teams:dashboard' %}" class="px-3 py-2 text-sm font-medium text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Teams" %}</a>
+          <a href="{% url 'milestones:board' %}" class="px-3 py-2 text-sm font-medium text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Milestones" %}</a>
+          <a href="{% url 'showcase:list' %}" class="px-3 py-2 text-sm font-medium text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Public Showcase" %}</a>
+          <a href="{% url 'accounts:profile' %}" class="px-3 py-2 text-sm font-medium text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] rounded-xl transition-colors">{% trans "My Profile" %}</a>
+          <form action="{% url 'accounts:logout' %}" method="post" class="mt-2 pt-2 border-t border-[#E2D7C7] dark:border-[#2A2724]">
             {% csrf_token %}
             <button type="submit" class="w-full text-left px-3 py-2 text-sm font-semibold text-[#EF5350] hover:bg-[#EF5350]/10 rounded-xl transition-colors">
               {% trans "Sign Out" %}
             </button>
           </form>
         {% else %}
-          <a href="{% url 'problems:list' %}" class="px-3 py-2 text-sm font-medium text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Problem Marketplace" %}</a>
-          <a href="{% url 'allocations:list' %}" class="px-3 py-2 text-sm font-medium text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Allocations" %}</a>
-          <a href="{% url 'showcase:list' %}" class="px-3 py-2 text-sm font-medium text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Public Showcase" %}</a>
+          <a href="{% url 'problems:list' %}" class="px-3 py-2 text-sm font-medium text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Problem Marketplace" %}</a>
+          <a href="{% url 'allocations:list' %}" class="px-3 py-2 text-sm font-medium text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Allocations" %}</a>
+          <a href="{% url 'showcase:list' %}" class="px-3 py-2 text-sm font-medium text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#C2410C] dark:hover:text-[#E8732A] rounded-xl transition-colors">{% trans "Public Showcase" %}</a>
           <a href="{% url 'accounts:login' %}" class="mt-2 px-4 py-2.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] text-sm font-bold rounded-full text-center">{% trans "Sign In" %}</a>
         {% endif %}
       </div>

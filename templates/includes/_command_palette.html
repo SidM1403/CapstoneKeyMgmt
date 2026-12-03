@@ -24,140 +24,140 @@
        x-transition:leave="ease-in duration-150"
        x-transition:leave-start="opacity-100 scale-100 translate-y-0"
        x-transition:leave-end="opacity-0 scale-95 translate-y-2"
-       class="fixed inset-x-4 top-20 mx-auto max-w-xl transform overflow-hidden rounded-2xl bg-[#1A1918] shadow-2xl shadow-black/80 transition-all border border-[#2E2A26]">
+       class="fixed inset-x-4 top-20 mx-auto max-w-xl transform overflow-hidden rounded-2xl bg-white dark:bg-[#1A1918] shadow-2xl shadow-black/20 dark:shadow-black/80 transition-all border border-[#D5C7B5] dark:border-[#2E2A26]">
 
-    <div class="relative border-b border-[#2A2724]">
-      <svg class="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-[#E8732A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="relative border-b border-[#E2D7C7] dark:border-[#2A2724]">
+      <svg class="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-[#C2410C] dark:text-[#E8732A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
       </svg>
       <input type="text"
              x-ref="commandInput"
              x-model="search"
              id="command-title"
-             class="h-12 w-full border-0 bg-transparent pl-11 pr-20 text-sm text-[#F5F0E8] placeholder:text-[#736C62] focus:outline-none focus:ring-0"
+             class="h-12 w-full border-0 bg-transparent pl-11 pr-20 text-sm text-[#181512] dark:text-[#F5F0E8] placeholder:text-[#5C554D] dark:placeholder:text-[#736C62] focus:outline-none focus:ring-0"
              placeholder="{% trans 'Search problems, teams, milestones, or tools...' %}"
              @keydown.arrow-down.prevent
              @keydown.arrow-up.prevent>
       <div class="absolute right-3.5 top-3 flex items-center gap-1.5">
-        <kbd class="rounded border border-[#2E2A26] bg-[#121212] px-1.5 py-0.5 text-[10px] font-mono font-semibold text-[#A8A095]">ESC</kbd>
+        <kbd class="rounded border border-[#D5C7B5] dark:border-[#2E2A26] bg-[#FAF6EE] dark:bg-[#121212] px-1.5 py-0.5 text-[10px] font-mono font-semibold text-[#5C554D] dark:text-[#A8A095]">ESC</kbd>
       </div>
     </div>
 
     <div class="max-h-80 overflow-y-auto p-2 text-xs space-y-3">
       <div>
-        <p class="px-3 py-1 font-mono text-[10px] uppercase font-bold tracking-wider text-[#736C62]">
+        <p class="px-3 py-1 font-mono text-[10px] uppercase font-bold tracking-wider text-[#5C554D] dark:text-[#736C62]">
           {% trans "Core Workspace" %}
         </p>
         <div class="space-y-0.5">
           <a href="{% url 'accounts:dashboard' %}"
              x-show="!search || 'dashboard workspace home'.includes(search.toLowerCase())"
              @click="commandOpen = false"
-             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#F5F0E8] group transition-colors">
+             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#181512] dark:hover:text-[#F5F0E8] group transition-colors">
             <div class="flex items-center gap-2.5">
-              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#24211F] text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
+              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EFE7DA] dark:bg-[#24211F] text-[#5C554D] dark:text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
               </span>
               <span class="font-medium">{% trans "Workspace Dashboard" %}</span>
             </div>
-            <span class="text-[11px] font-mono text-[#736C62] group-hover:text-[#E8732A]">/accounts/dashboard/</span>
+            <span class="text-[11px] font-mono text-[#5C554D] dark:text-[#736C62] group-hover:text-[#C2410C] dark:group-hover:text-[#E8732A]">/accounts/dashboard/</span>
           </a>
 
           <a href="{% url 'problems:list' %}"
              x-show="!search || 'problems marketplace challenges grants'.includes(search.toLowerCase())"
              @click="commandOpen = false"
-             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#F5F0E8] group transition-colors">
+             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#181512] dark:hover:text-[#F5F0E8] group transition-colors">
             <div class="flex items-center gap-2.5">
-              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#24211F] text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
+              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EFE7DA] dark:bg-[#24211F] text-[#5C554D] dark:text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
               </span>
               <span class="font-medium">{% trans "Problem Marketplace" %}</span>
             </div>
-            <span class="text-[11px] font-mono text-[#736C62] group-hover:text-[#E8732A]">/problems/</span>
+            <span class="text-[11px] font-mono text-[#5C554D] dark:text-[#736C62] group-hover:text-[#C2410C] dark:group-hover:text-[#E8732A]">/problems/</span>
           </a>
 
           <a href="{% url 'teams:dashboard' %}"
              x-show="!search || 'teams formation roster peers'.includes(search.toLowerCase())"
              @click="commandOpen = false"
-             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#F5F0E8] group transition-colors">
+             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#181512] dark:hover:text-[#F5F0E8] group transition-colors">
             <div class="flex items-center gap-2.5">
-              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#24211F] text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
+              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EFE7DA] dark:bg-[#24211F] text-[#5C554D] dark:text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
               </span>
               <span class="font-medium">{% trans "Teams & Roster" %}</span>
             </div>
-            <span class="text-[11px] font-mono text-[#736C62] group-hover:text-[#E8732A]">/teams/</span>
+            <span class="text-[11px] font-mono text-[#5C554D] dark:text-[#736C62] group-hover:text-[#C2410C] dark:group-hover:text-[#E8732A]">/teams/</span>
           </a>
 
           <a href="{% url 'milestones:board' %}"
              x-show="!search || 'milestones deliverables prototype report'.includes(search.toLowerCase())"
              @click="commandOpen = false"
-             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#F5F0E8] group transition-colors">
+             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#181512] dark:hover:text-[#F5F0E8] group transition-colors">
             <div class="flex items-center gap-2.5">
-              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#24211F] text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
+              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EFE7DA] dark:bg-[#24211F] text-[#5C554D] dark:text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
               </span>
               <span class="font-medium">{% trans "Milestones Board" %}</span>
             </div>
-            <span class="text-[11px] font-mono text-[#736C62] group-hover:text-[#E8732A]">/milestones/</span>
+            <span class="text-[11px] font-mono text-[#5C554D] dark:text-[#736C62] group-hover:text-[#C2410C] dark:group-hover:text-[#E8732A]">/milestones/</span>
           </a>
         </div>
       </div>
 
       <div>
-        <p class="px-3 py-1 font-mono text-[10px] uppercase font-bold tracking-wider text-[#736C62]">
+        <p class="px-3 py-1 font-mono text-[10px] uppercase font-bold tracking-wider text-[#5C554D] dark:text-[#736C62]">
           {% trans "Quality & Showcase" %}
         </p>
         <div class="space-y-0.5">
           <a href="{% url 'showcase:list' %}"
              x-show="!search || 'showcase repository archive capstones'.includes(search.toLowerCase())"
              @click="commandOpen = false"
-             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#F5F0E8] group transition-colors">
+             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#181512] dark:hover:text-[#F5F0E8] group transition-colors">
             <div class="flex items-center gap-2.5">
-              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#24211F] text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
+              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EFE7DA] dark:bg-[#24211F] text-[#5C554D] dark:text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
               </span>
               <span class="font-medium">{% trans "Public Showcase" %}</span>
             </div>
-            <span class="text-[11px] font-mono text-[#736C62] group-hover:text-[#E8732A]">/showcase/</span>
+            <span class="text-[11px] font-mono text-[#5C554D] dark:text-[#736C62] group-hover:text-[#C2410C] dark:group-hover:text-[#E8732A]">/showcase/</span>
           </a>
 
           <a href="{% url 'similarity:queue' %}"
              x-show="!search || 'similarity report plagiarism coordinator queue'.includes(search.toLowerCase())"
              @click="commandOpen = false"
-             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#F5F0E8] group transition-colors">
+             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#181512] dark:hover:text-[#F5F0E8] group transition-colors">
             <div class="flex items-center gap-2.5">
-              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#24211F] text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
+              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EFE7DA] dark:bg-[#24211F] text-[#5C554D] dark:text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
               </span>
               <span class="font-medium">{% trans "Similarity Review Queue" %}</span>
             </div>
-            <span class="text-[11px] font-mono text-[#736C62] group-hover:text-[#E8732A]">/similarity/</span>
+            <span class="text-[11px] font-mono text-[#5C554D] dark:text-[#736C62] group-hover:text-[#C2410C] dark:group-hover:text-[#E8732A]">/similarity/</span>
           </a>
 
           <a href="{% url 'accounts:privacy' %}"
              x-show="!search || 'privacy consent dpdp act data export'.includes(search.toLowerCase())"
              @click="commandOpen = false"
-             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#D6CFC4] hover:bg-[#24211F] hover:text-[#F5F0E8] group transition-colors">
+             class="flex items-center justify-between rounded-xl px-3 py-2 text-[#443E37] dark:text-[#D6CFC4] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] hover:text-[#181512] dark:hover:text-[#F5F0E8] group transition-colors">
             <div class="flex items-center gap-2.5">
-              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#24211F] text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
+              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EFE7DA] dark:bg-[#24211F] text-[#5C554D] dark:text-[#A8A095] group-hover:bg-[#E8732A] group-hover:text-[#121212] transition-colors">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
               </span>
               <span class="font-medium">{% trans "Privacy & Consent (DPDP Act)" %}</span>
             </div>
-            <span class="text-[11px] font-mono text-[#736C62] group-hover:text-[#E8732A]">/accounts/privacy/</span>
+            <span class="text-[11px] font-mono text-[#5C554D] dark:text-[#736C62] group-hover:text-[#C2410C] dark:group-hover:text-[#E8732A]">/accounts/privacy/</span>
           </a>
         </div>
       </div>
     </div>
 
-    <div class="border-t border-[#2A2724] bg-[#151413] px-4 py-2.5 flex items-center justify-between text-[11px] text-[#736C62]">
+    <div class="border-t border-[#E2D7C7] dark:border-[#2A2724] bg-[#F3ECE1] dark:bg-[#151413] px-4 py-2.5 flex items-center justify-between text-[11px] text-[#5C554D] dark:text-[#736C62]">
       <div class="flex items-center gap-2">
-        <kbd class="rounded border border-[#2E2A26] bg-[#1E1C1A] px-1.5 py-0.5 font-mono text-[10px] text-[#A8A095]">↑↓</kbd>
+        <kbd class="rounded border border-[#D5C7B5] dark:border-[#2E2A26] bg-[#F3ECE1] dark:bg-[#1E1C1A] px-1.5 py-0.5 font-mono text-[10px] text-[#5C554D] dark:text-[#A8A095]">↑↓</kbd>
         <span>{% trans "Navigate" %}</span>
-        <kbd class="rounded border border-[#2E2A26] bg-[#1E1C1A] px-1.5 py-0.5 font-mono text-[10px] text-[#A8A095] ml-2">↵</kbd>
+        <kbd class="rounded border border-[#D5C7B5] dark:border-[#2E2A26] bg-[#F3ECE1] dark:bg-[#1E1C1A] px-1.5 py-0.5 font-mono text-[10px] text-[#5C554D] dark:text-[#A8A095] ml-2">↵</kbd>
         <span>{% trans "Select" %}</span>
       </div>
-      <span class="font-mono text-[#E8732A]">Keystone Command</span>
+      <span class="font-mono text-[#C2410C] dark:text-[#E8732A]">Keystone Command</span>
     </div>
   </div>
 </div>

@@ -1,7 +1,7 @@
 {% if messages %}
   <div class="space-y-2 mb-5" role="status" aria-live="polite">
     {% for message in messages %}
-      <div class="px-4 py-3 rounded-xl border text-sm font-medium backdrop-blur-md {% if 'error' in message.tags %}bg-[#EF5350]/12 border-[#EF5350]/35 text-[#FCA5A5]{% elif 'warning' in message.tags %}bg-[#FFB74D]/12 border-[#FFB74D]/35 text-[#FFE082]{% elif 'success' in message.tags %}bg-[#4CAF50]/12 border-[#4CAF50]/35 text-[#A5D6A7]{% else %}bg-[#E8732A]/12 border-[#E8732A]/35 text-[#F5F0E8]{% endif %}">
+      <div class="px-4 py-3 rounded-xl border text-sm font-medium backdrop-blur-md {% if 'error' in message.tags %}bg-[#FEF2F2] border-[#FECACA] text-[#991B1B] dark:bg-[#EF5350]/12 dark:border-[#EF5350]/35 dark:text-[#FCA5A5]{% elif 'warning' in message.tags %}bg-[#FFFBEB] border-[#FDE68A] text-[#92400E] dark:bg-[#FFB74D]/12 dark:border-[#FFB74D]/35 dark:text-[#FFE082]{% elif 'success' in message.tags %}bg-[#ECFDF5] border-[#A7F3D0] text-[#166534] dark:bg-[#4CAF50]/12 dark:border-[#4CAF50]/35 dark:text-[#A5D6A7]{% else %}bg-[#FFF7ED] border-[#FED7AA] text-[#9A3412] dark:bg-[#E8732A]/12 dark:border-[#E8732A]/35 dark:text-[#F5F0E8]{% endif %}">
         {{ message }}
       </div>
     {% endfor %}

@@ -5,6 +5,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}{% trans "Keystone · Capstone & Sponsored Project Platform" %}{% endblock %}</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('keystone_theme');
+      var isDark = saved ? saved === 'dark' : true;
+      document.documentElement.classList.toggle('dark', isDark);
+      window.keystoneToggleTheme = function () {
+        var nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        localStorage.setItem('keystone_theme', nextDark ? 'dark' : 'light');
+        window.dispatchEvent(new CustomEvent('keystone-theme-change', { detail: { isDark: nextDark } }));
+      };
+    })();
+  </script>
 
   <!-- Editorial Serif + Clean Sans + Tabular Mono Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,21 +70,23 @@
   <link rel="icon" type="image/png" href="{% static 'images/lpu-logo.png' %}">
   {% block extra_head %}{% endblock %}
 </head>
-<body class="min-h-screen flex flex-col bg-[#121212] text-[#F5F0E8] antialiased font-sans relative overflow-x-hidden selection:bg-[#E8732A]/30 selection:text-[#F5F0E8]"
+<body class="min-h-screen flex flex-col bg-[#FAF6EE] text-[#181512] dark:bg-[#121212] dark:text-[#F5F0E8] antialiased font-sans relative overflow-x-hidden selection:bg-[#E8732A]/25 selection:text-[#181512] dark:selection:bg-[#E8732A]/30 dark:selection:text-[#F5F0E8] transition-colors duration-200"
       hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
       x-data="{
         commandOpen: false,
-        search: ''
+        search: '',
+        isDark: document.documentElement.classList.contains('dark')
       }"
+      @keystone-theme-change.window="isDark = $event.detail.isDark"
       @keydown.window.cmd.k.prevent="commandOpen = true; $nextTick(() => $refs.commandInput && $refs.commandInput.focus())"
       @keydown.window.ctrl.k.prevent="commandOpen = true; $nextTick(() => $refs.commandInput && $refs.commandInput.focus())"
       @keydown.window.escape="commandOpen = false">
 
-  <!-- Subtle Dark Cinematic Atmospheric Backdrop & Fine Geometric Orbits -->
+  <!-- Subtle Editorial Atmospheric Backdrop & Fine Geometric Orbits -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-    <div class="absolute -top-40 -right-32 w-[620px] h-[620px] rounded-full bg-[radial-gradient(circle,rgba(232,115,42,0.12)_0%,transparent_65%)] blur-3xl animate-ambient-1"></div>
-    <div class="absolute -bottom-48 -left-40 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(242,140,56,0.06)_0%,transparent_65%)] blur-3xl animate-ambient-2"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(rgba(245,240,232,0.04)_1px,transparent_1px)] [background-size:32px_32px] opacity-60"></div>
+    <div class="absolute -top-40 -right-32 w-[620px] h-[620px] rounded-full bg-[radial-gradient(circle,rgba(232,115,42,0.08)_0%,transparent_65%)] dark:bg-[radial-gradient(circle,rgba(232,115,42,0.12)_0%,transparent_65%)] blur-3xl animate-ambient-1"></div>
+    <div class="absolute -bottom-48 -left-40 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(242,140,56,0.05)_0%,transparent_65%)] dark:bg-[radial-gradient(circle,rgba(242,140,56,0.06)_0%,transparent_65%)] blur-3xl animate-ambient-2"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(rgba(24,21,18,0.045)_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(245,240,232,0.04)_1px,transparent_1px)] [background-size:32px_32px] opacity-60"></div>
   </div>
 
   <a href="#main-content" class="sr-only sr-only-focusable relative z-50">{% trans "Skip to main content" %}</a>
@@ -84,7 +99,7 @@
   <div class="flex-1 flex flex-col md:flex-row {% block shell_container_classes %}{% if user.is_authenticated %}w-full{% else %}max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 gap-6{% endif %}{% endblock %}">
     {% block has_sidebar %}
       {% if user.is_authenticated %}
-        <aside class="w-full md:w-64 lg:w-[270px] shrink-0 md:border-r border-[#24211F] bg-[#161514] dark:bg-[#141312] md:min-h-[calc(100vh-4rem)]" aria-label="{% trans 'Sidebar navigation' %}">
+        <aside class="w-full md:w-64 lg:w-[270px] shrink-0 md:border-r border-[#E2D7C7] bg-[#F3ECE1] dark:border-[#24211F] dark:bg-[#141312] md:min-h-[calc(100vh-4rem)] transition-colors duration-200" aria-label="{% trans 'Sidebar navigation' %}">
           {% include "includes/_sidebar.html" %}
         </aside>
       {% endif %}
@@ -96,7 +111,7 @@
     </main>
   </div>
 
-  <footer class="relative z-10 bg-[#121212] mt-auto">
+  <footer class="relative z-10 bg-[#F3ECE1] dark:bg-[#121212] mt-auto transition-colors duration-200">
     {% include "includes/_footer.html" %}
   </footer>
 

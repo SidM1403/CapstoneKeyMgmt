@@ -14,8 +14,8 @@
        alt="Lovely Professional University Campus Aerial View"
        class="w-full h-full object-cover object-center brightness-90 contrast-105 scale-100 transition-all duration-700">
   <!-- Cinematic Vignette Overlay (Leaves campus architecture vibrant & clearly visible) -->
-  <div class="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/45 to-[#121212]/55"></div>
-  <div class="absolute inset-0 bg-gradient-to-r from-[#121212]/50 via-transparent to-[#121212]/50"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-[#FAF6EE]/40 to-[#FAF6EE]/50 dark:from-[#121212] dark:via-[#121212]/45 dark:to-[#121212]/55"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-[#FAF6EE]/45 via-transparent to-[#FAF6EE]/45 dark:from-[#121212]/50 dark:via-transparent dark:to-[#121212]/50"></div>
   <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.2)_0%,rgba(18,18,18,0.7)_100%)]"></div>
 
   <!-- Geometric Half-Circle Accent (Top Right) -->
@@ -55,7 +55,7 @@
      }">
 
   <div class="w-full max-w-[420px] mx-auto">
-    <div class="bg-[#1A1918]/95 backdrop-blur-xl rounded-2xl border border-[#2E2A26] shadow-2xl shadow-black/70 p-8 sm:p-9 relative overflow-hidden">
+    <div class="bg-white/95 dark:bg-[#1A1918]/95 backdrop-blur-xl rounded-2xl border border-[#D5C7B5] dark:border-[#2E2A26] shadow-2xl shadow-black/15 dark:shadow-black/70 p-8 sm:p-9 relative overflow-hidden">
       <!-- Subtle top burnt-orange hairline -->
       <div class="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-[#E8732A]/70 to-transparent pointer-events-none"></div>
 
@@ -70,7 +70,7 @@
                 <span class="h-1.5 w-1.5 rounded-full bg-[#E8732A] animate-pulse"></span>
                 <span>{% trans "Lovely Professional University" %}</span>
               </div>
-              <p class="text-[11px] font-mono text-[#736C62]">Capstone Portal &middot; AY 2026–27</p>
+              <p class="text-[11px] font-mono text-[#5C554D] dark:text-[#736C62]">Capstone Portal &middot; AY 2026–27</p>
             </div>
           </div>
         </div>
@@ -98,7 +98,7 @@
         {% endif %}
 
         <div class="space-y-1.5">
-          <label for="{{ form.username.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4]">
+          <label for="{{ form.username.id_for_label }}" class="block text-xs font-medium text-[#443E37] dark:text-[#D6CFC4]">
             {% trans "Email or Username" %}
           </label>
           <input type="text"
@@ -108,17 +108,17 @@
                  required
                  autocomplete="username"
                  placeholder="e.g. student1"
-                 class="w-full px-3.5 py-2.5 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A] focus:ring-1 focus:ring-[#E8732A] transition-all font-medium">
+                 class="w-full px-3.5 py-2.5 bg-[#FAF6EE] dark:bg-[#121212] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] placeholder:text-[#5C554D] dark:placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A] focus:ring-1 focus:ring-[#E8732A] transition-all font-medium">
         </div>
 
         <div class="space-y-1.5">
           <div class="flex items-center justify-between">
-            <label for="{{ form.password.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4]">
+            <label for="{{ form.password.id_for_label }}" class="block text-xs font-medium text-[#443E37] dark:text-[#D6CFC4]">
               {% trans "Password" %}
             </label>
             <button type="button"
                     @click="showPassword = !showPassword"
-                    class="text-xs font-medium text-[#A8A095] hover:text-[#E8732A] transition-colors cursor-pointer"
+                    class="text-xs font-medium text-[#5C554D] dark:text-[#A8A095] hover:text-[#C2410C] dark:hover:text-[#E8732A] transition-colors cursor-pointer"
                     tabindex="-1">
               <span x-show="!showPassword">{% trans "Show" %}</span>
               <span x-show="showPassword" x-cloak>{% trans "Hide" %}</span>
@@ -131,7 +131,7 @@
                  required
                  autocomplete="current-password"
                  placeholder="••••••••••••"
-                 class="w-full px-3.5 py-2.5 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A] focus:ring-1 focus:ring-[#E8732A] transition-all font-medium">
+                 class="w-full px-3.5 py-2.5 bg-[#FAF6EE] dark:bg-[#121212] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] placeholder:text-[#5C554D] dark:placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A] focus:ring-1 focus:ring-[#E8732A] transition-all font-medium">
         </div>
 
         <div class="pt-2">
@@ -142,16 +142,16 @@
         </div>
       </form>
 
-      <div class="mt-6 pt-5 border-t border-[#2A2724] flex items-center justify-between gap-2 text-xs text-[#A8A095]">
-        <span class="text-[11px] font-mono text-[#736C62]">Demo:</span>
+      <div class="mt-6 pt-5 border-t border-[#E2D7C7] dark:border-[#2A2724] flex items-center justify-between gap-2 text-xs text-[#5C554D] dark:text-[#A8A095]">
+        <span class="text-[11px] font-mono text-[#5C554D] dark:text-[#736C62]">Demo:</span>
         <div class="flex flex-wrap items-center gap-1 font-mono text-[11px]">
-          <button type="button" @click="quickFill('student1')" class="px-2 py-0.5 rounded-md text-[#A8A095] hover:text-[#F5F0E8] hover:bg-[#24211F] transition-colors cursor-pointer" :class="{ 'font-bold text-[#E8732A] bg-[#E8732A]/12': role === 'student1' }">student</button>
-          <span class="text-[#3D3833]">&middot;</span>
-          <button type="button" @click="quickFill('coordinator1')" class="px-2 py-0.5 rounded-md text-[#A8A095] hover:text-[#F5F0E8] hover:bg-[#24211F] transition-colors cursor-pointer" :class="{ 'font-bold text-[#E8732A] bg-[#E8732A]/12': role === 'coordinator1' }">coordinator</button>
-          <span class="text-[#3D3833]">&middot;</span>
-          <button type="button" @click="quickFill('supervisor1')" class="px-2 py-0.5 rounded-md text-[#A8A095] hover:text-[#F5F0E8] hover:bg-[#24211F] transition-colors cursor-pointer" :class="{ 'font-bold text-[#E8732A] bg-[#E8732A]/12': role === 'supervisor1' }">faculty</button>
-          <span class="text-[#3D3833]">&middot;</span>
-          <button type="button" @click="quickFill('examiner1')" class="px-2 py-0.5 rounded-md text-[#A8A095] hover:text-[#F5F0E8] hover:bg-[#24211F] transition-colors cursor-pointer" :class="{ 'font-bold text-[#E8732A] bg-[#E8732A]/12': role === 'examiner1' }">examiner</button>
+          <button type="button" @click="quickFill('student1')" class="px-2 py-0.5 rounded-md text-[#5C554D] dark:text-[#A8A095] hover:text-[#181512] dark:hover:text-[#F5F0E8] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] transition-colors cursor-pointer" :class="{ 'font-bold text-[#C2410C] dark:text-[#E8732A] bg-[#E8732A]/12': role === 'student1' }">student</button>
+          <span class="text-[#C2B39F] dark:text-[#3D3833]">&middot;</span>
+          <button type="button" @click="quickFill('coordinator1')" class="px-2 py-0.5 rounded-md text-[#5C554D] dark:text-[#A8A095] hover:text-[#181512] dark:hover:text-[#F5F0E8] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] transition-colors cursor-pointer" :class="{ 'font-bold text-[#C2410C] dark:text-[#E8732A] bg-[#E8732A]/12': role === 'coordinator1' }">coordinator</button>
+          <span class="text-[#C2B39F] dark:text-[#3D3833]">&middot;</span>
+          <button type="button" @click="quickFill('supervisor1')" class="px-2 py-0.5 rounded-md text-[#5C554D] dark:text-[#A8A095] hover:text-[#181512] dark:hover:text-[#F5F0E8] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] transition-colors cursor-pointer" :class="{ 'font-bold text-[#C2410C] dark:text-[#E8732A] bg-[#E8732A]/12': role === 'supervisor1' }">faculty</button>
+          <span class="text-[#C2B39F] dark:text-[#3D3833]">&middot;</span>
+          <button type="button" @click="quickFill('examiner1')" class="px-2 py-0.5 rounded-md text-[#5C554D] dark:text-[#A8A095] hover:text-[#181512] dark:hover:text-[#F5F0E8] hover:bg-[#E8DFD1] dark:hover:bg-[#24211F] transition-colors cursor-pointer" :class="{ 'font-bold text-[#C2410C] dark:text-[#E8732A] bg-[#E8732A]/12': role === 'examiner1' }">examiner</button>
         </div>
       </div>
 

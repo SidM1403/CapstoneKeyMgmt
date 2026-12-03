@@ -6,15 +6,15 @@
 {% block content %}
 <div class="space-y-5">
   <div>
-    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Governance" %}</span>
-    <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-[#F5F0E8] mt-1">{% trans "Problem Curation Queue" %}</h1>
+    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#C2410C] dark:text-[#E8732A]">{% trans "Governance" %}</span>
+    <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8] mt-1">{% trans "Problem Curation Queue" %}</h1>
   </div>
-  <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl divide-y divide-[#24211F] shadow-xl shadow-black/40">
+  <div class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl divide-y divide-[#E2D7C7] dark:divide-[#24211F] shadow-xl shadow-black/40">
     {% for problem in problems %}
-      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#22201E]/50 transition-colors">
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#E8DFD1]/50 dark:hover:bg-[#22201E]/50 transition-colors">
         <div>
-          <a href="{% url 'problems:detail' pk=problem.pk %}" class="font-semibold text-[#F5F0E8] hover:text-[#E8732A] transition-colors">{{ problem.title }}</a>
-          <p class="text-xs font-mono text-[#A8A095] mt-1">{{ problem.department }} &middot; {{ problem.submitted_by.username }}</p>
+          <a href="{% url 'problems:detail' pk=problem.pk %}" class="font-semibold text-[#181512] dark:text-[#F5F0E8] hover:text-[#C2410C] dark:hover:text-[#E8732A] transition-colors">{{ problem.title }}</a>
+          <p class="text-xs font-mono text-[#5C554D] dark:text-[#A8A095] mt-1">{{ problem.department }} &middot; {{ problem.submitted_by.username }}</p>
         </div>
         <div class="flex items-center gap-2.5">
           {% include "components/_status_badge.html" with status=problem.status %}
@@ -32,7 +32,7 @@
         </div>
       </div>
     {% empty %}
-      <p class="p-8 text-center text-sm text-[#736C62]">{% trans "No problems pending curation." %}</p>
+      <p class="p-8 text-center text-sm text-[#5C554D] dark:text-[#736C62]">{% trans "No problems pending curation." %}</p>
     {% endfor %}
   </div>
 </div>

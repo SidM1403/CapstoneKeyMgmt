@@ -7,10 +7,10 @@
 <div class="space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
-      <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Governance" %}</span>
-      <h1 class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1">{% trans "Score Divergence Moderation Queue" %}</h1>
+      <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#C2410C] dark:text-[#E8732A]">{% trans "Governance" %}</span>
+      <h1 class="font-serif text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8] mt-1">{% trans "Score Divergence Moderation Queue" %}</h1>
     </div>
-    <a href="{% url 'evaluations:examiner_queue' %}" class="text-xs sm:text-sm font-semibold text-[#E8732A] hover:text-[#F28C38] hover:underline">{% trans "Examiner Queue" %} &rarr;</a>
+    <a href="{% url 'evaluations:examiner_queue' %}" class="text-xs sm:text-sm font-semibold text-[#C2410C] dark:text-[#E8732A] hover:text-[#C2410C] dark:hover:text-[#F28C38] hover:underline">{% trans "Examiner Queue" %} &rarr;</a>
   </div>
 
   <div class="space-y-4">
@@ -18,22 +18,22 @@
       <div class="cinematic-card rounded-2xl p-6 space-y-4">
         <div class="flex justify-between items-start gap-2">
           <div>
-            <h2 class="font-serif text-lg font-semibold text-[#F5F0E8]">{{ mod.allocation.team.name }} — {{ mod.rubric.name }}</h2>
+            <h2 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8]">{{ mod.allocation.team.name }} — {{ mod.rubric.name }}</h2>
             <p class="text-xs font-mono text-[#FFB74D] font-medium mt-1">{% trans "Divergence:" %} {{ mod.divergence_percentage }}% ({{ mod.triggered_by_rule }})</p>
           </div>
-          <span class="text-xs font-mono px-3 py-1 rounded-full bg-[#24211F] border border-[#2E2A26] text-[#D6CFC4]">{{ mod.get_status_display }}</span>
+          <span class="text-xs font-mono px-3 py-1 rounded-full bg-[#EFE7DA] dark:bg-[#24211F] border border-[#D5C7B5] dark:border-[#2E2A26] text-[#443E37] dark:text-[#D6CFC4]">{{ mod.get_status_display }}</span>
         </div>
 
         {% if can_resolve and mod.status != 'resolved' %}
-          <form method="post" action="{% url 'evaluations:resolve_moderation' mod.id %}" class="flex flex-wrap items-end gap-3 pt-3 border-t border-[#24211F]">
+          <form method="post" action="{% url 'evaluations:resolve_moderation' mod.id %}" class="flex flex-wrap items-end gap-3 pt-3 border-t border-[#E2D7C7] dark:border-[#24211F]">
             {% csrf_token %}
             <div>
-              <label class="block text-xs font-medium text-[#A8A095] mb-1">{% trans "Moderated Score" %}</label>
-              <input type="number" step="0.01" min="0" max="{{ mod.rubric.total_max_score }}" name="moderated_score" required class="px-3 py-2 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E8732A]">
+              <label class="block text-xs font-medium text-[#5C554D] dark:text-[#A8A095] mb-1">{% trans "Moderated Score" %}</label>
+              <input type="number" step="0.01" min="0" max="{{ mod.rubric.total_max_score }}" name="moderated_score" required class="px-3 py-2 bg-[#FAF6EE] dark:bg-[#121212] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] focus:outline-none focus:border-[#E8732A]">
             </div>
             <div class="flex-1 min-w-[240px]">
-              <label class="block text-xs font-medium text-[#A8A095] mb-1">{% trans "Resolution Justification" %}</label>
-              <input type="text" name="resolution" required class="w-full px-3 py-2 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] focus:outline-none focus:border-[#E8732A]">
+              <label class="block text-xs font-medium text-[#5C554D] dark:text-[#A8A095] mb-1">{% trans "Resolution Justification" %}</label>
+              <input type="text" name="resolution" required class="w-full px-3 py-2 bg-[#FAF6EE] dark:bg-[#121212] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] focus:outline-none focus:border-[#E8732A]">
             </div>
             <button type="submit" class="px-5 py-2 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer">{% trans "Resolve" %}</button>
           </form>
@@ -42,7 +42,7 @@
         {% endif %}
       </div>
     {% empty %}
-      <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-8 text-center text-sm text-[#736C62]">
+      <div class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-8 text-center text-sm text-[#5C554D] dark:text-[#736C62]">
         {% trans "No moderation tickets found." %}
       </div>
     {% endfor %}

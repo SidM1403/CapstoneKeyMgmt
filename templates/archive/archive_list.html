@@ -7,16 +7,16 @@
 <div class="space-y-6">
   <div class="flex flex-wrap justify-between items-center gap-4">
     <div>
-      <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Repository" %}</span>
-      <h1 class="font-serif text-3xl font-semibold text-[#F5F0E8] mt-1">{% trans "Institutional Project Archive" %}</h1>
-      <p class="text-xs sm:text-sm text-[#A8A095] mt-1">{% trans "Search completed capstone projects, publications, patents, and startups." %}</p>
+      <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#C2410C] dark:text-[#E8732A]">{% trans "Repository" %}</span>
+      <h1 class="font-serif text-3xl font-semibold text-[#181512] dark:text-[#F5F0E8] mt-1">{% trans "Institutional Project Archive" %}</h1>
+      <p class="text-xs sm:text-sm text-[#5C554D] dark:text-[#A8A095] mt-1">{% trans "Search completed capstone projects, publications, patents, and startups." %}</p>
     </div>
-    <a href="{% url 'showcase:list' %}" class="px-4 py-2 text-xs sm:text-sm font-medium rounded-full border border-[#2E2A26] bg-[#1A1918] text-[#F5F0E8] hover:border-[#E8732A] transition-colors">{% trans "Public Showcase" %} &rarr;</a>
+    <a href="{% url 'showcase:list' %}" class="px-4 py-2 text-xs sm:text-sm font-medium rounded-full border border-[#D5C7B5] dark:border-[#2E2A26] bg-white dark:bg-[#1A1918] text-[#181512] dark:text-[#F5F0E8] hover:border-[#E8732A] transition-colors">{% trans "Public Showcase" %} &rarr;</a>
   </div>
 
-  <form method="get" class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-4 sm:p-5 flex flex-wrap gap-3 shadow-lg shadow-black/30">
-    <input type="text" name="q" value="{{ query }}" placeholder="{% trans 'Search abstracts, keywords, outcomes...' %}" class="flex-1 min-w-[220px] px-3.5 py-2 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]">
-    <input type="text" name="department" value="{{ department }}" placeholder="{% trans 'Department (e.g. CSE)' %}" class="px-3.5 py-2 bg-[#121212] border border-[#2E2A26] rounded-xl text-sm text-[#F5F0E8] placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]">
+  <form method="get" class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-4 sm:p-5 flex flex-wrap gap-3 shadow-lg shadow-black/30">
+    <input type="text" name="q" value="{{ query }}" placeholder="{% trans 'Search abstracts, keywords, outcomes...' %}" class="flex-1 min-w-[220px] px-3.5 py-2 bg-[#FAF6EE] dark:bg-[#121212] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] placeholder:text-[#5C554D] dark:placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]">
+    <input type="text" name="department" value="{{ department }}" placeholder="{% trans 'Department (e.g. CSE)' %}" class="px-3.5 py-2 bg-[#FAF6EE] dark:bg-[#121212] border border-[#D5C7B5] dark:border-[#2E2A26] rounded-xl text-sm text-[#181512] dark:text-[#F5F0E8] placeholder:text-[#5C554D] dark:placeholder:text-[#736C62] focus:outline-none focus:border-[#E8732A]">
     <button type="submit" class="px-5 py-2 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer">{% trans "Search" %}</button>
   </form>
 
@@ -25,7 +25,7 @@
       <article class="cinematic-card rounded-2xl p-5 sm:p-6 space-y-3.5">
         <div class="flex flex-wrap justify-between items-start gap-3 pb-3 border-b border-[#E2D7C7] dark:border-[#2A2724]">
           <div class="space-y-1.5">
-            <a href="{% url 'archive:detail' entry.id %}" class="font-serif text-lg sm:text-xl font-semibold text-[#181512] dark:text-[#F5F0E8] hover:text-[#E8732A] transition-colors block">{{ entry.allocation.problem_statement.title }}</a>
+            <a href="{% url 'archive:detail' entry.id %}" class="font-serif text-lg sm:text-xl font-semibold text-[#181512] dark:text-[#F5F0E8] hover:text-[#C2410C] dark:hover:text-[#E8732A] transition-colors block">{{ entry.allocation.problem_statement.title }}</a>
             <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span class="px-2 py-0.5 rounded-md bg-[#FAF6EE] dark:bg-[#24211F] border border-[#E2D7C7] dark:border-[#2E2A26] text-[#181512] dark:text-[#F5F0E8] font-semibold">{{ entry.allocation.team.name }}</span>
               <span class="px-2 py-0.5 rounded-md bg-[#E8732A]/10 border border-[#E8732A]/25 text-[#D95F18] dark:text-[#E8732A]">{{ entry.allocation.problem_statement.department }}</span>
@@ -35,19 +35,19 @@
           {% if entry.showcase_permission.is_public %}
             <span class="text-xs font-mono px-3 py-1 rounded-full bg-[#4CAF50]/12 text-[#66BB6A] border border-[#4CAF50]/30 shrink-0">{% trans "Public Showcase" %}</span>
           {% else %}
-            <span class="text-xs font-mono px-3 py-1 rounded-full bg-[#24211F] text-[#A8A095] border border-[#2E2A26] shrink-0">{% trans "Internal Only" %}</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-[#EFE7DA] dark:bg-[#24211F] text-[#5C554D] dark:text-[#A8A095] border border-[#D5C7B5] dark:border-[#2E2A26] shrink-0">{% trans "Internal Only" %}</span>
           {% endif %}
         </div>
         <p class="text-sm text-[#5C554D] dark:text-[#D6CFC4] leading-relaxed">{{ entry.abstract|truncatewords:35 }}</p>
         <div class="pt-3 border-t border-[#E2D7C7] dark:border-[#24211F] flex items-center justify-between text-xs">
-          <span class="font-mono text-[#736C62]">{% if entry.outcomes %}{{ entry.outcomes|length }} {% trans "Accredited Outcome(s)" %}{% else %}{% trans "Archival Record" %}{% endif %}</span>
+          <span class="font-mono text-[#5C554D] dark:text-[#736C62]">{% if entry.outcomes %}{{ entry.outcomes|length }} {% trans "Accredited Outcome(s)" %}{% else %}{% trans "Archival Record" %}{% endif %}</span>
           <a href="{% url 'archive:detail' entry.id %}" class="font-semibold text-[#D95F18] dark:text-[#E8732A] hover:underline">
             {% trans "Manage & View" %} &rarr;
           </a>
         </div>
       </article>
     {% empty %}
-      <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-8 text-center text-sm text-[#736C62]">{% trans "No archived projects match your search." %}</div>
+      <div class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-8 text-center text-sm text-[#5C554D] dark:text-[#736C62]">{% trans "No archived projects match your search." %}</div>
     {% endfor %}
   </div>
 </div>

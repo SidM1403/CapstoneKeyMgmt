@@ -4,9 +4,9 @@
 {% block title %}{% trans "Problem Statement Form · CapStoneMgmt" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-2xl bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40">
-  <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Marketplace" %}</span>
-  <h1 class="font-serif text-2xl font-semibold text-[#F5F0E8] mt-1 mb-5">
+<div class="max-w-2xl bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40">
+  <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#C2410C] dark:text-[#E8732A]">{% trans "Marketplace" %}</span>
+  <h1 class="font-serif text-2xl font-semibold text-[#181512] dark:text-[#F5F0E8] mt-1 mb-5">
     {% if problem %}{% trans "Edit Problem Statement" %}{% else %}{% trans "New Problem Statement" %}{% endif %}
   </h1>
   <form method="post" class="space-y-4">

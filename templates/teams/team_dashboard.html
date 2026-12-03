@@ -7,16 +7,16 @@
 <div class="space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
     <div class="space-y-1.5">
-      <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-[#2E2A26] bg-[#1A1918] text-[11px] font-mono text-[#A8A095]">
+      <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-[#D5C7B5] dark:border-[#2E2A26] bg-white dark:bg-[#1A1918] text-[11px] font-mono text-[#5C554D] dark:text-[#A8A095]">
         <span class="h-1.5 w-1.5 rounded-full bg-[#E8732A]"></span>
-        <span class="font-semibold text-[#F5F0E8]">Keystone</span>
-        <span class="text-[#3D3833]">/</span>
-        <span class="text-[#E8732A]">{% trans "Teams" %}</span>
+        <span class="font-semibold text-[#181512] dark:text-[#F5F0E8]">Keystone</span>
+        <span class="text-[#C2B39F] dark:text-[#3D3833]">/</span>
+        <span class="text-[#C2410C] dark:text-[#E8732A]">{% trans "Teams" %}</span>
       </div>
-      <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F0E8]">
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#181512] dark:text-[#F5F0E8]">
         {% trans "Team Formation" %}
       </h1>
-      <p class="text-xs sm:text-sm text-[#A8A095] max-w-2xl">
+      <p class="text-xs sm:text-sm text-[#5C554D] dark:text-[#A8A095] max-w-2xl">
         {% trans "Form interdisciplinary capstone teams, manage invitations, and review team rosters." %}
       </p>
     </div>
@@ -34,18 +34,18 @@
   {% endif %}
 
   {% if active_team %}
-    <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#24211F] pb-4">
+    <div class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D7C7] dark:border-[#24211F] pb-4">
         <div>
-          <h2 class="font-serif text-xl font-semibold text-[#F5F0E8]">{{ active_team.name }}</h2>
-          <p class="text-xs font-mono text-[#A8A095] mt-0.5">{% trans "Academic Year:" %} {{ active_team.academic_year }}</p>
+          <h2 class="font-serif text-xl font-semibold text-[#181512] dark:text-[#F5F0E8]">{{ active_team.name }}</h2>
+          <p class="text-xs font-mono text-[#5C554D] dark:text-[#A8A095] mt-0.5">{% trans "Academic Year:" %} {{ active_team.academic_year }}</p>
         </div>
         <div class="flex flex-wrap gap-2 items-center">
           <span class="px-3 py-1 rounded-full text-xs font-mono font-medium border {% if active_team.status == 'locked' %}bg-[#FFB74D]/12 text-[#FFB74D] border-[#FFB74D]/30{% else %}bg-[#4CAF50]/12 text-[#66BB6A] border-[#4CAF50]/30{% endif %}">
             {{ active_team.get_status_display }}
           </span>
           {% if active_team.is_cross_department %}
-            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#E8732A]/12 text-[#E8732A] border border-[#E8732A]/30">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#E8732A]/12 text-[#C2410C] dark:text-[#E8732A] border border-[#E8732A]/30">
               {% trans "Cross-Department" %}
             </span>
           {% endif %}
@@ -58,14 +58,14 @@
       </div>
 
       <div>
-        <h3 class="text-xs font-mono uppercase tracking-wider text-[#736C62] mb-2.5">{% trans "Active Members" %}</h3>
-        <div class="divide-y divide-[#24211F] border border-[#2A2724] rounded-xl overflow-hidden bg-[#161514]">
+        <h3 class="text-xs font-mono uppercase tracking-wider text-[#5C554D] dark:text-[#736C62] mb-2.5">{% trans "Active Members" %}</h3>
+        <div class="divide-y divide-[#E2D7C7] dark:divide-[#24211F] border border-[#E2D7C7] dark:border-[#2A2724] rounded-xl overflow-hidden bg-white dark:bg-[#161514]">
           {% for membership in active_memberships %}
             <div class="flex items-center justify-between px-4 py-3 text-sm">
               <div>
-                <span class="font-semibold text-[#F5F0E8]">{{ membership.student.get_full_name|default:membership.student.username }}</span>
-                <span class="text-xs text-[#A8A095] ml-2">{{ membership.student.department|default:"—" }}</span>
-                <span class="ml-2 px-2.5 py-0.5 text-[11px] font-mono rounded-full bg-[#24211F] border border-[#2E2A26] text-[#D6CFC4]">{{ membership.get_role_in_team_display }}</span>
+                <span class="font-semibold text-[#181512] dark:text-[#F5F0E8]">{{ membership.student.get_full_name|default:membership.student.username }}</span>
+                <span class="text-xs text-[#5C554D] dark:text-[#A8A095] ml-2">{{ membership.student.department|default:"—" }}</span>
+                <span class="ml-2 px-2.5 py-0.5 text-[11px] font-mono rounded-full bg-[#EFE7DA] dark:bg-[#24211F] border border-[#D5C7B5] dark:border-[#2E2A26] text-[#443E37] dark:text-[#D6CFC4]">{{ membership.get_role_in_team_display }}</span>
               </div>
               {% if active_team.status == 'forming' and membership.student_id != active_team.leader_id %}
                 {% if active_team.leader_id == user.id or membership.student_id == user.id %}
@@ -83,8 +83,8 @@
       </div>
 
       {% if invite_form %}
-        <div class="pt-3 border-t border-[#24211F]">
-          <h3 class="text-xs font-mono uppercase tracking-wider text-[#736C62] mb-2.5">{% trans "Invite a Student" %}</h3>
+        <div class="pt-3 border-t border-[#E2D7C7] dark:border-[#24211F]">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-[#5C554D] dark:text-[#736C62] mb-2.5">{% trans "Invite a Student" %}</h3>
           <form method="post" action="{% url 'teams:invite' active_team.id %}" class="flex flex-col sm:flex-row gap-3">
             {% csrf_token %}
             <div class="flex-1">{{ invite_form.invitee_id }}</div>
@@ -96,18 +96,18 @@
       {% endif %}
     </div>
   {% elif is_student %}
-    <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 text-sm text-[#A8A095]">
+    <div class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 text-sm text-[#5C554D] dark:text-[#A8A095]">
       {% trans "You are not part of an active team yet. Create a new team or accept a pending invitation above." %}
     </div>
   {% endif %}
 
   {% if visible_teams %}
-    <div class="bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40">
-      <h2 class="font-serif text-lg font-semibold text-[#F5F0E8] mb-4">{% trans "Institution Teams" %}</h2>
+    <div class="bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 shadow-xl shadow-black/40">
+      <h2 class="font-serif text-lg font-semibold text-[#181512] dark:text-[#F5F0E8] mb-4">{% trans "Institution Teams" %}</h2>
       <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-[#24211F] text-sm">
+        <table class="min-w-full divide-y divide-[#E2D7C7] dark:divide-[#24211F] text-sm">
           <thead>
-            <tr class="text-left text-[11px] font-mono font-semibold text-[#736C62] uppercase tracking-wider">
+            <tr class="text-left text-[11px] font-mono font-semibold text-[#5C554D] dark:text-[#736C62] uppercase tracking-wider">
               <th class="py-2.5 pr-4">{% trans "Team" %}</th>
               <th class="py-2.5 pr-4">{% trans "Year" %}</th>
               <th class="py-2.5 pr-4">{% trans "Leader" %}</th>
@@ -116,19 +116,19 @@
               {% if is_coordinator %}<th class="py-2.5">{% trans "Actions" %}</th>{% endif %}
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#24211F]">
+          <tbody class="divide-y divide-[#E2D7C7] dark:divide-[#24211F]">
             {% for team in visible_teams %}
-              <tr class="hover:bg-[#22201E]/60 transition-colors">
-                <td class="py-3 pr-4 font-semibold text-[#F5F0E8]">
+              <tr class="hover:bg-[#E8DFD1]/60 dark:hover:bg-[#22201E]/60 transition-colors">
+                <td class="py-3 pr-4 font-semibold text-[#181512] dark:text-[#F5F0E8]">
                   {{ team.name }}
                   {% if team.is_cross_department %}
-                    <span class="ml-1.5 px-2 py-0.5 text-[10px] font-mono rounded-full bg-[#E8732A]/12 text-[#E8732A] border border-[#E8732A]/25">{% trans "Cross-Dept" %}</span>
+                    <span class="ml-1.5 px-2 py-0.5 text-[10px] font-mono rounded-full bg-[#E8732A]/12 text-[#C2410C] dark:text-[#E8732A] border border-[#E8732A]/25">{% trans "Cross-Dept" %}</span>
                   {% endif %}
                 </td>
-                <td class="py-3 pr-4 font-mono text-xs text-[#A8A095]">{{ team.academic_year }}</td>
-                <td class="py-3 pr-4 text-[#D6CFC4]">{{ team.leader.get_full_name|default:team.leader.username }}</td>
-                <td class="py-3 pr-4 font-mono text-[#A8A095]">{{ team.memberships.count }}</td>
-                <td class="py-3 pr-4 text-[#D6CFC4]">{{ team.get_status_display }}</td>
+                <td class="py-3 pr-4 font-mono text-xs text-[#5C554D] dark:text-[#A8A095]">{{ team.academic_year }}</td>
+                <td class="py-3 pr-4 text-[#443E37] dark:text-[#D6CFC4]">{{ team.leader.get_full_name|default:team.leader.username }}</td>
+                <td class="py-3 pr-4 font-mono text-[#5C554D] dark:text-[#A8A095]">{{ team.memberships.count }}</td>
+                <td class="py-3 pr-4 text-[#443E37] dark:text-[#D6CFC4]">{{ team.get_status_display }}</td>
                 {% if is_coordinator %}
                   <td class="py-3">
                     {% if team.status == 'forming' %}
@@ -139,7 +139,7 @@
                         </button>
                       </form>
                     {% else %}
-                      <span class="text-xs font-mono text-[#736C62]">{% trans "Locked" %}</span>
+                      <span class="text-xs font-mono text-[#5C554D] dark:text-[#736C62]">{% trans "Locked" %}</span>
                     {% endif %}
                   </td>
                 {% endif %}

@@ -4,21 +4,21 @@
 {% block title %}{% trans "Create Team · CapStoneMgmt" %}{% endblock %}
 
 {% block content %}
-<div class="max-w-lg bg-[#1A1918] border border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40 space-y-5">
+<div class="max-w-lg bg-white dark:bg-[#1A1918] border border-[#E2D7C7] dark:border-[#2A2724] rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40 space-y-5">
   <div>
-    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E8732A]">{% trans "Teams" %}</span>
-    <h1 class="font-serif text-2xl font-semibold text-[#F5F0E8] mt-1">{% trans "Create Capstone Team" %}</h1>
-    <p class="text-xs sm:text-sm text-[#A8A095] mt-1">{% trans "You will automatically become the team leader and can invite classmates." %}</p>
+    <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#C2410C] dark:text-[#E8732A]">{% trans "Teams" %}</span>
+    <h1 class="font-serif text-2xl font-semibold text-[#181512] dark:text-[#F5F0E8] mt-1">{% trans "Create Capstone Team" %}</h1>
+    <p class="text-xs sm:text-sm text-[#5C554D] dark:text-[#A8A095] mt-1">{% trans "You will automatically become the team leader and can invite classmates." %}</p>
   </div>
   <form method="post" class="space-y-4">
     {% csrf_token %}
     <div>
-      <label for="{{ form.name.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4] mb-1.5">{{ form.name.label }}</label>
+      <label for="{{ form.name.id_for_label }}" class="block text-xs font-medium text-[#443E37] dark:text-[#D6CFC4] mb-1.5">{{ form.name.label }}</label>
       {{ form.name }}
       {% if form.name.errors %}<p class="text-xs text-[#FCA5A5] mt-1">{{ form.name.errors.0 }}</p>{% endif %}
     </div>
     <div>
-      <label for="{{ form.academic_year.id_for_label }}" class="block text-xs font-medium text-[#D6CFC4] mb-1.5">{{ form.academic_year.label }}</label>
+      <label for="{{ form.academic_year.id_for_label }}" class="block text-xs font-medium text-[#443E37] dark:text-[#D6CFC4] mb-1.5">{{ form.academic_year.label }}</label>
       {{ form.academic_year }}
       {% if form.academic_year.errors %}<p class="text-xs text-[#FCA5A5] mt-1">{{ form.academic_year.errors.0 }}</p>{% endif %}
     </div>
@@ -26,7 +26,7 @@
       <button type="submit" class="px-6 py-2.5 bg-[#E8732A] hover:bg-[#F28C38] text-[#121212] text-sm font-bold rounded-full shadow-lg shadow-[#E8732A]/20 transition-all cursor-pointer">
         {% trans "Create Team" %}
       </button>
-      <a href="{% url 'teams:dashboard' %}" class="px-5 py-2.5 border border-[#2E2A26] bg-[#1E1C1A] hover:border-[#E8732A]/60 text-[#D6CFC4] text-sm font-medium rounded-full transition-colors">
+      <a href="{% url 'teams:dashboard' %}" class="px-5 py-2.5 border border-[#D5C7B5] dark:border-[#2E2A26] bg-[#F3ECE1] dark:bg-[#1E1C1A] hover:border-[#E8732A]/60 text-[#443E37] dark:text-[#D6CFC4] text-sm font-medium rounded-full transition-colors">
         {% trans "Cancel" %}
       </a>
     </div>
